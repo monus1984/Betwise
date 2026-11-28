@@ -24,7 +24,7 @@ Position retenue : P1, pas P0. On garde Betster (c'est aussi l'avis de ChatGPT),
 
 **Les noms d'équipes.**
 Le propriétaire les trouvait trop peu visibles ; ils sont en gras, en couleur et plus grands depuis le 27/11 dans les listes de propositions, et les captures du 28/11 le montrent. Gemini et Grok demandent le match au-dessus du pari. DeepSeek et ChatGPT disent que le problème est l'ordre de lecture, pas la taille.
-Ce que montre la vérification : la carte du coup du jour et les cartes de match suivent déjà l'ordre demandé (match, sélection, cote et pourcentage, accès à l'analyse). Seule la liste « Chercher par probabilité » met le pari avant le match. Le vrai sujet est ailleurs : la page présente des pronostics dans quatre blocs différents, sur 11 écrans (C5).
+Ce que montre la vérification : la carte du coup du jour et les cartes de match suivent déjà l'ordre demandé (match, sélection, cote et pourcentage, accès à l'analyse). Seule la liste « Chercher par probabilité » met le pari avant le match. Le vrai sujet est ailleurs : la page présente des pronostics dans cinq blocs différents, sur 11 écrans (C5).
 Position retenue : inverser l'ordre dans cette liste (lot 2), et revoir le premier écran sur maquette (lot 4).
 
 **Importer un ticket.**

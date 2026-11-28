@@ -11,7 +11,7 @@ Cette branche ne contient pas l'application. Elle garde l'état des lieux demand
 
 | Fichier | Ce qu'on y trouve |
 |---|---|
-| [RAPPORT.md](RAPPORT.md) | Le rapport : résumé, comparaison avec le 22/11, 14 constats classés P0 à P2, plan en 7 lots, parcours non couverts, limites |
+| [RAPPORT.md](RAPPORT.md) | Le rapport : résumé, comparaison avec le 22/11, 14 constats classés P0 à P2, plan en 7 lots, parcours non couverts, limites, corrections |
 | [MESURES.md](MESURES.md) | Les chiffres écran par écran : temps, poids, longueur, débordements, textes coupés, zones tactiles, accessibilité, et le temps passé côté serveur |
 | [ECRANS-EN-TEXTE.md](ECRANS-EN-TEXTE.md) | Les écrans décrits en texte, avec les libellés tels qu'affichés — pour qui ne peut pas ouvrir les images |
 | [AVIS-IA.md](AVIS-IA.md) | Les avis de Gemini, Grok, DeepSeek et ChatGPT, vérifiés point par point |
@@ -31,7 +31,7 @@ Sur 119 états, le robot ne relève aucune erreur de console hors le 404 voulu, 
 
 **Ensuite (P1)**
 
-- Prédictions propose des paris dans quatre blocs différents, sur 11 écrans (C5).
+- Prédictions propose des paris dans cinq blocs différents, sur 11 écrans (C5).
 - Betster flottant et la barre « Parier sur ce match » encombrent le bas de l'écran ; plus rien n'est inaccessible depuis les correctifs du 22 au 25/11 (C6).
 - « Nouveau pari » dépasse de l'écran (8 px à 360 px, 49 px à 320 px) et coupe le nom du marché ; les cartes de paris coupent les noms d'équipes (C7).
 - Le détail d'un pari s'ouvre directement en modification (C8).

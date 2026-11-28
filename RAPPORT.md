@@ -38,7 +38,7 @@ Ce qui gêne vraiment aujourd'hui tient en quatre points.
 3. **Pendant un match en direct, et après, les pourcentages d'avant-match restent affichés au présent.** À la 41e minute, avec Lens mené 1-0, la fiche dit encore « Racing Club de Lens (58 fois sur 100) ».
 4. **Le rappel quotidien parle de sélections « Sûr, Audacieux et Risqué »** — un mot que le projet s'interdit — et ouvre le Coach au lieu des coups du jour.
 
-Viennent ensuite des défauts de lecture et de saisie : quatre blocs de pronostics qui se concurrencent sur 11 écrans, un formulaire « Nouveau pari » qui déborde, des noms d'équipes coupés dans les nouvelles cartes de paris, une analyse de match où le même résultat est répété cinq fois, des libellés ambigus sur Sources.
+Viennent ensuite des défauts de lecture et de saisie : cinq blocs de pronostics qui se concurrencent sur 11 écrans, un formulaire « Nouveau pari » qui déborde, des noms d'équipes coupés dans les nouvelles cartes de paris, une analyse de match où le même résultat est répété cinq fois, des libellés ambigus sur Sources.
 
 Enfin, l'application ne mesure rien de son usage. Tant que ce n'est pas le cas, on ne saura pas si une correction ramène des gens.
 
@@ -50,7 +50,7 @@ Enfin, l'application ne mesure rien de son usage. Tant que ce n'est pas le cas, 
 | **P0** | C2 — Bankroll négative dès le premier pari | petit |
 | **P0** | C3 — Chiffres d'avant-match au présent pendant et après le match | petit |
 | **P0** | C4 — Rappel quotidien : « Sûr », et mauvais lien | petit, mais touche la base |
-| P1 | C5 — Prédictions : quatre blocs de pronostics, 11 écrans | moyen, maquette d'abord |
+| P1 | C5 — Prédictions : cinq blocs de pronostics, 11 écrans | moyen, maquette d'abord |
 | P1 | C6 — Bas d'écran encombré : Betster et la barre « Parier » | petit à moyen |
 | P1 | C7 — Saisir et suivre un pari : débordement, noms coupés, actions minuscules | petit |
 | P1 | C8 — Détail d'un pari ouvert en modification | moyen |
@@ -117,6 +117,7 @@ Le cache du navigateur change peu de chose : avec ou sans, on attend à peu prè
 - Les étapes s'attendent : « signaux » ne démarre qu'après « jour », « pourquoi » qu'après « signaux ».
 - Au total, en comptant dans le code : environ 45 allers-retours avec la base pour 50 matchs, environ 65 pour 100. Ce n'est pas un comptage mesuré.
 - Rien de ce qui est commun à tous les utilisateurs (matchs, cotes, raisons) n'est gardé en mémoire d'une visite à l'autre, sauf les « options du jour ».
+- L'écran affiche onze cartes de match (six pour aujourd'hui, cinq pour demain), mais le serveur prépare celles de tous les matchs : 35 pour aujourd'hui et 84 pour demain ce soir-là, avec leurs cotes de bookmaker (`src/lib/accueil/load.ts`, `src/app/(app)/page.tsx` ligne 107, `src/components/accueil.tsx` ligne 89). Constat ajouté le 28/11 à 19 h, en ouvrant le code pour le lot 1.
 
 **Vérifié — la base a décroché.** Les quatre derniers rechargements, entre 17:04:10 et 17:05:32 UTC, ont demandé 15,0 s, 24,6 s, 12,8 s et 32,6 s au serveur. Toutes les étapes étaient lentes, y compris la simple lecture du profil (4,7 s). Au même moment, les deux tâches que la base exécute chaque minute, qui prennent d'habitude 0,07 s, ont pris 6,6 s et 8,0 s. Le même phénomène s'était produit le 27/11 de 08:52 à 09:09 UTC, pendant un autre passage du robot, qui s'est terminé annulé au bout de vingt minutes.
 
@@ -170,20 +171,23 @@ Le calcul est juste : sans dépôt, une mise sortie du solde le rend négatif. C
 
 **Piste.** Lot 2. La correction change une fonction de la base de production : elle demande un accord explicite. Elle se défait en réappliquant l'ancienne définition.
 
-### C5 — Prédictions : quatre blocs de pronostics, onze écrans — P1
+### C5 — Prédictions : cinq blocs de pronostics, onze écrans — P1
 
-**Où.** Route `/` ([capture](rapports/ecrans/clair/01-predictions.jpg), recadrages [haut](preuves/01-predictions-haut.jpg) et [suite](preuves/01-predictions-suite.jpg), [planche à 320 px](preuves/planche-320px.jpg)).
+**Où.** Route `/` ([capture](rapports/ecrans/clair/01-predictions.jpg), recadrages [haut](preuves/01-predictions-haut.jpg), [suite](preuves/01-predictions-suite.jpg), [bas avec « Demain »](preuves/01-predictions-bas-demain.jpg) et [fin de page](preuves/01-predictions-fin.jpg), [planche à 320 px](preuves/planche-320px.jpg)).
 
-**Vérifié.** La page enchaîne quatre façons de proposer des paris :
+**Vérifié.** La page enchaîne cinq façons de proposer des paris :
 
 1. le mot de Betster (« j'ai analysé 34 matchs à venir et retenu 5 propositions ») ;
 2. « Les coups du jour », 5 propositions réparties sur trois onglets ;
 3. « Chercher par probabilité », 16 choix ;
-4. « Matchs du jour à venir », 35 cartes portant jusqu'à trois propositions chacune.
+4. « Matchs du jour à venir » : six cartes portant jusqu'à trois propositions chacune, puis un bouton « Voir les 35 matchs du jour » ;
+5. « Demain » (« 84 analysés sur 91 ») : cinq cartes avec une ou deux propositions chacune, puis un bouton « Tous les matchs ».
+
+Suivent « Importer un ticket », « Ce que disent tes tipsters » et « À faire ».
 
 Un même match revient d'un bloc à l'autre avec des paris différents : Torino – Lazio est proposé en « Mi-temps : Une équipe ne marque pas » et « SS Lazio : moins de 2,5 buts » dans le bloc 3, puis en « Moins de 4,5 buts », « SS Lazio ou nul » et « 2e mi-temps : Torino FC ou nul » dans le bloc 4. La page fait 11,3 écrans à 360 px, 15,7 à 320 px. À 320 × 640, la carte de Betster occupe environ un tiers de l'écran et la première proposition ne commence qu'aux trois quarts.
 
-Sur l'ordre de lecture : la carte du coup du jour et les cartes de match donnent d'abord le match, puis la sélection, puis la cote et le pourcentage, puis l'accès à l'analyse. C'est l'ordre recommandé par ChatGPT. Seul le bloc 3 fait l'inverse, le pari en gras noir au-dessus du match. Depuis le 27/11, les noms d'équipes sont en vert et en gras dans les blocs 2 et 3 ; dans les cartes de match du bloc 4, ils sont en noir, plus grands, à côté de l'écusson.
+Sur l'ordre de lecture : la carte du coup du jour et les cartes de match donnent d'abord le match, puis la sélection, puis la cote et le pourcentage, puis l'accès à l'analyse. C'est l'ordre recommandé par ChatGPT. Seul le bloc 3 fait l'inverse, le pari en gras noir au-dessus du match. Depuis le 27/11, les noms d'équipes sont en vert et en gras dans les blocs 2, 3 et 5 ; dans les cartes de match du bloc 4, ils sont en noir, plus grands, à côté de l'écusson.
 
 Autres détails vus : la carte du coup du jour ne donne aucune raison (elles sont plus bas, dans les cartes de match) ; les cotes affichées ont été relevées « il y a 8 h » pour un match du soir ; les premières lignes du bloc 3 sont des marchés peu courants à petite cote (« 2e mi-temps : Eintracht Frankfurt : moins de 1,5 buts », 1,22) ; et une puce dit « Une défaite pourrait lui coûter la première place » sans nommer l'équipe (`src/lib/matches/enjeux.ts`, ligne 55).
 
@@ -336,7 +340,7 @@ Un lot à la fois, chacun livré dans une branche à part et expliqué avant tou
 | 1a | Ne demander à la base que les cotes réellement affichées, en une ou deux requêtes au lieu de plusieurs dizaines. Deux façons : filtrer par marché et sélection dans la requête, ou écrire une fonction de lecture dans la base qui renvoie la dernière cote utile par match. | `src/lib/probs/signals.ts`, `src/lib/accueil/load.ts` ; éventuellement une migration `0062` (une fonction de lecture, ajoutée sans rien modifier d'existant, retirable par `drop function`) | Une carte qui perd sa cote si le filtre est trop étroit. Parade : un test qui compare l'ancien et le nouveau résultat sur les matchs du jour avant de basculer. | L'étape « signaux » passe sous 300 ms en médiane ; moins de 10 requêtes par affichage |
 | 1b | Ne lire qu'une fois les cotes de référence, et lancer en même temps les étapes qui ne dépendent pas l'une de l'autre. | `src/lib/coach/today.ts`, `src/lib/accueil/load.ts` | Faible | Mêmes cartes qu'avant, à l'identique |
 | 1c | Garder en mémoire 60 secondes ce qui est commun à tous (matchs, cotes, raisons), comme c'est déjà fait pour les options du jour. Ce qui est propre à l'utilisateur reste calculé à chaque visite. | `src/lib/accueil/load.ts` | Qu'une donnée personnelle entre dans la partie commune. Parade : un test dédié. Les cotes affichées auraient au plus une minute de retard, sur des relevés vieux de plusieurs heures. | Temps serveur médian sous 1 s, et aucun chargement au-dessus de 3 s sur 20 d'affilée |
-| 1d | Envoyer d'abord le haut de la page (Betster, coups du jour), puis la liste des matchs ; n'afficher que les dix premiers matchs, le reste derrière « Afficher plus ». | `src/app/(app)/page.tsx`, `src/components/accueil.tsx` | Des sauts de mise en page pendant l'arrivée de la suite | Le coup du jour est lisible avant que la liste soit prête ; la page passe sous 5 écrans |
+| 1d | Ne préparer que les cartes affichées (six aujourd'hui, cinq demain) au lieu de celles de tous les matchs. Si le temps reste trop long : envoyer d'abord le haut de la page (Betster, coups du jour), puis la suite. | `src/lib/accueil/load.ts`, `src/app/(app)/page.tsx`, `src/components/accueil.tsx` | Une carte affichée qui perdrait ses propositions ou ses raisons. Parade : la même comparaison ancien/nouveau que pour 1a. | Mêmes onze cartes qu'avant, à l'identique |
 | 1e | Refaire le test des 16 rechargements, et regarder si les tâches minute de la base ralentissent encore. | — | — | Aucune tâche minute au-dessus de 1 s pendant le passage du robot |
 
 Les cibles chiffrées sont posées après mesure, comme le demandait ChatGPT. Elles valent pour le robot. Un contrôle sur un téléphone à Abidjan reste à faire, par le propriétaire ou un testeur.
@@ -444,3 +448,7 @@ La demande disait : audit uniquement, ne pas modifier le code, ne pas déployer,
 Par ailleurs, le diagnostic de C1, C4 et C11 s'appuie sur des lectures dans la base de production. Aucune écriture n'a été faite.
 
 Enfin, cette branche contient deux captures retouchées — un rectangle gris sur l'adresse du compte de test — et un fichier `vercel.json` qui demande à Vercel de ne pas la construire.
+
+## 10. Corrections apportées à ce rapport
+
+- **28/11, 19:00 UTC — C5, C1 et lot 1.** La première version disait que l'accueil affichait 35 cartes de match. C'est faux : il en affiche six pour aujourd'hui, suivies d'un bouton « Voir les 35 matchs du jour », puis cinq pour demain. J'avais regardé le haut de la capture et lu un compteur comme un nombre de cartes ; l'erreur est apparue en ouvrant le code pour le lot 1. La page compte donc cinq blocs de pronostics, pas quatre. La tâche 1d du plan, qui proposait de limiter la liste à dix matchs, n'avait pas lieu d'être et a été remplacée.
