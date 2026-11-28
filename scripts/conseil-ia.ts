@@ -31,6 +31,22 @@ export function lireDemande(texte: string): { modeles: Record<string, string>; q
   return Object.keys(choisis).length ? { modeles: choisis, question: reste } : { modeles: PANELS.grands, question: `${m?.[1] ?? ""} ${reste}`.trim() };
 }
 
+const IMG = /\.(jpe?g|png|webp)$/i;
+/** Captures citées avec @branche:chemin.jpg (28/11) : envoyées aux modèles comme images, pour un avis sur l'interface. */
+async function imagesCitees(texte: string): Promise<{ chemin: string; url: string }[]> {
+  const out: { chemin: string; url: string }[] = [];
+  for (const c of citations(texte).filter((c) => c.branche && IMG.test(c.chemin) && !interdit(c.chemin))) {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/${encodeURIComponent(c.branche!)}/${c.chemin}`);
+      if (!r.ok) continue;
+      const b = Buffer.from(await r.arrayBuffer());
+      if (b.length > 4_000_000) continue;
+      out.push({ chemin: `${c.branche}:${c.chemin}`, url: `data:image/${/png$/i.test(c.chemin) ? "png" : /webp$/i.test(c.chemin) ? "webp" : "jpeg"};base64,${b.toString("base64")}` });
+    } catch { /* ignorée */ }
+  }
+  return out;
+}
+
 const interdit = (c: string) => /(^|\/)\.env|secret|\.pem$|\.key$/i.test(c) || c.includes("..");
 /** Fichiers du dépôt cités avec @chemin (branche main) ou @branche:chemin (lecture seule, taille limitée, jamais de secrets). */
 export function fichiersCites(texte: string): { chemin: string; contenu: string }[] {
@@ -42,12 +58,12 @@ export function citations(texte: string): { branche: string | null; chemin: stri
   for (const x of texte.matchAll(/@(?:([\w.-]+):)?([\w./-]+\.\w+)/g)) {
     const k = `${x[1] ?? ""}:${x[2]}`; if (vus.has(k)) continue; vus.add(k); out.push({ branche: x[1] ?? null, chemin: x[2] });
   }
-  return out.slice(0, 6);
+  return out.slice(0, 16);
 }
 /** Fichiers cités sur une autre branche, lus par l'API GitHub. */
 async function fichiersAutresBranches(texte: string) {
   const out: { chemin: string; contenu: string }[] = [];
-  for (const c of citations(texte).filter((c) => c.branche && !interdit(c.chemin))) {
+  for (const c of citations(texte).filter((c) => c.branche && !interdit(c.chemin) && !IMG.test(c.chemin))) {
     try {
       const j = await gh(`/contents/${c.chemin}?ref=${encodeURIComponent(c.branche!)}`) as { content?: string };
       if (j.content) out.push({ chemin: `${c.branche}:${c.chemin}`, contenu: Buffer.from(j.content, "base64").toString("utf8").slice(0, MAX_FICHIER) });
@@ -65,12 +81,12 @@ const gh = async (chemin: string, init?: RequestInit) => {
 
 type Reponse = { nom: string; modele: string; texte: string; cout: number | null; ms: number; erreur?: string };
 
-async function demander(nom: string, modele: string, prompt: string): Promise<Reponse> {
+async function demander(nom: string, modele: string, prompt: string, images: { url: string }[] = []): Promise<Reponse> {
   const t0 = Date.now();
   try {
     const r = await fetch("https://openrouter.ai/api/v1/chat/completions", { method: "POST",
       headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: modele, max_tokens: MAX_SORTIE, messages: [{ role: "user", content: prompt }] }) });
+      body: JSON.stringify({ model: modele, max_tokens: MAX_SORTIE, messages: [{ role: "user", content: images.length ? [{ type: "text", text: prompt }, ...images.map((i) => ({ type: "image_url", image_url: { url: i.url } }))] : prompt }] }) });
     const j = await r.json() as { model?: string; usage?: { cost?: number }; choices?: { message?: { content?: string | null }; finish_reason?: string }[]; error?: { message?: string } };
     const texte = j.choices?.[0]?.message?.content?.trim();
     if (!r.ok || !texte) return { nom, modele, texte: "", cout: j.usage?.cost ?? null, ms: Date.now() - t0, erreur: j.error?.message ?? `pas de réponse (${j.choices?.[0]?.finish_reason ?? r.status})` };
@@ -87,6 +103,7 @@ async function main() {
   const { modeles, question } = lireDemande(process.env.DECLENCHEUR || "/conseil");
   const fil = [`# ${issue.title}`, issue.body ?? "", ...commentaires.map((c) => `--- commentaire de ${c.user.login} ---\n${c.body}`)].join("\n\n");
   const fichiers = [...fichiersCites(`${fil}\n${question}`), ...await fichiersAutresBranches(`${fil}\n${question}`)];
+  const images = await imagesCitees(`${fil}\n${question}`);
   const prompt = [
     "Tu fais partie d'un conseil de plusieurs IA consulté par Mounir, porteur de projets à Abidjan (BETWISE : application d'analyse de paris sportifs, Next.js + Supabase, une vingtaine de testeurs). Claude, qui développe le projet, fera la synthèse des avis.",
     "Donne ton avis indépendant, en français, concret et critique : ce qui est juste, ce qui est faux ou manquant, les risques, et ta recommandation n°1. 15 lignes au plus. Pas de flatterie, et dis-le quand tu n'es pas sûr.",
@@ -95,17 +112,24 @@ async function main() {
     ...fichiers.map((f) => `Fichier ${f.chemin} :\n${f.contenu}`),
   ].join("\n\n");
 
-  const reponses = await Promise.all(Object.entries(modeles).map(([nom, modele]) => demander(nom, modele, prompt)));
+  const reponses = await Promise.all(Object.entries(modeles).map(([nom, modele]) => demander(nom, modele, images.length ? `${prompt}\n\nCaptures d'écran jointes (${images.length}), dans l'ordre : ${images.map((i) => i.chemin).join(", ")}.` : prompt, images)));
   const valides = reponses.filter((r) => !r.erreur);
 
   // Synthèse par Claude : convergences, désaccords, et ce qu'il propose d'en retenir
   let synthese = "", coutSynthese: number | null = null;
+  const consigne = `Voici la question et les avis de plusieurs IA. Les IA ont lu le fil et, s'il y en a, ces fichiers : ${[...fichiers.map((f) => f.chemin), ...images.map((x) => x.chemin)].join(", ") || "aucun"} (tu ne les as pas sous les yeux). Fais-en la synthèse pour Mounir, en français, 12 lignes au plus : points d'accord, désaccords, ce qui te semble faux, et ce que tu proposes de retenir. Ne répète pas les avis.\n\nQuestion : ${question || issue.title}\n\n${valides.map((r) => `### ${r.nom}\n${r.texte}`).join("\n\n")}`;
   if (process.env.ANTHROPIC_API_KEY && valides.length) {
-    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-    const res = await client.messages.create({ model: process.env.CLAUDE_TIPSTER_MODEL || "claude-sonnet-5-5", max_tokens: 1500,
-      messages: [{ role: "user", content: `Voici la question et les avis de plusieurs IA. Les IA ont lu le fil et, s'il y en a, ces fichiers : ${fichiers.map((f) => f.chemin).join(", ") || "aucun"} (tu ne les as pas sous les yeux). Fais-en la synthèse pour Mounir, en français, 12 lignes au plus : points d'accord, désaccords, ce qui te semble faux, et ce que tu proposes de retenir. Ne répète pas les avis.\n\nQuestion : ${question || issue.title}\n\n${valides.map((r) => `### ${r.nom}\n${r.texte}`).join("\n\n")}` }] });
-    synthese = res.content.filter((c): c is Anthropic.TextBlock => c.type === "text").map((c) => c.text).join("\n").trim();
-    coutSynthese = Math.round((res.usage.input_tokens * 2e-6 + res.usage.output_tokens * 1e-5) * 10000) / 10000;
+    try {
+      const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+      const res = await client.messages.create({ model: process.env.CLAUDE_TIPSTER_MODEL || "claude-sonnet-5-5", max_tokens: 1500, messages: [{ role: "user", content: consigne }] });
+      synthese = res.content.filter((c): c is Anthropic.TextBlock => c.type === "text").map((c) => c.text).join("\n").trim();
+      coutSynthese = Math.round((res.usage.input_tokens * 2e-6 + res.usage.output_tokens * 1e-5) * 10000) / 10000;
+    } catch (e) { console.warn("synthèse Anthropic impossible, relais OpenRouter :", e instanceof Error ? e.message : e); }
+  }
+  // Relais (28/11) : crédit Anthropic épuisé → même modèle par OpenRouter
+  if (!synthese && valides.length) {
+    const r = await demander("Claude (synthèse)", "anthropic/claude-sonnet-5.5", consigne);
+    if (!r.erreur) { synthese = r.texte; coutSynthese = r.cout; }
   }
   const total = reponses.reduce((s, r) => s + (r.cout ?? 0), 0) + (coutSynthese ?? 0);
   const corps = [
