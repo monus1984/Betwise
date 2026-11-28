@@ -1,0 +1,5521 @@
+{
+ "quand": "2026-11-28T17:05:36.751Z",
+ "base": "https://betwise-iota.vercel.app",
+ "sourcesMasquees": 12,
+ "ecrans": [
+  {
+   "passe": "clair",
+   "nom": "00a-connexion",
+   "chemin": "/connexion",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/connexion",
+   "ms": 1129,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 5,
+    "sous24": 1,
+    "sous44": 2,
+    "exemplesSous24": [
+     "S’inscrire"
+    ]
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {},
+   "betster": null,
+   "noeuds": 67,
+   "perf": {
+    "ttfb": 33,
+    "dom": 292,
+    "charge": 344,
+    "ko": 250
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "00b-inscription",
+   "chemin": "/inscription",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/inscription",
+   "ms": 906,
+   "erreurs": [],
+   "hauteur": 840,
+   "ecrans": 1.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 7,
+    "sous24": 2,
+    "sous44": 3,
+    "exemplesSous24": [
+     "INPUT",
+     "Se connecter"
+    ]
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {},
+   "betster": null,
+   "noeuds": 77,
+   "perf": {
+    "ttfb": 4,
+    "dom": 197,
+    "charge": 236,
+    "ko": 7
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "01-predictions",
+   "chemin": "/",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/",
+   "ms": 6818,
+   "erreurs": [],
+   "hauteur": 8785,
+   "ecrans": 11.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 82,
+    "sous24": 7,
+    "sous44": 54,
+    "exemplesSous24": [
+     "Toutes les options ›",
+     "Tous ›"
+    ]
+   },
+   "images": {
+    "total": 14,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 95,
+    "10.5": 118,
+    "11.5": 59
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 67
+   },
+   "noeuds": 902,
+   "perf": {
+    "ttfb": 17,
+    "dom": 4893,
+    "charge": 4941,
+    "ko": 350
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "01b-predictions-audacieux",
+   "chemin": "/",
+   "note": "onglet Audacieux des coups du jour",
+   "statut": 200,
+   "arrivee": "/",
+   "ms": 3910,
+   "erreurs": [],
+   "hauteur": 8780,
+   "ecrans": 11.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 82,
+    "sous24": 7,
+    "sous44": 54,
+    "exemplesSous24": [
+     "Toutes les options ›",
+     "Tous ›"
+    ]
+   },
+   "images": {
+    "total": 14,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 95,
+    "10.5": 118,
+    "11.5": 59
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 67
+   },
+   "noeuds": 899,
+   "perf": {
+    "ttfb": 6,
+    "dom": 2737,
+    "charge": 2738,
+    "ko": 59
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "01c-predictions-aide",
+   "chemin": "/",
+   "note": "aide ouverte",
+   "statut": 200,
+   "arrivee": "/",
+   "ms": 4014,
+   "erreurs": [],
+   "hauteur": 8785,
+   "ecrans": 11.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 85,
+    "sous24": 7,
+    "sous44": 58,
+    "exemplesSous24": [
+     "Toutes les options ›",
+     "Tous ›"
+    ]
+   },
+   "images": {
+    "total": 13,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 100,
+    "10.5": 118,
+    "11.5": 59
+   },
+   "betster": null,
+   "noeuds": 924,
+   "perf": {
+    "ttfb": 5,
+    "dom": 2928,
+    "charge": 2951,
+    "ko": 58
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02-matchs",
+   "chemin": "/matchs",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs",
+   "ms": 2623,
+   "erreurs": [],
+   "hauteur": 3149,
+   "ecrans": 4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 300,
+    "sous24": 0,
+    "sous44": 131,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 235,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 74,
+    "11": 8,
+    "10.5": 16,
+    "9.5": 10,
+    "11.5": 206
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 202
+   },
+   "noeuds": 2831,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1111,
+    "charge": 1112,
+    "ko": 55
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02b-matchs-championnat-ouvert",
+   "chemin": "/matchs",
+   "note": "premier championnat déroulé",
+   "statut": 200,
+   "arrivee": "/matchs",
+   "ms": 2545,
+   "erreurs": [],
+   "hauteur": 3808,
+   "ecrans": 4.9,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 301,
+    "sous24": 0,
+    "sous44": 132,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 235,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 74,
+    "11": 8,
+    "10.5": 16,
+    "9.5": 10,
+    "11.5": 206
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 2
+   },
+   "noeuds": 2831,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1111,
+    "charge": 1111,
+    "ko": 53
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02c-matchs-hier",
+   "chemin": "/matchs?d=2026-11-27",
+   "note": "veille : matchs terminés, scores",
+   "statut": 200,
+   "arrivee": "/matchs?d=2026-11-27",
+   "ms": 2111,
+   "erreurs": [],
+   "hauteur": 2560,
+   "ecrans": 3.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 123,
+    "sous24": 0,
+    "sous44": 37,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 83,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 41,
+    "11": 7,
+    "10.5": 10,
+    "11.5": 96
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 2
+   },
+   "noeuds": 1192,
+   "perf": {
+    "ttfb": 5,
+    "dom": 986,
+    "charge": 995,
+    "ko": 31
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02d-matchs-termines",
+   "chemin": "/matchs?s=termines&d=2026-11-28",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?s=termines&d=2026-11-28",
+   "ms": 2337,
+   "erreurs": [],
+   "hauteur": 5386,
+   "ecrans": 6.9,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 136,
+    "sous24": 0,
+    "sous44": 47,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 93,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 37,
+    "11": 7,
+    "11.5": 88
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 110
+   },
+   "noeuds": 1215,
+   "perf": {
+    "ttfb": 5,
+    "dom": 916,
+    "charge": 918,
+    "ko": 55
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02e-matchs-a-venir",
+   "chemin": "/matchs?s=programmes&d=2026-11-28",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?s=programmes&d=2026-11-28",
+   "ms": 2441,
+   "erreurs": [],
+   "hauteur": 2722,
+   "ecrans": 3.5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 193,
+    "sous24": 0,
+    "sous44": 100,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 93,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 78,
+    "11": 7,
+    "10.5": 16,
+    "9.5": 13,
+    "11.5": 124
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 121
+   },
+   "noeuds": 1489,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1039,
+    "charge": 1040,
+    "ko": 37
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02f-matchs-direct",
+   "chemin": "/matchs?f=direct",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?f=direct",
+   "ms": 2267,
+   "erreurs": [],
+   "hauteur": 3672,
+   "ecrans": 4.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 129,
+    "sous24": 0,
+    "sous44": 65,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 51,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 37,
+    "11": 7,
+    "11.5": 110
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 77
+   },
+   "noeuds": 904,
+   "perf": {
+    "ttfb": 5,
+    "dom": 895,
+    "charge": 897,
+    "ko": 47
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02g-matchs-suivis",
+   "chemin": "/matchs?f=suivis",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?f=suivis",
+   "ms": 1479,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 33,
+    "sous24": 0,
+    "sous44": 9,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 37,
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 7
+   },
+   "noeuds": 189,
+   "perf": {
+    "ttfb": 5,
+    "dom": 660,
+    "charge": 660,
+    "ko": 14
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02h-matchs-recherche",
+   "chemin": "/matchs?q=barcelona",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?q=barcelona",
+   "ms": 1975,
+   "erreurs": [],
+   "hauteur": 1299,
+   "ecrans": 1.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 35,
+    "sous24": 0,
+    "sous44": 18,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 17,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 15,
+    "11": 6,
+    "11.5": 16,
+    "9.5": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 21
+   },
+   "noeuds": 305,
+   "perf": {
+    "ttfb": 5,
+    "dom": 715,
+    "charge": 722,
+    "ko": 26
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02i-matchs-recherche-vide",
+   "chemin": "/matchs?q=zzqqxx",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?q=zzqqxx",
+   "ms": 1273,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 10,
+    "sous24": 0,
+    "sous44": 4,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 95,
+   "perf": {
+    "ttfb": 9,
+    "dom": 529,
+    "charge": 529,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "02j-matchs-aide",
+   "chemin": "/matchs",
+   "note": "aide ouverte",
+   "statut": 200,
+   "arrivee": "/matchs",
+   "ms": 2339,
+   "erreurs": [],
+   "hauteur": 3149,
+   "ecrans": 4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 302,
+    "sous24": 0,
+    "sous44": 134,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 234,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 74,
+    "11": 13,
+    "10.5": 16,
+    "9.5": 10,
+    "11.5": 206
+   },
+   "betster": null,
+   "noeuds": 2857,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1045,
+    "charge": 1046,
+    "ko": 50
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03a-match-analyse",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1831,
+   "erreurs": [],
+   "hauteur": 8323,
+   "ecrans": 10.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 2,
+    "exemples": [
+     "Club Atlético de Madrid et plus de 1,5 buts · Be",
+     "Club Atlético de Madrid · 1xBet"
+    ]
+   },
+   "cibles": {
+    "total": 285,
+    "sous24": 25,
+    "sous44": 104,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Buts de Elche : nombre exact, pair ou impair▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 194,
+    "11": 385,
+    "11.5": 12
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 197
+   },
+   "noeuds": 1609,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1006,
+    "charge": 1016,
+    "ko": 38
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03b-match-stats",
+   "chemin": "/matchs/<id>?t=stats",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=stats",
+   "ms": 2171,
+   "erreurs": [],
+   "hauteur": 1600,
+   "ecrans": 2.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 2,
+    "exemples": [
+     "Club Atlético de Madrid",
+     "24 oct. 26vs Deportivo La Coruna"
+    ]
+   },
+   "cibles": {
+    "total": 17,
+    "sous24": 2,
+    "sous44": 10,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "tout le classement ›"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 34,
+    "11": 32
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 275,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1215,
+    "charge": 1221,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03c-match-compos",
+   "chemin": "/matchs/<id>?t=compos",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=compos",
+   "ms": 1550,
+   "erreurs": [],
+   "hauteur": 1069,
+   "ecrans": 1.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 16,
+    "sous24": 1,
+    "sous44": 9,
+    "exemplesSous24": [
+     "‹ Matchs"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 11,
+    "11.5": 10
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 5
+   },
+   "noeuds": 169,
+   "perf": {
+    "ttfb": 5,
+    "dom": 676,
+    "charge": 676,
+    "ko": 11
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03c2-match-compos-direct",
+   "chemin": "/matchs/<id>?t=compos",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=compos",
+   "ms": 1883,
+   "erreurs": [],
+   "hauteur": 2303,
+   "ecrans": 3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 5,
+    "exemples": [
+     "Racing Club de Lens · D. Digard",
+     "Anthony Lopes (G)",
+     "Saud Abdulhamid",
+     "B. van den Boomen",
+     "A. El Ouazzani"
+    ]
+   },
+   "cibles": {
+    "total": 17,
+    "sous24": 1,
+    "sous44": 10,
+    "exemplesSous24": [
+     "‹ Matchs"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "9": 1,
+    "10": 2,
+    "11": 19,
+    "10.5": 22,
+    "9.5": 22,
+    "11.5": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 5
+   },
+   "noeuds": 495,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1005,
+    "charge": 1014,
+    "ko": 16
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03d-match-sources",
+   "chemin": "/matchs/<id>?t=sources",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=sources",
+   "ms": 1699,
+   "erreurs": [],
+   "hauteur": 1414,
+   "ecrans": 1.8,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 19,
+    "sous24": 4,
+    "sous44": 12,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "Coups du jour BETWISE",
+     "Source 5",
+     "Modèle BETWISE"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 23
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 5
+   },
+   "noeuds": 188,
+   "perf": {
+    "ttfb": 5,
+    "dom": 667,
+    "charge": 683,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03e-match-termine",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1454,
+   "erreurs": [],
+   "hauteur": 7146,
+   "ecrans": 9.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 245,
+    "sous24": 14,
+    "sous44": 60,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾",
+     "Résultat et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 202,
+    "11": 389
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 181
+   },
+   "noeuds": 1533,
+   "perf": {
+    "ttfb": 6,
+    "dom": 709,
+    "charge": 710,
+    "ko": 30
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03f-match-termine-stats",
+   "chemin": "/matchs/<id>?t=stats",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=stats",
+   "ms": 1862,
+   "erreurs": [],
+   "hauteur": 2284,
+   "ecrans": 2.9,
+   "debordePage": 0,
+   "coupes": {
+    "n": 1,
+    "exemples": [
+     "Manchester United"
+    ]
+   },
+   "cibles": {
+    "total": 15,
+    "sous24": 2,
+    "sous44": 9,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "tout le classement ›"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 36,
+    "11": 33
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 369,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1088,
+    "charge": 1095,
+    "ko": 14
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03g-match-termine-marches",
+   "chemin": "/matchs/<id>?t=marches",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=marches",
+   "ms": 1391,
+   "erreurs": [],
+   "hauteur": 7146,
+   "ecrans": 9.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 245,
+    "sous24": 14,
+    "sous44": 60,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾",
+     "Résultat et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 202,
+    "11": 389
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 181
+   },
+   "noeuds": 1533,
+   "perf": {
+    "ttfb": 5,
+    "dom": 606,
+    "charge": 607,
+    "ko": 30
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03h-match-en-direct",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1864,
+   "erreurs": [],
+   "hauteur": 7892,
+   "ecrans": 10.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 1,
+    "exemples": [
+     "Pas de nul et moins de 4,5 buts · Betclic"
+    ]
+   },
+   "cibles": {
+    "total": 262,
+    "sous24": 27,
+    "sous44": 68,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾",
+     "Résultat et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 203,
+    "11": 404,
+    "11.5": 12
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 184
+   },
+   "noeuds": 1586,
+   "perf": {
+    "ttfb": 5,
+    "dom": 840,
+    "charge": 841,
+    "ko": 33
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03i-match-sans-cote",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1825,
+   "erreurs": [],
+   "hauteur": 8323,
+   "ecrans": 10.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 2,
+    "exemples": [
+     "Club Atlético de Madrid et plus de 1,5 buts · Be",
+     "Club Atlético de Madrid · 1xBet"
+    ]
+   },
+   "cibles": {
+    "total": 285,
+    "sous24": 25,
+    "sous44": 104,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Buts de Elche : nombre exact, pair ou impair▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 194,
+    "11": 385,
+    "11.5": 12
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 197
+   },
+   "noeuds": 1612,
+   "perf": {
+    "ttfb": 5,
+    "dom": 996,
+    "charge": 996,
+    "ko": 33
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "03j-match-introuvable",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1550,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 1,
+    "sous24": 0,
+    "sous44": 0,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {},
+   "betster": null,
+   "noeuds": 52,
+   "perf": {
+    "ttfb": 5,
+    "dom": 524,
+    "charge": 524,
+    "ko": 7
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "04-classement",
+   "chemin": "/matchs/classement",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/classement",
+   "ms": 1536,
+   "erreurs": [],
+   "hauteur": 1146,
+   "ecrans": 1.5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 5,
+    "exemples": [
+     "Brighton & Hove Albion",
+     "Tottenham Hotspur",
+     "Newcastle United",
+     "Nottingham Forest",
+     "Manchester United"
+    ]
+   },
+   "cibles": {
+    "total": 48,
+    "sous24": 1,
+    "sous44": 42,
+    "exemplesSous24": [
+     "‹ Matchs"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 14
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 3
+   },
+   "noeuds": 481,
+   "perf": {
+    "ttfb": 11,
+    "dom": 531,
+    "charge": 532,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "05a-paris-en-cours",
+   "chemin": "/paris",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris",
+   "ms": 1860,
+   "erreurs": [],
+   "hauteur": 924,
+   "ecrans": 1.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 19,
+    "sous24": 4,
+    "sous44": 13,
+    "exemplesSous24": [
+     "Analyser · modifier ›",
+     "Moi",
+     "Non, ce n’est pas ça",
+     "Supprimer"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 7,
+    "11.5": 3,
+    "10.5": 1
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 7
+   },
+   "noeuds": 143,
+   "perf": {
+    "ttfb": 5,
+    "dom": 706,
+    "charge": 706,
+    "ko": 25
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "05b-paris-regles",
+   "chemin": "/paris?f=regles",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris?f=regles",
+   "ms": 1566,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 14,
+    "sous24": 0,
+    "sous44": 8,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 5
+   },
+   "noeuds": 103,
+   "perf": {
+    "ttfb": 5,
+    "dom": 469,
+    "charge": 469,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "05c-paris-test",
+   "chemin": "/paris?vue=tests",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris?vue=tests",
+   "ms": 1754,
+   "erreurs": [],
+   "hauteur": 6005,
+   "ecrans": 7.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 12,
+    "exemples": [
+     "Academico Viseu",
+     "Renaissance Berkane",
+     "Hamburger SV",
+     "FC Bayern München",
+     "Real Racing Club de Santander",
+     "TSG 1899 Hoffenheim",
+     "Red Bull Salzburg",
+     "Ararat-Armenia",
+     "Real Madrid CF",
+     "Erzurumspor FK",
+     "GO Ahead Eagles",
+     "Fortuna Sittard"
+    ]
+   },
+   "cibles": {
+    "total": 64,
+    "sous24": 45,
+    "sous44": 56,
+    "exemplesSous24": [
+     "Par type de marché",
+     "Par compétition",
+     "Par origine (toi, tes tipsters, le modèle)",
+     "Analyser · modifier ›",
+     "Moi",
+     "Supprimer"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 54,
+    "11.5": 54,
+    "10.5": 14
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 37
+   },
+   "noeuds": 683,
+   "perf": {
+    "ttfb": 5,
+    "dom": 552,
+    "charge": 552,
+    "ko": 36
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "05d-detail-pari",
+   "chemin": "/paris/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris/<id>",
+   "ms": 1516,
+   "erreurs": [],
+   "hauteur": 1650,
+   "ecrans": 2.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 19,
+    "sous24": 3,
+    "sous44": 7,
+    "exemplesSous24": [
+     "‹ Mes paris",
+     "Changer",
+     "Moi"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 3,
+    "11": 15
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 275,
+   "perf": {
+    "ttfb": 5,
+    "dom": 812,
+    "charge": 830,
+    "ko": 31
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "06a-ajouter",
+   "chemin": "/paris/ajouter",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris/ajouter",
+   "ms": 2248,
+   "erreurs": [],
+   "hauteur": 942,
+   "ecrans": 1.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 13,
+    "sous24": 1,
+    "sous44": 3,
+    "exemplesSous24": [
+     "Ajoute la source"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 130,
+   "perf": {
+    "ttfb": 5,
+    "dom": 487,
+    "charge": 529,
+    "ko": 17
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "06b-nouveau-pari",
+   "chemin": "/nouveau",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/nouveau",
+   "ms": 1528,
+   "erreurs": [],
+   "hauteur": 1743,
+   "ecrans": 2.2,
+   "debordePage": 8,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 100,
+    "sous24": 0,
+    "sous44": 69,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 439,
+   "perf": {
+    "ttfb": 5,
+    "dom": 788,
+    "charge": 789,
+    "ko": 27
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "06c-nouveau-test",
+   "chemin": "/nouveau?test=1",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/nouveau?test=1",
+   "ms": 1344,
+   "erreurs": [],
+   "hauteur": 1960,
+   "ecrans": 2.5,
+   "debordePage": 8,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 100,
+    "sous24": 0,
+    "sous44": 69,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 439,
+   "perf": {
+    "ttfb": 6,
+    "dom": 535,
+    "charge": 536,
+    "ko": 20
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "06d-importer",
+   "chemin": "/import",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/import",
+   "ms": 1299,
+   "erreurs": [],
+   "hauteur": 1305,
+   "ecrans": 1.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 15,
+    "sous24": 0,
+    "sous44": 5,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 7
+   },
+   "betster": null,
+   "noeuds": 125,
+   "perf": {
+    "ttfb": 6,
+    "dom": 412,
+    "charge": 412,
+    "ko": 27
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "06e-importer-test",
+   "chemin": "/import?test=1",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/import?test=1",
+   "ms": 1471,
+   "erreurs": [],
+   "hauteur": 1387,
+   "ecrans": 1.8,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 15,
+    "sous24": 0,
+    "sous44": 5,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 7
+   },
+   "betster": null,
+   "noeuds": 127,
+   "perf": {
+    "ttfb": 5,
+    "dom": 621,
+    "charge": 621,
+    "ko": 12
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "07a-coach",
+   "chemin": "/coach",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/coach",
+   "ms": 1823,
+   "erreurs": [],
+   "hauteur": 1372,
+   "ecrans": 1.8,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 21,
+    "sous24": 2,
+    "sous44": 11,
+    "exemplesSous24": [
+     "Bilan détaillé ›",
+     "Fixer mon budget"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 11,
+    "11.5": 2
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 10
+   },
+   "noeuds": 176,
+   "perf": {
+    "ttfb": 6,
+    "dom": 726,
+    "charge": 726,
+    "ko": 22
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "07b-coach-discussion",
+   "chemin": "/coach?v=discussion",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/coach?v=discussion",
+   "ms": 1317,
+   "erreurs": [],
+   "hauteur": 973,
+   "ecrans": 1.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 17,
+    "sous24": 1,
+    "sous44": 7,
+    "exemplesSous24": [
+     "Reprendre la précédente"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 99,
+   "perf": {
+    "ttfb": 5,
+    "dom": 443,
+    "charge": 507,
+    "ko": 8
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "07c-bankroll",
+   "chemin": "/bankroll",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/bankroll",
+   "ms": 1795,
+   "erreurs": [],
+   "hauteur": 1054,
+   "ecrans": 1.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 14,
+    "sous24": 0,
+    "sous44": 8,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 13
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 129,
+   "perf": {
+    "ttfb": 6,
+    "dom": 541,
+    "charge": 542,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "07d-montantes",
+   "chemin": "/montantes",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/montantes",
+   "ms": 1766,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 12,
+    "sous24": 0,
+    "sous44": 4,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5,
+    "11.5": 4
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 108,
+   "perf": {
+    "ttfb": 5,
+    "dom": 537,
+    "charge": 537,
+    "ko": 14
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "07e-montante",
+   "chemin": "/montantes/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/montantes/<id>",
+   "ms": 2267,
+   "erreurs": [],
+   "hauteur": 1633,
+   "ecrans": 2.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 28,
+    "sous24": 0,
+    "sous44": 19,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 23,
+    "11.5": 9
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 19
+   },
+   "noeuds": 186,
+   "perf": {
+    "ttfb": 6,
+    "dom": 1379,
+    "charge": 1392,
+    "ko": 22
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "07f-options",
+   "chemin": "/options",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/options",
+   "ms": 1961,
+   "erreurs": [],
+   "hauteur": 5169,
+   "ecrans": 6.6,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 188,
+    "sous24": 81,
+    "sous44": 142,
+    "exemplesSous24": [
+     "Tester",
+     "⋯",
+     "Voir les 68 options"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 40,
+    "11": 195
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 125
+   },
+   "noeuds": 737,
+   "perf": {
+    "ttfb": 5,
+    "dom": 646,
+    "charge": 646,
+    "ko": 54
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08a-sources",
+   "chemin": "/sources",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources",
+   "ms": 3232,
+   "erreurs": [],
+   "hauteur": 3144,
+   "ecrans": 4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 31,
+    "sous24": 11,
+    "sous44": 18,
+    "exemplesSous24": [
+     "Tout le détail ›",
+     "Arouca – Rio Avesam. 15:30 · Liga Portugal",
+     "PSV – GO Ahead Eaglessam. 17:45 · Eredivisie"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 82
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 22
+   },
+   "noeuds": 267,
+   "perf": {
+    "ttfb": 5,
+    "dom": 2035,
+    "charge": 2035,
+    "ko": 33
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08b-sources-analyse",
+   "chemin": "/sources?f=analyse",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources?f=analyse",
+   "ms": 1580,
+   "erreurs": [],
+   "hauteur": 1323,
+   "ecrans": 1.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 16,
+    "sous24": 3,
+    "sous44": 10,
+    "exemplesSous24": [
+     "Coups du jour BETWISESite de prédictions ›",
+     "Source 12Page Facebook ›",
+     "MoiMes propres choix ›"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 49
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 7
+   },
+   "noeuds": 195,
+   "perf": {
+    "ttfb": 5,
+    "dom": 425,
+    "charge": 425,
+    "ko": 19
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08d-sources-suivies",
+   "chemin": "/sources?f=suivies",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources?f=suivies",
+   "ms": 1858,
+   "erreurs": [],
+   "hauteur": 1205,
+   "ecrans": 1.5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 34,
+    "sous24": 0,
+    "sous44": 7,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 15,
+    "11": 6
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 25
+   },
+   "noeuds": 273,
+   "perf": {
+    "ttfb": 5,
+    "dom": 360,
+    "charge": 361,
+    "ko": 23
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08c-sources-classement",
+   "chemin": "/sources?f=classement",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources?f=classement",
+   "ms": 2710,
+   "erreurs": [],
+   "hauteur": 2104,
+   "ecrans": 2.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 29,
+    "sous24": 0,
+    "sous44": 8,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 7,
+    "11": 49
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 20
+   },
+   "noeuds": 214,
+   "perf": {
+    "ttfb": 5,
+    "dom": 402,
+    "charge": 402,
+    "ko": 24
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08d-sources-decouvrir",
+   "chemin": "/sources?f=decouvrir",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources?f=decouvrir",
+   "ms": 2586,
+   "erreurs": [],
+   "hauteur": 1580,
+   "ecrans": 2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 35,
+    "sous24": 0,
+    "sous44": 7,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 15,
+    "11": 6
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 26
+   },
+   "noeuds": 268,
+   "perf": {
+    "ttfb": 5,
+    "dom": 780,
+    "charge": 781,
+    "ko": 23
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08e-source-modele",
+   "chemin": "/sources/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/<id>",
+   "ms": 1413,
+   "erreurs": [],
+   "hauteur": 11196,
+   "ecrans": 14.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 67,
+    "sous24": 1,
+    "sous44": 61,
+    "exemplesSous24": [
+     "‹ Sources"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 65,
+    "11": 278
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 3
+   },
+   "noeuds": 1322,
+   "perf": {
+    "ttfb": 5,
+    "dom": 868,
+    "charge": 869,
+    "ko": 35
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08f-source-coups-du-jour",
+   "chemin": "/sources/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/<id>",
+   "ms": 2304,
+   "erreurs": [],
+   "hauteur": 10473,
+   "ecrans": 13.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 23,
+    "sous24": 1,
+    "sous44": 16,
+    "exemplesSous24": [
+     "‹ Sources"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 65,
+    "11": 278
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 1517,
+   "perf": {
+    "ttfb": 6,
+    "dom": 1307,
+    "charge": 1318,
+    "ko": 34
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08g-nouvelle-source",
+   "chemin": "/sources/nouvelle",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/nouvelle",
+   "ms": 1427,
+   "erreurs": [],
+   "hauteur": 1097,
+   "ecrans": 1.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 15,
+    "sous24": 3,
+    "sous44": 3,
+    "exemplesSous24": [
+     "‹ Sources",
+     "INPUT"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 7
+   },
+   "noeuds": 119,
+   "perf": {
+    "ttfb": 5,
+    "dom": 311,
+    "charge": 356,
+    "ko": 9
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "08h-comparer",
+   "chemin": "/sources/comparer",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/comparer",
+   "ms": 1660,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 10,
+    "sous24": 0,
+    "sous44": 4,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 131,
+   "perf": {
+    "ttfb": 5,
+    "dom": 643,
+    "charge": 643,
+    "ko": 11
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "09a-bilan",
+   "chemin": "/bilan",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/bilan",
+   "ms": 1845,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 13,
+    "sous24": 1,
+    "sous44": 7,
+    "exemplesSous24": [
+     "importe un ticket"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 97,
+   "perf": {
+    "ttfb": 5,
+    "dom": 525,
+    "charge": 525,
+    "ko": 12
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "09b-notifications",
+   "chemin": "/notifications",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/notifications",
+   "ms": 1438,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 7,
+    "sous24": 0,
+    "sous44": 1,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 2
+   },
+   "noeuds": 92,
+   "perf": {
+    "ttfb": 6,
+    "dom": 403,
+    "charge": 403,
+    "ko": 10
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "09c-reglages",
+   "chemin": "/reglages",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/reglages",
+   "ms": 1582,
+   "erreurs": [],
+   "hauteur": 833,
+   "ecrans": 1.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 1,
+    "exemples": [
+     "Connecté : audit@betwise.invalid"
+    ]
+   },
+   "cibles": {
+    "total": 13,
+    "sous24": 1,
+    "sous44": 4,
+    "exemplesSous24": [
+     "Voir les notifications reçues"
+    ]
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 115,
+   "perf": {
+    "ttfb": 5,
+    "dom": 395,
+    "charge": 395,
+    "ko": 15
+   },
+   "a11y": []
+  },
+  {
+   "passe": "clair",
+   "nom": "10-page-inexistante",
+   "chemin": "/page-qui-n-existe-pas",
+   "note": null,
+   "statut": 404,
+   "arrivee": "/page-qui-n-existe-pas",
+   "ms": 1020,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 404 ()"
+   ],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 1,
+    "sous24": 0,
+    "sous44": 0,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {},
+   "betster": null,
+   "noeuds": 44,
+   "perf": {
+    "ttfb": 5,
+    "dom": 193,
+    "charge": 239,
+    "ko": 5
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "00a-connexion",
+   "chemin": "/connexion",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/connexion",
+   "ms": 1056,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 5,
+    "sous24": 1,
+    "sous44": 2,
+    "exemplesSous24": [
+     "S’inscrire"
+    ]
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {},
+   "betster": null,
+   "noeuds": 60,
+   "perf": {
+    "ttfb": 18,
+    "dom": 236,
+    "charge": 329,
+    "ko": 250
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "00b-inscription",
+   "chemin": "/inscription",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/inscription",
+   "ms": 925,
+   "erreurs": [],
+   "hauteur": 840,
+   "ecrans": 1.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 7,
+    "sous24": 2,
+    "sous44": 3,
+    "exemplesSous24": [
+     "INPUT",
+     "Se connecter"
+    ]
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {},
+   "betster": null,
+   "noeuds": 72,
+   "perf": {
+    "ttfb": 4,
+    "dom": 186,
+    "charge": 242,
+    "ko": 7
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "01-predictions",
+   "chemin": "/",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/",
+   "ms": 5504,
+   "erreurs": [],
+   "hauteur": 8785,
+   "ecrans": 11.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 82,
+    "sous24": 7,
+    "sous44": 54,
+    "exemplesSous24": [
+     "Toutes les options ›",
+     "Tous ›"
+    ]
+   },
+   "images": {
+    "total": 14,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 95,
+    "10.5": 118,
+    "11.5": 59
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 67
+   },
+   "noeuds": 899,
+   "perf": {
+    "ttfb": 17,
+    "dom": 4551,
+    "charge": 4565,
+    "ko": 350
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "01b-predictions-audacieux",
+   "chemin": "/",
+   "note": "onglet Audacieux des coups du jour",
+   "statut": 200,
+   "arrivee": "/",
+   "ms": 3929,
+   "erreurs": [],
+   "hauteur": 8780,
+   "ecrans": 11.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 82,
+    "sous24": 7,
+    "sous44": 54,
+    "exemplesSous24": [
+     "Toutes les options ›",
+     "Tous ›"
+    ]
+   },
+   "images": {
+    "total": 14,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 95,
+    "10.5": 118,
+    "11.5": 59
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 67
+   },
+   "noeuds": 895,
+   "perf": {
+    "ttfb": 6,
+    "dom": 2887,
+    "charge": 2910,
+    "ko": 56
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "01c-predictions-aide",
+   "chemin": "/",
+   "note": "aide ouverte",
+   "statut": 200,
+   "arrivee": "/",
+   "ms": 4755,
+   "erreurs": [],
+   "hauteur": 8785,
+   "ecrans": 11.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 85,
+    "sous24": 7,
+    "sous44": 58,
+    "exemplesSous24": [
+     "Toutes les options ›",
+     "Tous ›"
+    ]
+   },
+   "images": {
+    "total": 13,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 100,
+    "10.5": 118,
+    "11.5": 59
+   },
+   "betster": null,
+   "noeuds": 927,
+   "perf": {
+    "ttfb": 5,
+    "dom": 3735,
+    "charge": 3735,
+    "ko": 54
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02-matchs",
+   "chemin": "/matchs",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs",
+   "ms": 2128,
+   "erreurs": [],
+   "hauteur": 3142,
+   "ecrans": 4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 294,
+    "sous24": 0,
+    "sous44": 125,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 235,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 74,
+    "11": 8,
+    "10.5": 16,
+    "9.5": 10,
+    "11.5": 203
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 202
+   },
+   "noeuds": 2813,
+   "perf": {
+    "ttfb": 5,
+    "dom": 970,
+    "charge": 971,
+    "ko": 54
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02b-matchs-championnat-ouvert",
+   "chemin": "/matchs",
+   "note": "premier championnat déroulé",
+   "statut": 200,
+   "arrivee": "/matchs",
+   "ms": 2452,
+   "erreurs": [],
+   "hauteur": 3801,
+   "ecrans": 4.9,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 295,
+    "sous24": 0,
+    "sous44": 126,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 235,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 74,
+    "11": 8,
+    "10.5": 16,
+    "9.5": 10,
+    "11.5": 203
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 2
+   },
+   "noeuds": 2815,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1069,
+    "charge": 1070,
+    "ko": 52
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02c-matchs-hier",
+   "chemin": "/matchs?d=2026-11-27",
+   "note": "veille : matchs terminés, scores",
+   "statut": 200,
+   "arrivee": "/matchs?d=2026-11-27",
+   "ms": 2254,
+   "erreurs": [],
+   "hauteur": 2560,
+   "ecrans": 3.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 123,
+    "sous24": 0,
+    "sous44": 37,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 83,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 41,
+    "11": 7,
+    "10.5": 10,
+    "11.5": 96
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 2
+   },
+   "noeuds": 1201,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1191,
+    "charge": 1192,
+    "ko": 27
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02d-matchs-termines",
+   "chemin": "/matchs?s=termines&d=2026-11-28",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?s=termines&d=2026-11-28",
+   "ms": 2025,
+   "erreurs": [],
+   "hauteur": 5859,
+   "ecrans": 7.5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 145,
+    "sous24": 0,
+    "sous44": 49,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 105,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 37,
+    "11": 7,
+    "11.5": 92
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 119
+   },
+   "noeuds": 1325,
+   "perf": {
+    "ttfb": 6,
+    "dom": 777,
+    "charge": 778,
+    "ko": 60
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02e-matchs-a-venir",
+   "chemin": "/matchs?s=programmes&d=2026-11-28",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?s=programmes&d=2026-11-28",
+   "ms": 2147,
+   "erreurs": [],
+   "hauteur": 2722,
+   "ecrans": 3.5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 193,
+    "sous24": 0,
+    "sous44": 100,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 93,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 78,
+    "11": 7,
+    "10.5": 16,
+    "9.5": 13,
+    "11.5": 124
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 121
+   },
+   "noeuds": 1489,
+   "perf": {
+    "ttfb": 5,
+    "dom": 906,
+    "charge": 906,
+    "ko": 33
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02f-matchs-direct",
+   "chemin": "/matchs?f=direct",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?f=direct",
+   "ms": 1750,
+   "erreurs": [],
+   "hauteur": 3137,
+   "ecrans": 4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 112,
+    "sous24": 0,
+    "sous44": 56,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 37,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 37,
+    "11": 7,
+    "11.5": 101
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 67
+   },
+   "noeuds": 749,
+   "perf": {
+    "ttfb": 6,
+    "dom": 778,
+    "charge": 778,
+    "ko": 38
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02g-matchs-suivis",
+   "chemin": "/matchs?f=suivis",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?f=suivis",
+   "ms": 1343,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 33,
+    "sous24": 0,
+    "sous44": 9,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 37,
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 7
+   },
+   "noeuds": 184,
+   "perf": {
+    "ttfb": 6,
+    "dom": 490,
+    "charge": 490,
+    "ko": 10
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02h-matchs-recherche",
+   "chemin": "/matchs?q=barcelona",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?q=barcelona",
+   "ms": 1832,
+   "erreurs": [],
+   "hauteur": 1299,
+   "ecrans": 1.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 35,
+    "sous24": 0,
+    "sous44": 18,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 17,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 15,
+    "11": 6,
+    "11.5": 16,
+    "9.5": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 21
+   },
+   "noeuds": 308,
+   "perf": {
+    "ttfb": 9,
+    "dom": 632,
+    "charge": 632,
+    "ko": 23
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02i-matchs-recherche-vide",
+   "chemin": "/matchs?q=zzqqxx",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs?q=zzqqxx",
+   "ms": 2812,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 10,
+    "sous24": 0,
+    "sous44": 4,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 102,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1622,
+    "charge": 1622,
+    "ko": 9
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "02j-matchs-aide",
+   "chemin": "/matchs",
+   "note": "aide ouverte",
+   "statut": 200,
+   "arrivee": "/matchs",
+   "ms": 2241,
+   "erreurs": [],
+   "hauteur": 3142,
+   "ecrans": 4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 295,
+    "sous24": 0,
+    "sous44": 127,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 234,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 74,
+    "11": 13,
+    "10.5": 16,
+    "9.5": 10,
+    "11.5": 203
+   },
+   "betster": null,
+   "noeuds": 2835,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1137,
+    "charge": 1137,
+    "ko": 47
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03a-match-analyse",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1755,
+   "erreurs": [],
+   "hauteur": 8323,
+   "ecrans": 10.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 2,
+    "exemples": [
+     "Club Atlético de Madrid et plus de 1,5 buts · Be",
+     "Club Atlético de Madrid · 1xBet"
+    ]
+   },
+   "cibles": {
+    "total": 285,
+    "sous24": 25,
+    "sous44": 104,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Buts de Elche : nombre exact, pair ou impair▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 194,
+    "11": 385,
+    "11.5": 12
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 197
+   },
+   "noeuds": 1611,
+   "perf": {
+    "ttfb": 5,
+    "dom": 938,
+    "charge": 939,
+    "ko": 38
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03b-match-stats",
+   "chemin": "/matchs/<id>?t=stats",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=stats",
+   "ms": 1522,
+   "erreurs": [],
+   "hauteur": 1600,
+   "ecrans": 2.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 2,
+    "exemples": [
+     "Club Atlético de Madrid",
+     "24 oct. 26vs Deportivo La Coruna"
+    ]
+   },
+   "cibles": {
+    "total": 17,
+    "sous24": 2,
+    "sous44": 10,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "tout le classement ›"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 34,
+    "11": 32
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 278,
+   "perf": {
+    "ttfb": 5,
+    "dom": 670,
+    "charge": 676,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03c-match-compos",
+   "chemin": "/matchs/<id>?t=compos",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=compos",
+   "ms": 1613,
+   "erreurs": [],
+   "hauteur": 1069,
+   "ecrans": 1.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 16,
+    "sous24": 1,
+    "sous44": 9,
+    "exemplesSous24": [
+     "‹ Matchs"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 11,
+    "11.5": 10
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 5
+   },
+   "noeuds": 170,
+   "perf": {
+    "ttfb": 5,
+    "dom": 726,
+    "charge": 727,
+    "ko": 11
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03c2-match-compos-direct",
+   "chemin": "/matchs/<id>?t=compos",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=compos",
+   "ms": 1649,
+   "erreurs": [],
+   "hauteur": 2329,
+   "ecrans": 3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 5,
+    "exemples": [
+     "Racing Club de Lens · D. Digard",
+     "Anthony Lopes (G)",
+     "Saud Abdulhamid",
+     "B. van den Boomen",
+     "A. El Ouazzani"
+    ]
+   },
+   "cibles": {
+    "total": 17,
+    "sous24": 1,
+    "sous44": 10,
+    "exemplesSous24": [
+     "‹ Matchs"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "9": 2,
+    "10": 2,
+    "11": 20,
+    "10.5": 22,
+    "9.5": 22,
+    "11.5": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 5
+   },
+   "noeuds": 502,
+   "perf": {
+    "ttfb": 5,
+    "dom": 776,
+    "charge": 784,
+    "ko": 16
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03d-match-sources",
+   "chemin": "/matchs/<id>?t=sources",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=sources",
+   "ms": 1725,
+   "erreurs": [],
+   "hauteur": 1414,
+   "ecrans": 1.8,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 19,
+    "sous24": 4,
+    "sous44": 12,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "Coups du jour BETWISE",
+     "Source 5",
+     "Modèle BETWISE"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 23
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 5
+   },
+   "noeuds": 192,
+   "perf": {
+    "ttfb": 5,
+    "dom": 788,
+    "charge": 802,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03e-match-termine",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1295,
+   "erreurs": [],
+   "hauteur": 7146,
+   "ecrans": 9.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 245,
+    "sous24": 14,
+    "sous44": 60,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾",
+     "Résultat et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 202,
+    "11": 389
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 181
+   },
+   "noeuds": 1533,
+   "perf": {
+    "ttfb": 6,
+    "dom": 712,
+    "charge": 713,
+    "ko": 30
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03f-match-termine-stats",
+   "chemin": "/matchs/<id>?t=stats",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=stats",
+   "ms": 1409,
+   "erreurs": [],
+   "hauteur": 2284,
+   "ecrans": 2.9,
+   "debordePage": 0,
+   "coupes": {
+    "n": 1,
+    "exemples": [
+     "Manchester United"
+    ]
+   },
+   "cibles": {
+    "total": 15,
+    "sous24": 2,
+    "sous44": 9,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "tout le classement ›"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 36,
+    "11": 33
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 369,
+   "perf": {
+    "ttfb": 5,
+    "dom": 460,
+    "charge": 460,
+    "ko": 14
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03g-match-termine-marches",
+   "chemin": "/matchs/<id>?t=marches",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=marches",
+   "ms": 1666,
+   "erreurs": [],
+   "hauteur": 7146,
+   "ecrans": 9.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 245,
+    "sous24": 14,
+    "sous44": 60,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾",
+     "Résultat et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 202,
+    "11": 389
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 181
+   },
+   "noeuds": 1533,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1126,
+    "charge": 1127,
+    "ko": 30
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03h-match-en-direct",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1592,
+   "erreurs": [],
+   "hauteur": 7918,
+   "ecrans": 10.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 1,
+    "exemples": [
+     "Pas de nul et moins de 4,5 buts · Betclic"
+    ]
+   },
+   "cibles": {
+    "total": 262,
+    "sous24": 27,
+    "sous44": 68,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾",
+     "Résultat et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 203,
+    "11": 404,
+    "11.5": 12
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 184
+   },
+   "noeuds": 1593,
+   "perf": {
+    "ttfb": 9,
+    "dom": 759,
+    "charge": 770,
+    "ko": 33
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03i-match-sans-cote",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1866,
+   "erreurs": [],
+   "hauteur": 8323,
+   "ecrans": 10.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 2,
+    "exemples": [
+     "Club Atlético de Madrid et plus de 1,5 buts · Be",
+     "Club Atlético de Madrid · 1xBet"
+    ]
+   },
+   "cibles": {
+    "total": 285,
+    "sous24": 25,
+    "sous44": 104,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Buts de Elche : nombre exact, pair ou impair▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 194,
+    "11": 385,
+    "11.5": 12
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 197
+   },
+   "noeuds": 1612,
+   "perf": {
+    "ttfb": 6,
+    "dom": 1027,
+    "charge": 1028,
+    "ko": 33
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "03j-match-introuvable",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1442,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 1,
+    "sous24": 0,
+    "sous44": 0,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {},
+   "betster": null,
+   "noeuds": 45,
+   "perf": {
+    "ttfb": 5,
+    "dom": 358,
+    "charge": 358,
+    "ko": 7
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "04-classement",
+   "chemin": "/matchs/classement",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/classement",
+   "ms": 1319,
+   "erreurs": [],
+   "hauteur": 1146,
+   "ecrans": 1.5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 5,
+    "exemples": [
+     "Brighton & Hove Albion",
+     "Tottenham Hotspur",
+     "Newcastle United",
+     "Nottingham Forest",
+     "Manchester United"
+    ]
+   },
+   "cibles": {
+    "total": 48,
+    "sous24": 1,
+    "sous44": 42,
+    "exemplesSous24": [
+     "‹ Matchs"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 14
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 3
+   },
+   "noeuds": 478,
+   "perf": {
+    "ttfb": 5,
+    "dom": 386,
+    "charge": 386,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "05a-paris-en-cours",
+   "chemin": "/paris",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris",
+   "ms": 1611,
+   "erreurs": [],
+   "hauteur": 924,
+   "ecrans": 1.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 19,
+    "sous24": 4,
+    "sous44": 13,
+    "exemplesSous24": [
+     "Analyser · modifier ›",
+     "Moi",
+     "Non, ce n’est pas ça",
+     "Supprimer"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 7,
+    "11.5": 3,
+    "10.5": 1
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 7
+   },
+   "noeuds": 143,
+   "perf": {
+    "ttfb": 7,
+    "dom": 555,
+    "charge": 555,
+    "ko": 25
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "05b-paris-regles",
+   "chemin": "/paris?f=regles",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris?f=regles",
+   "ms": 1862,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 14,
+    "sous24": 0,
+    "sous44": 8,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 5
+   },
+   "noeuds": 106,
+   "perf": {
+    "ttfb": 6,
+    "dom": 661,
+    "charge": 661,
+    "ko": 10
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "05c-paris-test",
+   "chemin": "/paris?vue=tests",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris?vue=tests",
+   "ms": 1996,
+   "erreurs": [],
+   "hauteur": 6005,
+   "ecrans": 7.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 12,
+    "exemples": [
+     "Academico Viseu",
+     "Renaissance Berkane",
+     "Hamburger SV",
+     "FC Bayern München",
+     "Real Racing Club de Santander",
+     "TSG 1899 Hoffenheim",
+     "Red Bull Salzburg",
+     "Ararat-Armenia",
+     "Real Madrid CF",
+     "Erzurumspor FK",
+     "GO Ahead Eagles",
+     "Fortuna Sittard"
+    ]
+   },
+   "cibles": {
+    "total": 64,
+    "sous24": 45,
+    "sous44": 56,
+    "exemplesSous24": [
+     "Par type de marché",
+     "Par compétition",
+     "Par origine (toi, tes tipsters, le modèle)",
+     "Analyser · modifier ›",
+     "Moi",
+     "Supprimer"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 54,
+    "11.5": 54,
+    "10.5": 14
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 37
+   },
+   "noeuds": 682,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1045,
+    "charge": 1060,
+    "ko": 32
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "05d-detail-pari",
+   "chemin": "/paris/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris/<id>",
+   "ms": 1379,
+   "erreurs": [],
+   "hauteur": 1650,
+   "ecrans": 2.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 19,
+    "sous24": 3,
+    "sous44": 7,
+    "exemplesSous24": [
+     "‹ Mes paris",
+     "Changer",
+     "Moi"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 3,
+    "11": 15
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 274,
+   "perf": {
+    "ttfb": 6,
+    "dom": 674,
+    "charge": 692,
+    "ko": 31
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "06a-ajouter",
+   "chemin": "/paris/ajouter",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris/ajouter",
+   "ms": 1753,
+   "erreurs": [],
+   "hauteur": 942,
+   "ecrans": 1.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 13,
+    "sous24": 1,
+    "sous44": 3,
+    "exemplesSous24": [
+     "Ajoute la source"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 133,
+   "perf": {
+    "ttfb": 6,
+    "dom": 469,
+    "charge": 514,
+    "ko": 17
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "06b-nouveau-pari",
+   "chemin": "/nouveau",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/nouveau",
+   "ms": 1295,
+   "erreurs": [],
+   "hauteur": 1743,
+   "ecrans": 2.2,
+   "debordePage": 8,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 92,
+    "sous24": 0,
+    "sous44": 62,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 418,
+   "perf": {
+    "ttfb": 11,
+    "dom": 619,
+    "charge": 620,
+    "ko": 27
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "06c-nouveau-test",
+   "chemin": "/nouveau?test=1",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/nouveau?test=1",
+   "ms": 1545,
+   "erreurs": [],
+   "hauteur": 1960,
+   "ecrans": 2.5,
+   "debordePage": 8,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 92,
+    "sous24": 0,
+    "sous44": 62,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 423,
+   "perf": {
+    "ttfb": 5,
+    "dom": 662,
+    "charge": 663,
+    "ko": 20
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "06d-importer",
+   "chemin": "/import",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/import",
+   "ms": 1331,
+   "erreurs": [],
+   "hauteur": 1305,
+   "ecrans": 1.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 15,
+    "sous24": 0,
+    "sous44": 5,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 7
+   },
+   "betster": null,
+   "noeuds": 130,
+   "perf": {
+    "ttfb": 7,
+    "dom": 403,
+    "charge": 403,
+    "ko": 27
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "06e-importer-test",
+   "chemin": "/import?test=1",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/import?test=1",
+   "ms": 1476,
+   "erreurs": [],
+   "hauteur": 1387,
+   "ecrans": 1.8,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 15,
+    "sous24": 0,
+    "sous44": 5,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 7
+   },
+   "betster": null,
+   "noeuds": 128,
+   "perf": {
+    "ttfb": 5,
+    "dom": 374,
+    "charge": 374,
+    "ko": 12
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "07a-coach",
+   "chemin": "/coach",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/coach",
+   "ms": 1570,
+   "erreurs": [],
+   "hauteur": 1372,
+   "ecrans": 1.8,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 21,
+    "sous24": 2,
+    "sous44": 11,
+    "exemplesSous24": [
+     "Bilan détaillé ›",
+     "Fixer mon budget"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 11,
+    "11.5": 2
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 10
+   },
+   "noeuds": 177,
+   "perf": {
+    "ttfb": 5,
+    "dom": 500,
+    "charge": 500,
+    "ko": 22
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "07b-coach-discussion",
+   "chemin": "/coach?v=discussion",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/coach?v=discussion",
+   "ms": 1377,
+   "erreurs": [],
+   "hauteur": 973,
+   "ecrans": 1.2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 17,
+    "sous24": 1,
+    "sous44": 7,
+    "exemplesSous24": [
+     "Reprendre la précédente"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 99,
+   "perf": {
+    "ttfb": 5,
+    "dom": 275,
+    "charge": 347,
+    "ko": 8
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "07c-bankroll",
+   "chemin": "/bankroll",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/bankroll",
+   "ms": 1446,
+   "erreurs": [],
+   "hauteur": 1054,
+   "ecrans": 1.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 14,
+    "sous24": 0,
+    "sous44": 8,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 13
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 130,
+   "perf": {
+    "ttfb": 5,
+    "dom": 393,
+    "charge": 393,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "07d-montantes",
+   "chemin": "/montantes",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/montantes",
+   "ms": 1411,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 12,
+    "sous24": 0,
+    "sous44": 4,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5,
+    "11.5": 4
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 105,
+   "perf": {
+    "ttfb": 5,
+    "dom": 310,
+    "charge": 358,
+    "ko": 14
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "07e-montante",
+   "chemin": "/montantes/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/montantes/<id>",
+   "ms": 2151,
+   "erreurs": [],
+   "hauteur": 1633,
+   "ecrans": 2.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 28,
+    "sous24": 0,
+    "sous44": 19,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 23,
+    "11.5": 9
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 19
+   },
+   "noeuds": 182,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1292,
+    "charge": 1298,
+    "ko": 22
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "07f-options",
+   "chemin": "/options",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/options",
+   "ms": 1903,
+   "erreurs": [],
+   "hauteur": 5205,
+   "ecrans": 6.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 188,
+    "sous24": 81,
+    "sous44": 142,
+    "exemplesSous24": [
+     "Tester",
+     "⋯",
+     "Voir les 60 options"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 40,
+    "11": 195
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 125
+   },
+   "noeuds": 737,
+   "perf": {
+    "ttfb": 5,
+    "dom": 842,
+    "charge": 842,
+    "ko": 49
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08a-sources",
+   "chemin": "/sources",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources",
+   "ms": 2431,
+   "erreurs": [],
+   "hauteur": 3144,
+   "ecrans": 4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 31,
+    "sous24": 11,
+    "sous44": 18,
+    "exemplesSous24": [
+     "Tout le détail ›",
+     "Arouca – Rio Avesam. 15:30 · Liga Portugal",
+     "PSV – GO Ahead Eaglessam. 17:45 · Eredivisie"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 82
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 22
+   },
+   "noeuds": 264,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1493,
+    "charge": 1494,
+    "ko": 33
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08b-sources-analyse",
+   "chemin": "/sources?f=analyse",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources?f=analyse",
+   "ms": 1733,
+   "erreurs": [],
+   "hauteur": 1323,
+   "ecrans": 1.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 16,
+    "sous24": 3,
+    "sous44": 10,
+    "exemplesSous24": [
+     "Coups du jour BETWISESite de prédictions ›",
+     "Source 12Page Facebook ›",
+     "MoiMes propres choix ›"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 49
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 7
+   },
+   "noeuds": 192,
+   "perf": {
+    "ttfb": 5,
+    "dom": 439,
+    "charge": 439,
+    "ko": 13
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08d-sources-suivies",
+   "chemin": "/sources?f=suivies",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources?f=suivies",
+   "ms": 1985,
+   "erreurs": [],
+   "hauteur": 1205,
+   "ecrans": 1.5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 34,
+    "sous24": 0,
+    "sous44": 7,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 15,
+    "11": 6
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 25
+   },
+   "noeuds": 269,
+   "perf": {
+    "ttfb": 5,
+    "dom": 435,
+    "charge": 436,
+    "ko": 17
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08c-sources-classement",
+   "chemin": "/sources?f=classement",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources?f=classement",
+   "ms": 1806,
+   "erreurs": [],
+   "hauteur": 2104,
+   "ecrans": 2.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 29,
+    "sous24": 0,
+    "sous44": 8,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 7,
+    "11": 49
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 20
+   },
+   "noeuds": 218,
+   "perf": {
+    "ttfb": 5,
+    "dom": 393,
+    "charge": 393,
+    "ko": 18
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08d-sources-decouvrir",
+   "chemin": "/sources?f=decouvrir",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources?f=decouvrir",
+   "ms": 2109,
+   "erreurs": [],
+   "hauteur": 1580,
+   "ecrans": 2,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 35,
+    "sous24": 0,
+    "sous44": 7,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 15,
+    "11": 6
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 26
+   },
+   "noeuds": 267,
+   "perf": {
+    "ttfb": 6,
+    "dom": 561,
+    "charge": 561,
+    "ko": 19
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08e-source-modele",
+   "chemin": "/sources/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/<id>",
+   "ms": 1643,
+   "erreurs": [],
+   "hauteur": 11196,
+   "ecrans": 14.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 67,
+    "sous24": 1,
+    "sous44": 61,
+    "exemplesSous24": [
+     "‹ Sources"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 65,
+    "11": 278
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 3
+   },
+   "noeuds": 1320,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1098,
+    "charge": 1099,
+    "ko": 36
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08f-source-coups-du-jour",
+   "chemin": "/sources/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/<id>",
+   "ms": 1840,
+   "erreurs": [],
+   "hauteur": 10473,
+   "ecrans": 13.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 23,
+    "sous24": 1,
+    "sous44": 16,
+    "exemplesSous24": [
+     "‹ Sources"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 65,
+    "11": 278
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 1515,
+   "perf": {
+    "ttfb": 20,
+    "dom": 998,
+    "charge": 998,
+    "ko": 34
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08g-nouvelle-source",
+   "chemin": "/sources/nouvelle",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/nouvelle",
+   "ms": 1701,
+   "erreurs": [],
+   "hauteur": 1097,
+   "ecrans": 1.4,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 15,
+    "sous24": 3,
+    "sous44": 3,
+    "exemplesSous24": [
+     "‹ Sources",
+     "INPUT"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 7
+   },
+   "noeuds": 119,
+   "perf": {
+    "ttfb": 6,
+    "dom": 349,
+    "charge": 399,
+    "ko": 9
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "08h-comparer",
+   "chemin": "/sources/comparer",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/comparer",
+   "ms": 1336,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 10,
+    "sous24": 0,
+    "sous44": 4,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 130,
+   "perf": {
+    "ttfb": 5,
+    "dom": 508,
+    "charge": 508,
+    "ko": 11
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "09a-bilan",
+   "chemin": "/bilan",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/bilan",
+   "ms": 1398,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 13,
+    "sous24": 1,
+    "sous44": 7,
+    "exemplesSous24": [
+     "importe un ticket"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 5
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 96,
+   "perf": {
+    "ttfb": 5,
+    "dom": 372,
+    "charge": 372,
+    "ko": 12
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "09b-notifications",
+   "chemin": "/notifications",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/notifications",
+   "ms": 1563,
+   "erreurs": [],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 7,
+    "sous24": 0,
+    "sous44": 1,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 2
+   },
+   "noeuds": 87,
+   "perf": {
+    "ttfb": 6,
+    "dom": 519,
+    "charge": 519,
+    "ko": 10
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "09c-reglages",
+   "chemin": "/reglages",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/reglages",
+   "ms": 1718,
+   "erreurs": [],
+   "hauteur": 833,
+   "ecrans": 1.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 1,
+    "exemples": [
+     "Connecté : audit@betwise.invalid"
+    ]
+   },
+   "cibles": {
+    "total": 13,
+    "sous24": 1,
+    "sous44": 4,
+    "exemplesSous24": [
+     "Voir les notifications reçues"
+    ]
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 115,
+   "perf": {
+    "ttfb": 5,
+    "dom": 387,
+    "charge": 387,
+    "ko": 15
+   },
+   "a11y": []
+  },
+  {
+   "passe": "sombre",
+   "nom": "10-page-inexistante",
+   "chemin": "/page-qui-n-existe-pas",
+   "note": null,
+   "statut": 404,
+   "arrivee": "/page-qui-n-existe-pas",
+   "ms": 1158,
+   "erreurs": [
+    "Failed to load resource: the server responded with a status of 404 ()"
+   ],
+   "hauteur": 780,
+   "ecrans": 1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 1,
+    "sous24": 0,
+    "sous44": 0,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {},
+   "betster": null,
+   "noeuds": 45,
+   "perf": {
+    "ttfb": 9,
+    "dom": 330,
+    "charge": 371,
+    "ko": 5
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "01-predictions",
+   "chemin": "/",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/",
+   "ms": 5819,
+   "erreurs": [],
+   "hauteur": 10020,
+   "ecrans": 15.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 82,
+    "sous24": 7,
+    "sous44": 53,
+    "exemplesSous24": [
+     "Toutes les options ›",
+     "Tous ›"
+    ]
+   },
+   "images": {
+    "total": 14,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 95,
+    "10.5": 118,
+    "11.5": 59
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 69
+   },
+   "noeuds": 904,
+   "perf": {
+    "ttfb": 16,
+    "dom": 4745,
+    "charge": 4796,
+    "ko": 350
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "02-matchs",
+   "chemin": "/matchs",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs",
+   "ms": 2328,
+   "erreurs": [],
+   "hauteur": 3221,
+   "ecrans": 5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 291,
+    "sous24": 0,
+    "sous44": 122,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 235,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 73,
+    "11": 8,
+    "10.5": 16,
+    "9.5": 9,
+    "11.5": 202
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 203
+   },
+   "noeuds": 2805,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1292,
+    "charge": 1293,
+    "ko": 54
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "02b-matchs-championnat-ouvert",
+   "chemin": "/matchs",
+   "note": "premier championnat déroulé",
+   "statut": 200,
+   "arrivee": "/matchs",
+   "ms": 3785,
+   "erreurs": [],
+   "hauteur": 3879,
+   "ecrans": 6.1,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 292,
+    "sous24": 0,
+    "sous44": 123,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 235,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 73,
+    "11": 8,
+    "10.5": 16,
+    "9.5": 9,
+    "11.5": 202
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 2805,
+   "perf": {
+    "ttfb": 5,
+    "dom": 2652,
+    "charge": 2653,
+    "ko": 53
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "03a-match-analyse",
+   "chemin": "/matchs/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>",
+   "ms": 1852,
+   "erreurs": [],
+   "hauteur": 8818,
+   "ecrans": 13.8,
+   "debordePage": 0,
+   "coupes": {
+    "n": 3,
+    "exemples": [
+     "Club Atlético de Madrid et plus de 1,5 buts · Be",
+     "Club Atlético de Madrid · 1xBet",
+     "Elche handicap +2,5 · 1xBet"
+    ]
+   },
+   "cibles": {
+    "total": 285,
+    "sous24": 24,
+    "sous44": 91,
+    "exemplesSous24": [
+     "‹ Matchs",
+     "voir son bilan",
+     "2e mi-temps▾",
+     "Sur les deux mi-temps▾",
+     "Mi-temps / fin de match▾",
+     "Mi-temps avec le plus de buts▾",
+     "Nombre exact de buts▾",
+     "Tranche de buts▾",
+     "Score exact : les huit plus probables▾",
+     "Handicap européen (3 issues)▾",
+     "Double chance et buts▾",
+     "Résultat et buts▾"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 194,
+    "11": 385,
+    "11.5": 12
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 198
+   },
+   "noeuds": 1611,
+   "perf": {
+    "ttfb": 13,
+    "dom": 934,
+    "charge": 934,
+    "ko": 38
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "03c-match-compos",
+   "chemin": "/matchs/<id>?t=compos",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/matchs/<id>?t=compos",
+   "ms": 2329,
+   "erreurs": [],
+   "hauteur": 2358,
+   "ecrans": 3.7,
+   "debordePage": 0,
+   "coupes": {
+    "n": 10,
+    "exemples": [
+     "Club Atlético de Madrid · D. Simeone",
+     "Buba Sangaré",
+     "Marcos Llorente",
+     "Germán Valera",
+     "Matia Barzic Gutiérrez",
+     "Dani MartÃ­nez",
+     "Robin Le Normand",
+     "Salvador Esquivel (G)",
+     "Alejandro Iturbe (G)",
+     "Rodrigo Mendoza"
+    ]
+   },
+   "cibles": {
+    "total": 16,
+    "sous24": 1,
+    "sous44": 9,
+    "exemplesSous24": [
+     "‹ Matchs"
+    ]
+   },
+   "images": {
+    "total": 3,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 2,
+    "11": 16,
+    "10.5": 22,
+    "9.5": 22,
+    "11.5": 10
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 6
+   },
+   "noeuds": 513,
+   "perf": {
+    "ttfb": 4,
+    "dom": 1537,
+    "charge": 1545,
+    "ko": 16
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "05c-paris-test",
+   "chemin": "/paris?vue=tests",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/paris?vue=tests",
+   "ms": 1660,
+   "erreurs": [],
+   "hauteur": 6582,
+   "ecrans": 10.3,
+   "debordePage": 0,
+   "coupes": {
+    "n": 14,
+    "exemples": [
+     "Academico Viseu",
+     "Renaissance Berkane",
+     "Hamburger SV",
+     "FC Bayern München",
+     "Real Racing Club de Santander",
+     "TSG 1899 Hoffenheim",
+     "Red Bull Salzburg",
+     "Ararat-Armenia",
+     "Trabzonspor",
+     "FC Barcelona",
+     "Real Madrid CF",
+     "Erzurumspor FK",
+     "GO Ahead Eagles",
+     "Fortuna Sittard"
+    ]
+   },
+   "cibles": {
+    "total": 64,
+    "sous24": 45,
+    "sous44": 56,
+    "exemplesSous24": [
+     "Par type de marché",
+     "Par compétition",
+     "Par origine (toi, tes tipsters, le modèle)",
+     "Analyser · modifier ›",
+     "Moi",
+     "Supprimer"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 1,
+    "11": 54,
+    "11.5": 54,
+    "10.5": 14
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 38
+   },
+   "noeuds": 682,
+   "perf": {
+    "ttfb": 4,
+    "dom": 575,
+    "charge": 575,
+    "ko": 45
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "06b-nouveau-pari",
+   "chemin": "/nouveau",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/nouveau",
+   "ms": 1415,
+   "erreurs": [],
+   "hauteur": 1796,
+   "ecrans": 2.4,
+   "debordePage": 49,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 92,
+    "sous24": 0,
+    "sous44": 52,
+    "exemplesSous24": []
+   },
+   "images": {
+    "total": 0,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "11": 6
+   },
+   "betster": null,
+   "noeuds": 423,
+   "perf": {
+    "ttfb": 14,
+    "dom": 729,
+    "charge": 746,
+    "ko": 33
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "07f-options",
+   "chemin": "/options",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/options",
+   "ms": 1750,
+   "erreurs": [],
+   "hauteur": 6097,
+   "ecrans": 9.5,
+   "debordePage": 0,
+   "coupes": {
+    "n": 1,
+    "exemples": [
+     "Montantes"
+    ]
+   },
+   "cibles": {
+    "total": 188,
+    "sous24": 81,
+    "sous44": 142,
+    "exemplesSous24": [
+     "Tester",
+     "⋯",
+     "Voir les 60 options"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 40,
+    "11": 195
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 128
+   },
+   "noeuds": 737,
+   "perf": {
+    "ttfb": 5,
+    "dom": 790,
+    "charge": 798,
+    "ko": 55
+   },
+   "a11y": []
+  },
+  {
+   "passe": "petit",
+   "nom": "08e-source-modele",
+   "chemin": "/sources/<id>",
+   "note": null,
+   "statut": 200,
+   "arrivee": "/sources/<id>",
+   "ms": 1671,
+   "erreurs": [],
+   "hauteur": 13358,
+   "ecrans": 20.9,
+   "debordePage": 0,
+   "coupes": {
+    "n": 0,
+    "exemples": []
+   },
+   "cibles": {
+    "total": 67,
+    "sous24": 1,
+    "sous44": 61,
+    "exemplesSous24": [
+     "‹ Sources"
+    ]
+   },
+   "images": {
+    "total": 1,
+    "cassees": []
+   },
+   "petitsCaracteres": {
+    "10": 65,
+    "11": 278
+   },
+   "betster": {
+    "fixes": [],
+    "passeDessous": 4
+   },
+   "noeuds": 1324,
+   "perf": {
+    "ttfb": 5,
+    "dom": 1129,
+    "charge": 1130,
+    "ko": 35
+   },
+   "a11y": []
+  }
+ ]
+}
