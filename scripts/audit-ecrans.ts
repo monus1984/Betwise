@@ -257,7 +257,10 @@ async function main() {
     { passe: "sombre", w: 360, h: 780, sombre: true, liste: ecrans },
     { passe: "petit", w: 320, h: 640, sombre: false, liste: ecrans.filter((e) => PETIT.has(e.nom)) },
   ];
-  for (const ps of passes) {
+  // Mode « accueil » (AUDIT_MODE=accueil, 28/11) : seulement les rechargements de l'accueil, pour mesurer sa vitesse sans
+  // refaire les 119 captures. Rien n'est écrit ni publié : les durées sont dans le journal, le détail dans les lignes [perf] de Vercel.
+  const rapide = process.env.AUDIT_MODE === "accueil";
+  for (const ps of rapide ? [] : passes) {
     mkdirSync(`${OUT}/${ps.passe}`, { recursive: true });
     const ctx = async (auth: boolean): Promise<BrowserContext> => {
       const c = await browser.newContext({ viewport: { width: ps.w, height: ps.h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: "fr-FR", timezoneId: "Africa/Abidjan", colorScheme: ps.sombre ? "dark" : "light" });
@@ -312,6 +315,13 @@ async function main() {
   }
   await browser.close();
   if (aSuivre.length) await moi.from("source_follows").delete().eq("user_id", auditId).in("source_id", aSuivre);
+  if (rapide) {
+    const durees = hydratation.map((h) => (h.ms as number) - 3500), tri = [...durees].sort((x, y) => x - y);
+    const mediane = tri.length % 2 ? tri[(tri.length - 1) / 2] : Math.round((tri[tri.length / 2 - 1] + tri[tri.length / 2]) / 2);
+    console.log(`Accueil rechargé ${durees.length} fois sur ${BASE} : médiane ${mediane} ms, de ${tri[0]} à ${tri[tri.length - 1]} ms jusqu'à « load » ; ${hydratation.filter((h) => (h.erreurs as number) > 0).length} chargement(s) avec erreur de console`);
+    console.log(`Durées dans l'ordre : ${durees.join(", ")} ms`);
+    return;
+  }
   writeFileSync(`${OUT}/index.json`, JSON.stringify({ quand: new Date().toISOString(), base: BASE, sourcesMasquees: noms.length, ecrans: index }, null, 1));
   writeFileSync(`${OUT}/hydratation.json`, JSON.stringify(hydratation, null, 1));
   console.log(`${index.length} captures, ${hydratation.filter((h) => (h.erreurs as number) > 0).length}/${hydratation.length} chargements de l'accueil avec erreur de console`);
