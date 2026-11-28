@@ -10,6 +10,7 @@ import { loadCoups, loadLesSiens, loadRepli, reunir, type Sien, type TheirPick }
 import { issue } from "@/lib/mesure/issue";
 import { loadOptions } from "@/lib/options/load";
 import { unstable_cache } from "next/cache";
+import { partager } from "@/lib/partage";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Option } from "@/lib/options/build";
 import { profilDe, type Categorie } from "@/lib/coach/categories";
@@ -277,17 +278,7 @@ export const encoreValide = (c: Pick<Commun, "calculeLe" | "prochainCoupDEnvoi">
   maintenant >= c.calculeLe && maintenant - c.calculeLe < GARDE_MS && (c.prochainCoupDEnvoi === null || maintenant < c.prochainCoupDEnvoi);
 
 /** Dans une instance du serveur : le calcul en cours ou sa dernière valeur. Les visites qui se suivent attendent le même calcul. */
-let memoire: { p: Promise<Commun> } | null = null;
-async function partagee(): Promise<Commun> {
-  const m = memoire;
-  if (m) {
-    const c = await m.p.catch(() => null);
-    if (c && encoreValide(c)) return c;
-    if (memoire === m) memoire = null; // périmée ou en échec ; si une autre visite l'a déjà remplacée, on prend la sienne
-  }
-  memoire ??= { p: calculerCommun(createAdminClient() as never) };
-  return memoire.p;
-}
+const partagee = partager(() => calculerCommun(createAdminClient() as never), (c) => encoreValide(c));
 /**
  * Entre les instances : la mémoire de données de Next, sous une clé fixe. Elle peut rendre une valeur périmée (elle la
  * rafraîchit alors en arrière-plan, par le même calcul partagé) : communDuMoment la refuse et attend la valeur fraîche.
