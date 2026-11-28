@@ -82,7 +82,7 @@ Pour la ligne 7, l'issue ne dit pas ce que mesurait le « 3,4 s » du 22/11 : je
 
 L'issue n°5 demandait aussi quatre vérifications de fond :
 
-- **Prudent / Équilibré / Audacieux et les cotes.** Les écrans présentent ces niveaux comme des tranches de cotes (« Cotes de 1,30 à 1,54 : le compromis entre chance et cote ») et rappellent qu'« une probabilité reste une probabilité : à 75 %, un pari perd encore une fois sur quatre ». Le seul endroit où le mot « Sûr » subsiste est le rappel quotidien (C4).
+- **Prudent / Équilibré / Audacieux et les cotes.** Les écrans présentent ces niveaux comme des tranches de cotes (« Cotes de 1,30 à 1,54 : le compromis entre chance et cote ») et rappellent qu'« une probabilité reste une probabilité : à 75 %, un pari perd encore une fois sur quatre ». Le mot « Sûr » subsiste dans le rappel quotidien (C4) ; je ne l'ai pas trouvé ailleurs dans les textes du code de l'application.
 - **Fiches de sources.** Elles distinguent bien le nombre de pronos justes et réglés (« 101 justes sur 127 »), la taille de l'échantillon, la période, le rendement, et le statut « Confirmé » ou « Provisoire ». Elles précisent même quand un rendement n'est « pas établi ».
 - **Garde-fou du Coach quand un budget est atteint ou après une série de pertes.** Non vérifié : le compte de test n'a pas de budget, et la conversation avec Betster n'a pas été lancée (elle consomme une IA payante).
 - **Confusion entre le tipster calculé et les tipsters IA.** Les libellés les distinguent : « Grok (IA) », « ChatGPT (IA) », « Modèle BETWISE — Modèle statistique BETWISE ». Un détail : « Coups du jour BETWISE » est rangé sous le type « Site de prédictions », ce qui ne dit pas que la source est interne.
@@ -134,7 +134,7 @@ Le cache du navigateur change peu de chose : avec ou sans, on attend à peu prè
 
 **Vérifié.** Le compte de test n'a saisi aucun dépôt et a un pari réel de 1 000 F en cours. Coach affiche « Ta bankroll » puis « −1 000 F » en 32 px, « 0 F sur 7 jours », « En jeu 1000 F ». Bankroll affiche « Solde disponible, tous comptes — −1 000 F — Plus 1000 F en jeu sur 1 pari, déjà sortis du solde », puis le détail « Dépôts 0 F, Retraits 0 F, Gains moins pertes 0 F, Mises en jeu −1 000 F ». Réglages affiche « Solde -1000 F ».
 
-Le calcul est juste : sans dépôt, une mise sortie du solde le rend négatif. C'est la présentation qui trompe : l'utilisateur n'a rien perdu, son pari n'est pas joué. L'accueil sait déjà traiter le cas voisin : sa tuile affiche « À créer » tant qu'il n'y a ni pari ni source suivie (`src/components/accueil.tsx`, ligne 111). Les trois autres écrans ne le font pas.
+Le calcul est juste : sans dépôt, une mise sortie du solde le rend négatif. C'est la présentation qui trompe : l'utilisateur n'a rien perdu, son pari attend son résultat. L'accueil sait déjà traiter le cas voisin : sa tuile affiche « À créer » tant qu'il n'y a ni pari réel ni source suivie (`src/components/accueil.tsx`, ligne 111). Les trois autres écrans ne le font pas.
 
 **Pour reproduire.** Créer un compte, ne saisir aucun dépôt, enregistrer un pari réel de 1 000 F (Mes paris › Ajouter › Saisir un pari), ouvrir Coach.
 
@@ -150,7 +150,7 @@ Le calcul est juste : sans dépôt, une mise sortie du solde le rend négatif. C
 
 **Vérifié — après le match.** Manchester United a perdu 0-4. La fiche affiche encore « 1 · 42 % — N · 25 % — 2 · 32 % », « Qui l'emporte ? », « Issue la plus probable pour le modèle : Brentford à 38 % — très ouvert », et « cote relevée il y a 11 h, elle a pu bouger ». Rien ne met en regard ce qui était annoncé et ce qui s'est passé.
 
-**Pourquoi c'est classé P0.** Les chiffres ne sont pas inventés, mais ils sont présentés hors de leur période de validité. « Lens passe 58 fois sur 100 » n'est plus vrai à la 41e minute quand Lens est mené. Pour une application dont la première règle est de ne jamais afficher une probabilité fausse, c'est le défaut le plus facile à reprocher, et l'un des moins chers à corriger.
+**Pourquoi c'est classé P0.** Les chiffres ne sont pas inventés, mais ils sont présentés hors de leur période de validité. « Lens passe 58 fois sur 100 » n'est plus vrai à la 41e minute quand Lens est mené. Pour une application qui s'interdit d'inventer une probabilité, c'est le défaut le plus facile à lui reprocher, et l'un des moins chers à corriger.
 
 **Pour reproduire.** Ouvrir depuis Matchs › En direct un match dont le score a déjà bougé.
 
@@ -183,7 +183,7 @@ Le calcul est juste : sans dépôt, une mise sortie du solde le rend négatif. C
 
 Un même match revient d'un bloc à l'autre avec des paris différents : Torino – Lazio est proposé en « Mi-temps : Une équipe ne marque pas » et « SS Lazio : moins de 2,5 buts » dans le bloc 3, puis en « Moins de 4,5 buts », « SS Lazio ou nul » et « 2e mi-temps : Torino FC ou nul » dans le bloc 4. La page fait 11,3 écrans à 360 px, 15,7 à 320 px. À 320 × 640, la carte de Betster occupe environ un tiers de l'écran et la première proposition ne commence qu'aux trois quarts.
 
-Sur l'ordre de lecture : la carte du coup du jour et les cartes de match donnent d'abord le match, puis la sélection, puis la cote et le pourcentage, puis l'accès à l'analyse. C'est l'ordre recommandé par ChatGPT. Seul le bloc 3 fait l'inverse, le pari en gras noir au-dessus du match. Les noms d'équipes sont en gras et en couleur partout depuis le 27/11.
+Sur l'ordre de lecture : la carte du coup du jour et les cartes de match donnent d'abord le match, puis la sélection, puis la cote et le pourcentage, puis l'accès à l'analyse. C'est l'ordre recommandé par ChatGPT. Seul le bloc 3 fait l'inverse, le pari en gras noir au-dessus du match. Depuis le 27/11, les noms d'équipes sont en vert et en gras dans les blocs 2 et 3 ; dans les cartes de match du bloc 4, ils sont en noir, plus grands, à côté de l'écusson.
 
 Autres détails vus : la carte du coup du jour ne donne aucune raison (elles sont plus bas, dans les cartes de match) ; les cotes affichées ont été relevées « il y a 8 h » pour un match du soir ; les premières lignes du bloc 3 sont des marchés peu courants à petite cote (« 2e mi-temps : Eintracht Frankfurt : moins de 1,5 buts », 1,22) ; et une puce dit « Une défaite pourrait lui coûter la première place » sans nommer l'équipe (`src/lib/matches/enjeux.ts`, ligne 55).
 
@@ -265,7 +265,7 @@ Autres détails vus : la carte du coup du jour ne donne aucune raison (elles son
 - « Le point de Betster » dit « Aucun pari n'est encore porté par au moins deux sources », et juste dessous des lignes portent « Grok (IA) · Betster d'accord ». Les deux sont vrais (Betster n'est pas une source, et les tipsters IA comptent ensemble pour une voix), mais il faut connaître la règle pour ne pas y voir une contradiction.
 - Faute : « Betster retient « FC Internazionale Milano », et les tipsters IA va dans le même sens. » Le verbe s'accorde sur le nombre de voix, qui vaut 1 pour l'ensemble des IA, alors que le sujet écrit est au pluriel (`src/lib/sources/consensus.ts`, lignes 78 à 83).
 - Répétition : chaque encadré commence par « Betster : Betster retient… ».
-- « Aucune source ne s'est prononcée dans un sens ou dans l'autre » s'affiche sous une ligne qui montre le prono d'une source sur le même match (« Santa Clara ou nul — ChatGPT (IA) » sous un choix « Pas de nul »). La phrase veut dire qu'aucune source ne joue ce pari-là ni son contraire ; elle se lit comme « personne n'a rien dit ».
+- « Aucune source ne s'est prononcée dans un sens ou dans l'autre » s'affiche sous une ligne qui montre le prono d'une source sur le même match : « Santa Clara ou nul — ChatGPT (IA) », puis l'encadré où Betster retient « Pas de nul ». La phrase veut dire qu'aucune source ne joue ce pari-là ni son contraire ; elle se lit comme « personne n'a rien dit ».
 
 **Piste.** Lot 2.
 
@@ -305,7 +305,7 @@ Rien ici ne bloque quelqu'un ; c'est ce qui rend l'ensemble fatigant à lire sur
 
 ### C14 — Hygiène technique — P2
 
-- Chaque rapport poussé sur une branche du dépôt déclenche chez Vercel un déploiement d'aperçu qui échoue, faute de code à construire : huit le 28/11 (branches `audit-ecrans`, `audit-ux`, `rapports-tipster`, `rapports-tipsters-ia`). Sans effet sur le site, mais du bruit et des constructions gaspillées.
+- Chaque rapport poussé sur une branche du dépôt déclenche chez Vercel un déploiement d'aperçu qui échoue, faute de code à construire : dix le 28/11, relevé à 18:20 UTC (branches `audit-ecrans`, `audit-ux`, `rapports-tipster`, `rapports-tipsters-ia`). Sans effet sur le site, mais du bruit et des constructions gaspillées. La présente branche n'en a déclenché aucun : son fichier `vercel.json` demande à Vercel de ne pas la construire, et le réglage a été respecté.
 - Le robot ralentit l'application pendant son passage (C1). À ne pas lancer avant un grand match tant que le lot 1 n'est pas fait.
 - Un pari et une montante de test sont restés sur le compte d'audit après les essais du 25/11.
 - Les conseils de performance de Supabase signalent 47 clés étrangères sans index, 27 règles d'accès qui recalculent l'identité de l'utilisateur à chaque ligne, et la table `bookmaker_odds` sans clé primaire.
@@ -398,7 +398,7 @@ Ce lot peut passer avant le lot 4 : il dira quels écrans méritent le travail.
 
 ### Lot 7 — Hygiène (C11, C14)
 
-- Empêcher Vercel de construire les branches de rapports (réglage `git.deploymentEnabled` ; cette branche-ci l'applique déjà à elle-même).
+- Empêcher Vercel de construire les branches de rapports : le réglage `git.deploymentEnabled`, essayé sur cette branche-ci, fonctionne.
 - Supprimer la tâche `compos.yml` ou la remplacer ; corriger la phrase sur le délai après vérification.
 - Robot : ajouter 390 px et le bureau, les états de chargement, le masquage de l'adresse du compte, la détection des coupes sur plusieurs lignes, une vraie mesure du premier octet ; garder un dossier daté par audit ; espacer les rechargements.
 - Supprimer le pari et la montante de test du compte d'audit.
