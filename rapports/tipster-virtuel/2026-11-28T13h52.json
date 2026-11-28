@@ -1,0 +1,57 @@
+{
+  "quand": "2026-11-28T13:52:14.610Z",
+  "essai": false,
+  "jour": "2026-11-28",
+  "matchs": 86,
+  "avecCotes": 84,
+  "candidats": 8254,
+  "selectionsSansCote1xBet": 8798,
+  "relevesTropEloignes": 784,
+  "dejaAujourdhui": 2,
+  "choix": [
+    {
+      "match": "Renaissance Berkane – Colombe",
+      "comp": "CAFCL",
+      "kickoff": "2026-11-28T19:00:00+00:00",
+      "market": "TT2",
+      "param": 0.5,
+      "sel": "Moins",
+      "cote": 1.29,
+      "p": 0.797,
+      "pModele": null,
+      "valeur": 0.028,
+      "profil": "sur",
+      "mise": 2600,
+      "coteRelevee": "2026-11-28T10:36:15+00:00",
+      "referenceRelevee": "2026-11-28T10:36:15+00:00",
+      "raison": "Probabilité 80 % selon les cotes de référence. 1xBet paie 1,29 pour une cote juste de 1,25 : écart de +2,8 %."
+    },
+    {
+      "match": "Academico Viseu – Alverca",
+      "comp": "PT1",
+      "kickoff": "2026-11-28T18:00:00+00:00",
+      "market": "DC",
+      "param": null,
+      "sel": "12",
+      "cote": 1.4,
+      "p": 0.734,
+      "pModele": null,
+      "valeur": 0.027,
+      "profil": "audacieux",
+      "mise": 1800,
+      "coteRelevee": "2026-11-28T09:33:16+00:00",
+      "referenceRelevee": "2026-11-28T09:33:16+00:00",
+      "raison": "Probabilité 73 % selon les cotes de référence. 1xBet paie 1,40 pour une cote juste de 1,36 : écart de +2,7 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 106664,
+    "net": 6664,
+    "enJeu": 8200,
+    "regles": 10,
+    "gagnes": 7,
+    "roi": 0.4165
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 106 664 FCFA (départ 100 000), 10 paris réglés dont 7 gagnés, rendement 41,6 %, 8 200 FCFA en jeu. Mis à jour le 28/11/2026 13:52:14.",
+  "candidatsVus": 203
+}
