@@ -118,13 +118,96 @@ class ClaudeProvider implements LlmProvider {
   }
 }
 
+/**
+ * OpenRouter (28/11) : même modèle Claude, facturé sur le crédit OpenRouter. API compatible OpenAI (outils = fonctions).
+ */
+const OR_MODELS = {
+  extract: process.env.OPENROUTER_MODEL_EXTRACT ?? "anthropic/claude-haiku-5.5",
+  analyze: process.env.OPENROUTER_MODEL_ANALYZE ?? "anthropic/claude-sonnet-5.5",
+};
+type OAMsg = { role: "system" | "user" | "assistant" | "tool"; content: unknown; tool_calls?: { id: string; type: "function"; function: { name: string; arguments: string } }[]; tool_call_id?: string };
+type OARes = { model?: string; error?: { message?: string }; usage?: { prompt_tokens?: number; completion_tokens?: number }; choices?: { message: OAMsg; finish_reason?: string }[] };
+
+class OpenRouterProvider implements LlmProvider {
+  constructor(private key: string) {}
+  private async call(body: Record<string, unknown>): Promise<OARes> {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json", "X-Title": "BETWISE" },
+      body: JSON.stringify(body),
+    });
+    const j = (await res.json()) as OARes;
+    if (!res.ok || j.error) throw new Error(`OpenRouter ${res.status} : ${j.error?.message ?? "erreur sans détail"}`);
+    return j;
+  }
+
+  async extract(call: ExtractCall): Promise<ExtractResult> {
+    const content: unknown[] = (call.images ?? []).map((img) => ({ type: "image_url", image_url: { url: `data:${img.mediaType};base64,${img.base64}` } }));
+    content.push({ type: "text", text: call.user });
+    const j = await this.call({
+      model: OR_MODELS.extract, max_tokens: call.maxTokens ?? 2048,
+      messages: [{ role: "system", content: call.system }, { role: "user", content }],
+      tools: [{ type: "function", function: { name: "emit", description: "Renvoie l'extraction structurée.", parameters: call.schema } }],
+      tool_choice: { type: "function", function: { name: "emit" } },
+    });
+    const tc = j.choices?.[0]?.message.tool_calls?.[0];
+    if (!tc) throw new Error("Le modèle n'a pas renvoyé de sortie structurée");
+    return { json: JSON.parse(tc.function.arguments || "{}"), tokensIn: j.usage?.prompt_tokens ?? 0, tokensOut: j.usage?.completion_tokens ?? 0, model: j.model ?? OR_MODELS.extract };
+  }
+
+  async chat(call: ChatCall): Promise<ChatResult> {
+    const messages: OAMsg[] = [{ role: "system", content: call.system }, ...call.history.map((t) => ({ role: t.role, content: t.text }) as OAMsg)];
+    const tools = call.tools.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.input_schema } }));
+    const trace: ToolTrace[] = [];
+    let tokensIn = 0, tokensOut = 0, model = OR_MODELS.analyze;
+    const rounds = call.maxRounds ?? 6;
+    for (let round = 0; round <= rounds; round++) {
+      const j = await this.call({ model: OR_MODELS.analyze, max_tokens: call.maxTokens ?? 1500, messages, ...(round === rounds ? {} : { tools, tool_choice: "auto" }) });
+      tokensIn += j.usage?.prompt_tokens ?? 0; tokensOut += j.usage?.completion_tokens ?? 0; model = j.model ?? model;
+      const msg = j.choices?.[0]?.message;
+      const appels = msg?.tool_calls ?? [];
+      if (!msg || appels.length === 0) {
+        const text = typeof msg?.content === "string" && msg.content.trim() ? msg.content.trim() : "Je n’ai pas réussi à formuler la réponse. Repose ta question, en une phrase si possible.";
+        return { text, trace, tokensIn, tokensOut, model };
+      }
+      messages.push({ role: "assistant", content: msg.content ?? null, tool_calls: appels });
+      for (const c of appels) {
+        const t0 = Date.now();
+        let input: Record<string, unknown> = {}, output: unknown;
+        try { input = JSON.parse(c.function.arguments || "{}"); output = await call.run(c.function.name, input); }
+        catch (e) { output = { erreur: e instanceof Error ? e.message : String(e) }; }
+        trace.push({ name: c.function.name, input, output, ms: Date.now() - t0 });
+        messages.push({ role: "tool", tool_call_id: c.id, content: JSON.stringify(output) });
+      }
+    }
+    return { text: "Je n’ai pas pu terminer l’analyse, reformule ta question plus précisément.", trace, tokensIn, tokensOut, model };
+  }
+}
+
+/** Anthropic d'abord ; s'il refuse (crédit épuisé, clé absente), OpenRouter prend le relais pour cet appel. */
+const creditOuCle = (e: unknown) => /credit balance|billing|authentication|api key|401|402|403/i.test(e instanceof Error ? e.message : String(e));
+class AvecRelais implements LlmProvider {
+  constructor(private principal: LlmProvider | null, private relais: LlmProvider | null) {}
+  private async essai<T>(f: (p: LlmProvider) => Promise<T>): Promise<T> {
+    if (this.principal) {
+      try { return await f(this.principal); }
+      catch (e) { if (!this.relais || !creditOuCle(e)) throw e; console.warn("llm : Anthropic indisponible, relais OpenRouter"); }
+    }
+    if (!this.relais) throw new Error("Aucun fournisseur d'IA configuré");
+    return f(this.relais);
+  }
+  extract(call: ExtractCall) { return this.essai((p) => p.extract(call)); }
+  chat(call: ChatCall) { return this.essai((p) => p.chat(call)); }
+}
+
 let cached: LlmProvider | null = null;
 export function getLlm(): LlmProvider {
   if (cached) return cached;
   const provider = process.env.LLM_PROVIDER ?? "claude";
+  const a = process.env.ANTHROPIC_API_KEY, o = process.env.OPENROUTER_API_KEY;
+  if (provider === "openrouter") { if (!o) throw new Error("OPENROUTER_API_KEY manquant"); cached = new OpenRouterProvider(o); return cached; }
   if (provider !== "claude") throw new Error(`LLM_PROVIDER inconnu : ${provider}`);
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) throw new Error("ANTHROPIC_API_KEY manquant");
-  cached = new ClaudeProvider(key);
+  if (!a && !o) throw new Error("ANTHROPIC_API_KEY manquant");
+  cached = new AvecRelais(a ? new ClaudeProvider(a) : null, o ? new OpenRouterProvider(o) : null);
   return cached;
 }
