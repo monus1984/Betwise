@@ -2463,7 +2463,7 @@
    "coupes": {
     "n": 1,
     "exemples": [
-     "Connecté : audit@betwise.invalid"
+     "Connecté : <adresse du compte de test>"
     ]
    },
    "cibles": {
@@ -4990,7 +4990,7 @@
    "coupes": {
     "n": 1,
     "exemples": [
-     "Connecté : audit@betwise.invalid"
+     "Connecté : <adresse du compte de test>"
     ]
    },
    "cibles": {
