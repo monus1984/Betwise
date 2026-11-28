@@ -1,0 +1,250 @@
+{
+  "profil": "or-gemini",
+  "nom": "Gemini",
+  "modele": "google/gemini-4-carbon",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "9abb966213b187a2",
+  "duree_s": 137,
+  "tours": 5,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 10
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M3"
+      },
+      "ms": 3744
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M5"
+      },
+      "ms": 1118
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M10"
+      },
+      "ms": 9909
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M24"
+      },
+      "ms": 1187
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M27"
+      },
+      "ms": 1795
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M34"
+      },
+      "ms": 958
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M49"
+      },
+      "ms": 728
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M59"
+      },
+      "ms": 530
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M60"
+      },
+      "ms": 463
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M66"
+      },
+      "ms": 691
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M1"
+      },
+      "ms": 1602
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M31"
+      },
+      "ms": 1249
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M33"
+      },
+      "ms": 550
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M58"
+      },
+      "ms": 642
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M61"
+      },
+      "ms": 601
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M75"
+      },
+      "ms": 695
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M78"
+      },
+      "ms": 607
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M79"
+      },
+      "ms": 514
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M80"
+      },
+      "ms": 597
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M81"
+      },
+      "ms": 607
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M1",
+        "famille": "tout"
+      },
+      "ms": 12
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M24",
+        "famille": "tout"
+      },
+      "ms": 12
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M27",
+        "famille": "tout"
+      },
+      "ms": 15
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M59",
+        "famille": "tout"
+      },
+      "ms": 24
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M60",
+        "famille": "tout"
+      },
+      "ms": 18
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M66"
+      },
+      "ms": 13
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M75",
+        "famille": "tout"
+      },
+      "ms": 13
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M79",
+        "famille": "tout"
+      },
+      "ms": 13
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M80",
+        "famille": "tout"
+      },
+      "ms": 12
+    }
+  ],
+  "jetons": {
+    "entree": 312409,
+    "sortie": 5496,
+    "cacheLu": 47517,
+    "cacheEcrit": 0
+  },
+  "erreur": "API 402 : This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.",
+  "bankroll": 94612.85,
+  "enJeu": 2000,
+  "propositions": [],
+  "abstention": null,
+  "carnetReecrit": false,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}
