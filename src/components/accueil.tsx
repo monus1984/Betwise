@@ -7,7 +7,7 @@ import Link from "next/link";
 import { APP_NAME } from "@/lib/app-name";
 import { TeamBadge, COMP_SHORT } from "@/components/match-ui";
 import { LigneProposition, heure, jourCourt, pct } from "@/components/proposition";
-import { COUVERTURE_FR } from "@/lib/accueil/regles";
+import { COUVERTURE_FR, NB_CARTES_DEMAIN } from "@/lib/accueil/regles";
 import type { CarteMatch, MatchAVenir, TipsterDuJour } from "@/lib/accueil/load";
 
 
@@ -81,12 +81,13 @@ export function CarteMatchUI({ c }: { c: CarteMatch }) {
 export { BandeauBetster } from "@/components/betster-bandeau";
 
 /** Demain et les prochains jours : les matchs analysés, deux propositions chacun. */
-export function Demain({ matchs, titre, total }: { matchs: MatchAVenir[]; titre: string; total: number }) {
+/** nb : nombre de matchs analysés quand la liste reçue ne contient que les cartes affichées (accueil, 28/11). */
+export function Demain({ matchs, titre, total, nb = matchs.length }: { matchs: MatchAVenir[]; titre: string; total: number; nb?: number }) {
   if (!matchs.length) return null;
   return (
     <section aria-label={titre} className="mt-6 flex flex-col gap-2.5">
-      <div className="flex items-baseline justify-between gap-2"><h2 className="text-[17px] font-bold">{titre}</h2><span className="text-[11.5px] text-ink-muted">{matchs.length} analysé{matchs.length > 1 ? "s" : ""}{total > matchs.length ? ` sur ${total}` : ""}</span></div>
-      {matchs.slice(0, 5).map((m) => (
+      <div className="flex items-baseline justify-between gap-2"><h2 className="text-[17px] font-bold">{titre}</h2><span className="text-[11.5px] text-ink-muted">{nb} analysé{nb > 1 ? "s" : ""}{total > nb ? ` sur ${total}` : ""}</span></div>
+      {matchs.slice(0, NB_CARTES_DEMAIN).map((m) => (
         <article key={m.matchId} className="tile p-3">
           <Link href={`/matchs/${m.matchId}`} className="flex items-center justify-between gap-2">
             <span className="min-w-0"><span className="block text-[15px] font-bold leading-tight text-brand">{m.home} – {m.away}</span><span className="block text-[11px] text-ink-muted">{COMP_SHORT[m.comp ?? ""] ?? m.comp} · {jourCourt(m.kickoff)} {heure(m.kickoff)}</span></span>

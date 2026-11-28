@@ -57,3 +57,7 @@ export function ilYA(iso: string, now = Date.now()): string {
 export function publieAvant(publie: string | null, kickoff: string): boolean | null {
   return publie ? Date.parse(publie) < Date.parse(kickoff) : null;
 }
+
+/** Nombre de cartes de match réellement affichées sur l'accueil : aujourd'hui, puis demain. Le chargement ne prépare que celles-là. */
+export const NB_CARTES_JOUR = 6;
+export const NB_CARTES_DEMAIN = 5;

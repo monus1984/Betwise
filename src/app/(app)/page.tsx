@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Mark } from "@/components/icons";
 import { InstallButton } from "@/components/install-button";
 import { loadAccueil } from "@/lib/accueil/load";
+import { NB_CARTES_JOUR } from "@/lib/accueil/regles";
 import { Aide } from "@/components/aide";
 import { BoutonAjout } from "@/components/bouton-ajout";
 import { RecherchePourcentage } from "@/components/recherche-pourcentage";
@@ -95,7 +96,7 @@ export default async function Home() {
   ].filter(Boolean).join(" ");
   // Ce que Betster dit à voix haute : les mêmes données que l'écran, rien de plus
   const brief = (l: typeof acc.profils.sur) => l.map((x) => ({ matchId: x.matchId, home: x.home, away: x.away, kickoff: x.kickoff, label: x.label, p: x.p, profil: x.profil, cote: x.book?.cote ?? x.cote?.cote ?? null, bookmaker: x.book?.bookmaker ?? null }));
-  const pourquoi = new Map<string, Pourquoi | null | undefined>([...acc.cartes.map((c) => [c.id, c.pourquoi] as const), ...acc.demain.map((m) => [m.matchId, m.pourquoi] as const)]);
+  const pourquoi = new Map<string, Pourquoi | null | undefined>([...Object.entries(acc.pourquoiCoups), ...acc.cartes.slice(0, NB_CARTES_JOUR).map((c) => [c.id, c.pourquoi] as const), ...acc.demain.map((m) => [m.matchId, m.pourquoi] as const)]);
   const aDire = briefing({ prenom: profile?.pseudo ?? "", synthese, profils: { sur: brief(acc.profils.sur), audacieux: brief(acc.profils.audacieux), risque: brief(acc.profils.risque) }, pourquoi });
   const maj = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Abidjan" });
   const matchsDuJour = acc.cartes.length > 0 && (
@@ -104,11 +105,11 @@ export default async function Home() {
         <h2 className="text-[17px] font-bold">Matchs du jour à venir</h2>
         <span className="text-[11.5px] text-ink-muted">{acc.nbAnalyses} analysé{acc.nbAnalyses > 1 ? "s" : ""}{acc.nbSans ? ` · ${acc.nbSans} sans analyse` : ""}</span>
       </div>
-      {acc.cartes.slice(0, 6).map((c) => <CarteMatchUI key={c.id} c={c} />)}
-      {acc.cartes.length > 6 && <Link href="/matchs" className="flex h-11 items-center justify-center rounded-xl border border-line text-[13.5px] font-semibold">Voir les {acc.cartes.length} matchs du jour</Link>}
+      {acc.cartes.slice(0, NB_CARTES_JOUR).map((c) => <CarteMatchUI key={c.id} c={c} />)}
+      {acc.cartes.length > NB_CARTES_JOUR && <Link href="/matchs" className="flex h-11 items-center justify-center rounded-xl border border-line text-[13.5px] font-semibold">Voir les {acc.cartes.length} matchs du jour</Link>}
     </section>
   );
-  const demain = <Demain matchs={acc.demain} titre="Demain" total={acc.nbDemain} />;
+  const demain = <Demain matchs={acc.demain} nb={acc.nbDemainListe} titre="Demain" total={acc.nbDemain} />;
 
   return (
     <>

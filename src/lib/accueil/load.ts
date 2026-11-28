@@ -6,9 +6,9 @@ import { loadPourquoi, type Pourquoi } from "@/lib/matches/justification";
  */
 import type { createClient } from "@/lib/supabase/server";
 import { coteAffichee, loadSignals, pickLabel, probOfSignal, releveFrais, bestPick, type Signal } from "@/lib/probs/signals";
-import { loadToday, loadRepli, type TheirPick } from "@/lib/coach/today";
+import { loadCoups, loadLesSiens, loadRepli, reunir, type Sien, type TheirPick } from "@/lib/coach/today";
 import { issue } from "@/lib/mesure/issue";
-import { loadOptions, type Periode } from "@/lib/options/load";
+import { loadOptions } from "@/lib/options/load";
 import { unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Option } from "@/lib/options/build";
@@ -16,7 +16,7 @@ import { profilDe, type Categorie } from "@/lib/coach/categories";
 import { logoEquipe } from "@/lib/logos";
 import { estTop5 } from "@/lib/competitions";
 import { BETCLIC_FR, estimerBetclicCI, type EstimationCI } from "@/lib/odds-api/betclic-ci";
-import { avisDuJour, couverture, expression, ilYA, libelleMarche, publieAvant, type Couverture, type Expression } from "./regles";
+import { avisDuJour, couverture, expression, ilYA, libelleMarche, publieAvant, NB_CARTES_DEMAIN, NB_CARTES_JOUR, type Couverture, type Expression } from "./regles";
 
 type Db = Awaited<ReturnType<typeof createClient>>;
 type One<T> = T | T[] | null;
@@ -59,9 +59,11 @@ type M = { id: string; kickoff_at: string; statut: string; minute: number | null
 type Betclic = Map<string, Map<string, { cote: number; at: string }>>;
 async function relevesBetclic(db: Db, ids: string[]): Promise<Betclic> {
   const out: Betclic = new Map();
-  for (let i = 0; i < ids.length; i += 40) {
-    const { data } = await db.from("odds_observations").select("match_id, selection, cote, observed_at").eq("bookmaker", BETCLIC_FR).eq("market_code", "1X2")
-      .in("match_id", ids.slice(i, i + 40)).order("observed_at", { ascending: false }).limit(1000);
+  // Les paquets partent ensemble (28/11) : avant, chacun attendait la réponse du précédent
+  const lots = await Promise.all(Array.from({ length: Math.ceil(ids.length / 40) }, (_, i) =>
+    db.from("odds_observations").select("match_id, selection, cote, observed_at").eq("bookmaker", BETCLIC_FR).eq("market_code", "1X2")
+      .in("match_id", ids.slice(i * 40, i * 40 + 40)).order("observed_at", { ascending: false }).limit(1000)));
+  for (const { data } of lots) {
     for (const r of data ?? []) {
       if (!r.match_id || !r.observed_at) continue;
       const m = out.get(r.match_id) ?? new Map();
@@ -74,10 +76,9 @@ async function relevesBetclic(db: Db, ids: string[]): Promise<Betclic> {
 
 async function relevesRef(db: Db, ids: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
-  for (let i = 0; i < ids.length; i += 20) {
-    const { data } = await db.from("odds_observations").select("match_id, observed_at").in("match_id", ids.slice(i, i + 20)).order("observed_at", { ascending: false }).limit(1000);
-    for (const r of data ?? []) if (r.match_id && r.observed_at && !out.has(r.match_id)) out.set(r.match_id, r.observed_at);
-  }
+  const lots = await Promise.all(Array.from({ length: Math.ceil(ids.length / 20) }, (_, i) =>
+    db.from("odds_observations").select("match_id, observed_at").in("match_id", ids.slice(i * 20, i * 20 + 20)).order("observed_at", { ascending: false }).limit(1000)));
+  for (const { data } of lots) for (const r of data ?? []) if (r.match_id && r.observed_at && !out.has(r.match_id)) out.set(r.match_id, r.observed_at);
   return out;
 }
 
@@ -144,37 +145,58 @@ export function parProfil(options: Option[]): Map<string, { o: Option; profil: C
 }
 
 /**
- * Options du jour et de demain : les mêmes pour tous les utilisateurs (matchs et cotes publics), longues à calculer.
- * Gardées une minute en mémoire (P1-10, 22/11) ; lues avec le client serveur, sans aucune donnée personnelle.
+ * La partie de l'accueil qui est la même pour tout le monde : matchs, cotes, propositions, raisons. Aucune donnée
+ * personnelle n'y entre (ni paris, ni sources suivies) : elle peut donc être gardée une minute et partagée.
  */
-const optionsCommunes = unstable_cache(
-  async (periode: Periode) => loadOptions(createAdminClient() as never, periode),
-  ["accueil-options"], { revalidate: 60 },
-);
+export type Commun = {
+  /** Heure du calcul, et heure du prochain coup d'envoi parmi les matchs présentés : la valeur ne vaut plus rien après. */
+  calculeLe: number; prochainCoupDEnvoi: number | null;
+  avis: Avis | null; recherche: OptionRecherche[]; cartes: CarteMatch[]; repli: Awaited<ReturnType<typeof loadRepli>>;
+  profils: Record<Categorie, Proposition[]>; profilsDeDemain: boolean;
+  /** Les matchs de demain affichés (les NB_CARTES_DEMAIN premiers) ; nbDemainListe : combien ont au moins une proposition. */
+  demain: MatchAVenir[]; nbDemainListe: number;
+  /** Raisons des matchs des coups du jour, pour le briefing parlé, même quand leur carte n'est pas affichée. */
+  pourquoiCoups: Record<string, Pourquoi | null>;
+  nbPropositions: number; nbDemain: number; nbDemainAnalyses: number;
+  /** Clés (match, marché, paramètre, sélection) des coups du jour : dit si un choix de l'abonné est aussi proposé par BETWISE. */
+  clesCoups: string[];
+};
 
-export async function loadAccueil(db: Db, userId: string) {
-  const ch = chrono("loadAccueil");
+/**
+ * Calcule la partie commune. Lecture seule, tables de référence uniquement (matchs, cotes, coups du jour, historique,
+ * classements). Avant le 28/11 ce calcul était refait à chaque visite, pour 120 matchs (aujourd'hui et demain) alors que
+ * l'écran montre onze cartes : les cotes de bookmaker et les raisons ne sont plus lues que pour ce qui s'affiche.
+ */
+export async function calculerCommun(db: Db): Promise<Commun> {
+  const ch = chrono("accueil-commun");
   const jour = jourDe(new Date().toISOString());
   // Matchs du jour (heure d'Abidjan) et ceux encore en cours d'hier soir
   const debut = new Date(Date.now() - 18 * 3600000).toISOString(), fin = new Date(Date.now() + 30 * 3600000).toISOString();
-  // Indépendants les uns des autres : lancés ensemble (P1-10, 22/11)
-  const [today, { data }, [optAuj, optDemain]] = await ch.e("jour", Promise.all([
-    loadToday(db, userId),
+  const [coups, { data }, optAuj, optDemain] = await ch.e("jour", Promise.all([
+    loadCoups(db),
     db.from("matches").select(MATCH).gte("kickoff_at", debut).lte("kickoff_at", fin).neq("statut", "annule").order("kickoff_at").limit(200),
-    Promise.all([optionsCommunes("auj"), optionsCommunes("demain")]),
+    loadOptions(db, "auj"), loadOptions(db, "demain"),
   ]));
+  const duJour = (data ?? []) as unknown as M[];
   // Prédictions du jour : uniquement les matchs pas encore commencés (21/11) ; le direct et les résultats sont dans Matchs
   const pasCommence = (statut: string, kickoff: string) => statut === "programme" && Date.parse(kickoff) > Date.now();
-  const tous = ((data ?? []) as unknown as M[]).filter((m) => jourDe(m.kickoff_at) === jour && pasCommence(m.statut, m.kickoff_at));
-  today.picks = today.picks.filter((x) => pasCommence(x.statut, x.kickoff));
+  const tous = duJour.filter((m) => jourDe(m.kickoff_at) === jour && pasCommence(m.statut, m.kickoff_at));
+  const picks = coups.picks.filter((x) => pasCommence(x.statut, x.kickoff));
+  const avisPick = avisDuJour(picks);
 
-  const avisPick = avisDuJour(today.picks);
-  const ids = [...new Set([...tous.map((m) => m.id), ...today.picks.map((p) => p.match_id), ...optDemain.options.map((o) => o.matchId)])];
+  // Demain : l'ordre d'affichage ne dépend que des options, on le connaît avant de lire les cotes
+  const parTop5PuisHeure = ([, a]: [string, { o: Option }[]], [, b]: [string, { o: Option }[]]) => Number(!estTop5(a[0].o.comp)) - Number(!estTop5(b[0].o.comp)) || Date.parse(a[0].o.kickoff) - Date.parse(b[0].o.kickoff);
+  const demainParProfil = parProfil(optDemain.options);
+  const demainAffiche = [...demainParProfil.entries()].sort(parTop5PuisHeure).slice(0, NB_CARTES_DEMAIN);
+  // Sans coup du jour encore à jouer, les « coups de demain » se choisissent parmi tous les matchs de demain
+  const profilsDeDemain = !picks.some((x) => x.statut === "programme");
+  const idsDemain = profilsDeDemain ? [...demainParProfil.keys()] : demainAffiche.map(([id]) => id);
+
+  const ids = [...new Set([...tous.map((m) => m.id), ...picks.map((p) => p.match_id), ...idsDemain])];
   const [signals, releves, bc] = await ch.e("signaux", Promise.all([loadSignals(db, ids, { bookmakers: true }), relevesRef(db, ids), relevesBetclic(db, ids)]));
 
-  const mesMatchs = new Set(today.theirs.filter((t) => t.type === "pari").map((t) => t.match_id));
   const profilsAuj = parProfil(optAuj.options);
-  const cartes = tous.map((m) => ({ ...carte(m, signals.get(m.id), releves.get(m.id)), tonPari: mesMatchs.has(m.id),
+  const cartes = tous.map((m) => ({ ...carte(m, signals.get(m.id), releves.get(m.id)),
     propositions: (profilsAuj.get(m.id) ?? []).map(({ o }) => proposition(o, signals.get(m.id), releves.get(m.id), bc)).filter(nn) }));
   // En direct d'abord, puis à venir, puis terminés ; à heure égale, les matchs analysés avant les autres
   const rang = (c: CarteMatch) => (c.statut === "en_cours" ? 0 : c.statut === "programme" ? 1 : 2);
@@ -183,11 +205,11 @@ export async function loadAccueil(db: Db, userId: string) {
 
   let avis: Avis | null = null;
   if (avisPick) {
-    const { data: m } = await db.from("matches").select(MATCH).eq("id", avisPick.match_id).maybeSingle();
+    const m = duJour.find((x) => x.id === avisPick.match_id) ?? (await db.from("matches").select(MATCH).eq("id", avisPick.match_id).maybeSingle()).data as unknown as M | null;
     if (m) {
-      const c = carte(m as unknown as M, signals.get(avisPick.match_id), releves.get(avisPick.match_id), { market: avisPick.market, param: avisPick.param, sel: avisPick.sel });
+      const c = carte(m, signals.get(avisPick.match_id), releves.get(avisPick.match_id), { market: avisPick.market, param: avisPick.param, sel: avisPick.sel });
       const p = c.choix?.p ?? avisPick.p;
-      avis = { ...c, tonPari: mesMatchs.has(c.id), categorie: avisPick.categorie, perdSur100: Math.round((1 - p) * 100),
+      avis = { ...c, categorie: avisPick.categorie, perdSur100: Math.round((1 - p) * 100),
         expression: expression({ p, couverture: c.couverture, coteFraiche: !!c.choix?.cote?.frais }) };
     }
   }
@@ -196,22 +218,17 @@ export async function loadAccueil(db: Db, userId: string) {
   const analysesAVenir = cartes.filter((c) => c.probs && c.statut === "programme").length;
   const repli = !avis && analysesAVenir === 0 ? await loadRepli(db, 3) : [];
 
-  const tipsters: TipsterDuJour[] = today.theirs.filter((t) => t.type === "prono").slice(0, 4).map((t) => ({
-    qui: t.qui, match: t.match, selection: t.selection, marche: libelleMarche(t.market), p: t.p, publieAvant: publieAvant(t.publie, t.kickoff), tone: t.tone, aussiBetwise: t.aussiBetwise,
-  }));
-
   // Meilleures options du jour par profil : les coups du jour (3 par niveau), sinon les meilleures options de demain
   const profils: Record<Categorie, Proposition[]> = { sur: [], audacieux: [], risque: [] };
-  const optionDe = (pk: (typeof today.picks)[number]): Option => ({ matchId: pk.match_id, kickoff: pk.kickoff, home: pk.home, away: pk.away, comp: pk.comp ?? "", market: pk.market, param: pk.param, sel: pk.sel, label: pk.selection, famille: "resultat", p: pk.p, cote: pk.cote, source: "marche" });
-  for (const pk of today.picks.filter((x) => x.statut === "programme")) {
+  const optionDe = (pk: (typeof picks)[number]): Option => ({ matchId: pk.match_id, kickoff: pk.kickoff, home: pk.home, away: pk.away, comp: pk.comp ?? "", market: pk.market, param: pk.param, sel: pk.sel, label: pk.selection, famille: "resultat", p: pk.p, cote: pk.cote, source: "marche" });
+  for (const pk of picks.filter((x) => x.statut === "programme")) {
     const x = proposition(optionDe(pk), signals.get(pk.match_id), releves.get(pk.match_id), bc);
     if (x) profils[x.profil].push(x);
   }
   for (const k of PROFILS) profils[k].sort((a, b) => Number(!estTop5(a.comp)) - Number(!estTop5(b.comp)));
-  const profilsDeDemain = !today.picks.some((x) => x.statut === "programme");
   if (profilsDeDemain) {
     const vus = new Set<string>();
-    for (const [, l] of [...parProfil(optDemain.options).entries()].sort(([, a], [, b]) => Number(!estTop5(a[0].o.comp)) - Number(!estTop5(b[0].o.comp)))) for (const { o, profil } of l) {
+    for (const [, l] of [...demainParProfil.entries()].sort(([, a], [, b]) => Number(!estTop5(a[0].o.comp)) - Number(!estTop5(b[0].o.comp)))) for (const { o, profil } of l) {
       const x = proposition(o, signals.get(o.matchId), releves.get(o.matchId), bc);
       if (!x || profils[x.profil].length >= 3 || vus.has(`${o.matchId}|${x.profil}`)) continue;
       vus.add(`${o.matchId}|${x.profil}`); profils[x.profil].push(x);
@@ -219,18 +236,20 @@ export async function loadAccueil(db: Db, userId: string) {
     for (const k of PROFILS) profils[k].sort((a, b) => Number(!estTop5(a.comp)) - Number(!estTop5(b.comp)) || b.p - a.p);
   }
 
-  // Demain : les matchs analysés, deux propositions chacun
-  const demain: MatchAVenir[] = [...parProfil(optDemain.options).entries()].map(([matchId, l]) => {
+  // Demain : les matchs analysés affichés, deux propositions chacun
+  const demain: MatchAVenir[] = demainAffiche.map(([matchId, l]) => {
     const o = l[0].o;
     return { matchId, home: o.home, away: o.away, kickoff: o.kickoff, comp: o.comp || null, propositions: l.slice(0, 2).map(({ o: x }) => proposition(x, signals.get(matchId), releves.get(matchId), bc)).filter(nn) };
-  }).sort((a, b) => Number(!estTop5(a.comp)) - Number(!estTop5(b.comp)) || Date.parse(a.kickoff) - Date.parse(b.kickoff));
+  });
 
-  // Justification (forme, face-à-face) pour les matchs à venir affichés
-  const aJustifier = [...new Set([...cartes.filter((c) => c.statut === "programme" && c.probs).map((c) => c.id), ...demain.map((m) => m.matchId)])].slice(0, 40);
+  // Justification (forme, face-à-face) : seulement pour les cartes affichées et pour les matchs des coups du jour
+  const idsCoups = [...new Set(PROFILS.flatMap((k) => profils[k].map((x) => x.matchId)))];
+  const aJustifier = [...new Set([...cartes.slice(0, NB_CARTES_JOUR).filter((c) => c.statut === "programme" && c.probs).map((c) => c.id), ...demain.map((m) => m.matchId), ...idsCoups])];
   const raisons = await ch.e("pourquoi", loadPourquoi(db, aJustifier));
   ch.fin();
   for (const c of cartes) c.pourquoi = raisons.get(c.id) ?? null;
   for (const m of demain) m.pourquoi = raisons.get(m.matchId) ?? null;
+  const pourquoiCoups: Record<string, Pourquoi | null> = Object.fromEntries(idsCoups.map((id) => [id, raisons.get(id) ?? null]));
 
   const nbPropositions = PROFILS.reduce((n, k) => n + profils[k].length, 0);
   // Recherche par fourchette : toutes les options calculées des matchs du jour pas encore commencés
@@ -239,7 +258,66 @@ export async function loadAccueil(db: Db, userId: string) {
     const book = bk && releveFrais(bk.releveAt, o.kickoff) ? bk : null;
     return { matchId: o.matchId, home: o.home, away: o.away, kickoff: o.kickoff, comp: o.comp || null, label: o.label, p: o.p, cote: book?.cote ?? o.cote ?? null, ou: book ? book.bookmaker : o.cote ? "médiane" : null };
   }).slice(0, 1500);
-  return { avis, recherche, cartes, repli, tipsters, profils, profilsDeDemain, demain, nbPropositions,
-    nbDemain: optDemain.nbMatchs, nbDemainAnalyses: optDemain.nbCouverts,
+  // Le prochain coup d'envoi parmi tout ce qui est présenté « à venir » : passé cette heure, la valeur doit être recalculée
+  const maintenant = Date.now();
+  const aVenir = [...tous.map((m) => m.kickoff_at), ...picks.map((x) => x.kickoff), ...recherche.map((o) => o.kickoff), ...demain.map((m) => m.kickoff), ...repli.map((r) => r.kickoff)]
+    .map((k) => Date.parse(k)).filter((t) => t > maintenant);
+  return { calculeLe: maintenant, prochainCoupDEnvoi: aVenir.length ? Math.min(...aVenir) : null,
+    avis, recherche, cartes, repli, profils, profilsDeDemain, demain, nbDemainListe: demainParProfil.size, pourquoiCoups, nbPropositions,
+    nbDemain: optDemain.nbMatchs, nbDemainAnalyses: optDemain.nbCouverts, clesCoups: coups.cles };
+}
+
+/** Durée de garde de la partie commune : une minute, comme les options avant le 28/11. */
+export const GARDE_MS = 60_000;
+/**
+ * Une valeur gardée sert encore si elle a moins d'une minute et qu'aucun des matchs qu'elle présente « à venir » n'a
+ * commencé depuis : un match commencé ne reste donc jamais affiché comme à venir, même une seconde.
+ */
+export const encoreValide = (c: Pick<Commun, "calculeLe" | "prochainCoupDEnvoi">, maintenant = Date.now()) =>
+  maintenant >= c.calculeLe && maintenant - c.calculeLe < GARDE_MS && (c.prochainCoupDEnvoi === null || maintenant < c.prochainCoupDEnvoi);
+
+/** Dans une instance du serveur : le calcul en cours ou sa dernière valeur. Les visites qui se suivent attendent le même calcul. */
+let memoire: { p: Promise<Commun> } | null = null;
+async function partagee(): Promise<Commun> {
+  const m = memoire;
+  if (m) {
+    const c = await m.p.catch(() => null);
+    if (c && encoreValide(c)) return c;
+    if (memoire === m) memoire = null; // périmée ou en échec ; si une autre visite l'a déjà remplacée, on prend la sienne
+  }
+  memoire ??= { p: calculerCommun(createAdminClient() as never) };
+  return memoire.p;
+}
+/**
+ * Entre les instances : la mémoire de données de Next, sous une clé fixe. Elle peut rendre une valeur périmée (elle la
+ * rafraîchit alors en arrière-plan, par le même calcul partagé) : communDuMoment la refuse et attend la valeur fraîche.
+ * Lue avec le client serveur : uniquement des tables de référence, que tout abonné peut lire.
+ */
+const communGarde = unstable_cache(async () => partagee(), ["accueil-commun-v1"], { revalidate: GARDE_MS / 1000 });
+async function communDuMoment(): Promise<Commun> {
+  const c = await communGarde();
+  return encoreValide(c) ? c : partagee();
+}
+
+/** Ce qui est propre à l'abonné, posé sur la partie commune : « ton pari » sur une carte, et ce que disent ses tipsters. */
+export function personnaliser(commun: Commun, siens: Sien[]) {
+  const { theirs } = reunir({ picks: [], cles: commun.clesCoups }, siens);
+  const mesMatchs = new Set(theirs.filter((t) => t.type === "pari").map((t) => t.match_id));
+  const cartes = commun.cartes.map((c) => ({ ...c, tonPari: mesMatchs.has(c.id) }));
+  const avis = commun.avis ? { ...commun.avis, tonPari: mesMatchs.has(commun.avis.id) } : null;
+  const tipsters: TipsterDuJour[] = theirs.filter((t) => t.type === "prono").slice(0, 4).map((t) => ({
+    qui: t.qui, match: t.match, selection: t.selection, marche: libelleMarche(t.market), p: t.p, publieAvant: publieAvant(t.publie, t.kickoff), tone: t.tone, aussiBetwise: t.aussiBetwise,
+  }));
+  return { avis, recherche: commun.recherche, cartes, repli: commun.repli, tipsters, profils: commun.profils, profilsDeDemain: commun.profilsDeDemain,
+    demain: commun.demain, nbDemainListe: commun.nbDemainListe, pourquoiCoups: commun.pourquoiCoups, nbPropositions: commun.nbPropositions,
+    nbDemain: commun.nbDemain, nbDemainAnalyses: commun.nbDemainAnalyses,
     nbAnalyses: cartes.filter((c) => c.probs).length, nbSans: cartes.filter((c) => !c.probs).length };
+}
+
+export async function loadAccueil(db: Db, userId: string) {
+  const ch = chrono("loadAccueil");
+  const [commun, siens] = await Promise.all([ch.e("commun", communDuMoment()), ch.e("perso", loadLesSiens(db, userId))]);
+  ch.fin();
+  // Copie par visite : la valeur gardée est partagée entre les visites, personne ne doit pouvoir la modifier
+  return personnaliser(structuredClone(commun), siens);
 }

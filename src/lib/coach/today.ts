@@ -19,12 +19,35 @@ export type TheirPick = { qui: string; type: "pari" | "prono"; publie: string | 
 
 const key = (m: string, market: string, param: number | null, sel: string) => `${m}|${market}|${param === null ? "" : Number(param)}|${sel}`;
 
-export async function loadToday(db: Db, userId: string) {
-  const jour = jourAbidjan();
-  const from = new Date(Date.now() - 3 * 3600000).toISOString(), to = new Date(Date.now() + 30 * 3600000).toISOString();
+type P = { id: string; jour: string; categorie: Categorie; rang: number; market_code: string; market_param: number | null; selection: string; probabilite: number; cote_ref: number | null; cote_juste: number; p_modele: number | null; match: One<M> };
+/** Un choix de l'abonné avant de savoir si BETWISE le propose aussi ; « cle » : match, marché, paramètre et sélection. */
+export type Sien = Omit<TheirPick, "aussiBetwise"> & { cle: string };
 
-  const [{ data: picks }, { data: follows }, { data: perso }] = await Promise.all([
-    db.from("daily_picks").select(`id, jour, categorie, rang, market_code, market_param, selection, probabilite, cote_ref, cote_juste, p_modele, match:matches(${MATCH})`).in("jour", [jourAbidjan(new Date(Date.now() - 86400000)), jour]).order("rang"),
+/**
+ * Les coups du jour BETWISE : les mêmes pour tous, aucune donnée personnelle (28/11 : séparés des choix de l'abonné pour
+ * pouvoir être gardés en mémoire commune). « cles » : tous les coups tirés, y compris ceux qu'un profil écarte ensuite.
+ */
+export async function loadCoups(db: Db): Promise<{ jour: string; picks: TodayPick[]; cles: string[] }> {
+  const jour = jourAbidjan();
+  const { data: picks } = await db.from("daily_picks").select(`id, jour, categorie, rang, market_code, market_param, selection, probabilite, cote_ref, cote_juste, p_modele, match:matches(${MATCH})`).in("jour", [jourAbidjan(new Date(Date.now() - 86400000)), jour]).order("rang");
+  const pickRows = coupsDuJour(((picks ?? []) as unknown as P[]).map((p) => ({ ...p, kickoff: one(p.match)?.kickoff_at ?? null, match_id: one(p.match)?.id ?? null })), jour);
+  // Profil recalculé à la lecture (bornes de cote du 21/11) ; un coup du jour sous 1,10 n'est plus proposé
+  const todayPicks: TodayPick[] = pickRows.filter((p) => profilDe(Number(p.probabilite), p.cote_ref === null ? null : Number(p.cote_ref))).map((p) => {
+    const m = one(p.match)!; const h = one(m.home)?.nom ?? "", a = one(m.away)?.nom ?? "";
+    return { id: p.id, categorie: profilDe(Number(p.probabilite), p.cote_ref === null ? null : Number(p.cote_ref))!, match_id: m.id, match: `${h} – ${a}`, home: h, away: a, market: p.market_code, param: p.market_param === null ? null : Number(p.market_param), sel: p.selection, kickoff: m.kickoff_at, comp: one(m.competition)?.code_externe ?? null, statut: m.statut,
+      selection: pickLabel(p.market_code, p.market_param === null ? null : Number(p.market_param), p.selection, h, a), p: Number(p.probabilite), cote: p.cote_ref === null ? null : Number(p.cote_ref), coteJuste: Number(p.cote_juste), pModele: p.p_modele === null ? null : Number(p.p_modele),
+      soutiens: [] };
+  });
+  return { jour, picks: todayPicks, cles: pickRows.map((p) => key(one(p.match)!.id, p.market_code, p.market_param, p.selection)) };
+}
+
+/**
+ * Les choix de l'abonné : ses paris en cours et les pronos de ses sources, confrontés aux probabilités BETWISE.
+ * Données personnelles : toujours lues avec la session de l'abonné, jamais gardées en mémoire commune.
+ */
+export async function loadLesSiens(db: Db, userId: string): Promise<Sien[]> {
+  const from = new Date(Date.now() - 3 * 3600000).toISOString(), to = new Date(Date.now() + 30 * 3600000).toISOString();
+  const [{ data: follows }, { data: perso }] = await Promise.all([
     db.from("source_follows").select("source_id").eq("user_id", userId),
     db.from("sources").select("id").eq("type", "perso").eq("created_by", userId).maybeSingle(),
   ]);
@@ -46,25 +69,10 @@ export async function loadToday(db: Db, userId: string) {
       .map((p) => ({ market_code: p.market_code, market_param: p.market_param, selection: p.selection, cote: p.cote_annoncee === null ? null : Number(p.cote_annoncee), qui: one(p.source)?.type === "perso" ? "Ton prono" : one(p.source)?.nom ?? "?", type: "prono" as const, publie: p.published_at, m: one(p.match)! })),
   ].filter((r) => r.m);
 
-  type P = { id: string; jour: string; categorie: Categorie; rang: number; market_code: string; market_param: number | null; selection: string; probabilite: number; cote_ref: number | null; cote_juste: number; p_modele: number | null; match: One<M> };
-  const pickRows = coupsDuJour(((picks ?? []) as unknown as P[]).map((p) => ({ ...p, kickoff: one(p.match)?.kickoff_at ?? null, match_id: one(p.match)?.id ?? null })), jour);
-  const ids = [...new Set([...theirsRaw.map((r) => r.m.id), ...pickRows.map((p) => one(p.match)?.id).filter(Boolean) as string[]])];
-  const signals = await loadSignals(db, ids);
+  const signals = await loadSignals(db, [...new Set(theirsRaw.map((r) => r.m.id))]);
   const names = (m: M) => ({ h: one(m.home)?.nom ?? "", a: one(m.away)?.nom ?? "" });
 
-  const betwiseKeys = new Set(pickRows.map((p) => key(one(p.match)!.id, p.market_code, p.market_param, p.selection)));
-  const soutiens = new Map<string, string[]>();
-  for (const r of theirsRaw) { const k = key(r.m.id, r.market_code, r.market_param, r.selection); soutiens.set(k, [...(soutiens.get(k) ?? []), r.qui]); }
-
-  // Profil recalculé à la lecture (bornes de cote du 21/11) ; un coup du jour sous 1,10 n'est plus proposé
-  const todayPicks: TodayPick[] = pickRows.filter((p) => profilDe(Number(p.probabilite), p.cote_ref === null ? null : Number(p.cote_ref))).map((p) => {
-    const m = one(p.match)!; const { h, a } = names(m);
-    return { id: p.id, categorie: profilDe(Number(p.probabilite), p.cote_ref === null ? null : Number(p.cote_ref))!, match_id: m.id, match: `${h} – ${a}`, home: h, away: a, market: p.market_code, param: p.market_param === null ? null : Number(p.market_param), sel: p.selection, kickoff: m.kickoff_at, comp: one(m.competition)?.code_externe ?? null, statut: m.statut,
-      selection: pickLabel(p.market_code, p.market_param === null ? null : Number(p.market_param), p.selection, h, a), p: Number(p.probabilite), cote: p.cote_ref === null ? null : Number(p.cote_ref), coteJuste: Number(p.cote_juste), pModele: p.p_modele === null ? null : Number(p.p_modele),
-      soutiens: soutiens.get(key(m.id, p.market_code, p.market_param, p.selection)) ?? [] };
-  });
-
-  const theirs: TheirPick[] = theirsRaw.map((r) => {
+  return theirsRaw.map((r) => {
     const { h, a } = names(r.m); const sg = signals.get(r.m.id);
     const p = sg ? probOfSignal(sg, r.market_code, r.market_param === null ? null : Number(r.market_param), r.selection) : null;
     // classé sur la cote que le parieur a vue quand elle est connue (même règle partout, 22/11)
@@ -74,11 +82,25 @@ export async function loadToday(db: Db, userId: string) {
       : p >= 0.667 ? `${APP_NAME} confirme : ${Math.round(p * 100)} %` : p >= 0.5 ? `${APP_NAME} est partagé : ${Math.round(p * 100)} %` : `${APP_NAME} n’y croit pas : ${Math.round(p * 100)} %`;
     const tone: TheirPick["tone"] = p === null ? "none" : p >= 0.667 ? "good" : p >= 0.5 ? "mid" : "bad";
     return { qui: r.qui, type: r.type, publie: r.publie, market: r.market_code, match_id: r.m.id, match: `${h} – ${a}`, kickoff: r.m.kickoff_at, selection: pickLabel(r.market_code, r.market_param === null ? null : Number(r.market_param), r.selection, h, a),
-      cote: r.cote, p, categorie, tone, aussiBetwise: betwiseKeys.has(key(r.m.id, r.market_code, r.market_param, r.selection)),
+      cote: r.cote, p, categorie, tone, cle: key(r.m.id, r.market_code, r.market_param, r.selection),
       verdict: value !== null && r.cote ? `${verdict}${value <= -0.08 ? " · cote trop basse" : ""}` : verdict };
   }).sort((x, y) => Date.parse(x.kickoff) - Date.parse(y.kickoff));
+}
 
-  return { jour, picks: todayPicks, theirs };
+/** Coups du jour et choix de l'abonné réunis : qui soutient chaque coup, et lesquels de ses choix BETWISE propose aussi. */
+export function reunir(coups: { picks: TodayPick[]; cles: string[] }, siens: Sien[]): { picks: TodayPick[]; theirs: TheirPick[] } {
+  const betwise = new Set(coups.cles);
+  const soutiens = new Map<string, string[]>();
+  for (const r of siens) soutiens.set(r.cle, [...(soutiens.get(r.cle) ?? []), r.qui]);
+  return {
+    picks: coups.picks.map((p) => ({ ...p, soutiens: soutiens.get(key(p.match_id, p.market, p.param, p.sel)) ?? [] })),
+    theirs: siens.map(({ cle, ...r }) => ({ ...r, aussiBetwise: betwise.has(cle) })),
+  };
+}
+
+export async function loadToday(db: Db, userId: string) {
+  const [coups, siens] = await Promise.all([loadCoups(db), loadLesSiens(db, userId)]);
+  return { jour: coups.jour, ...reunir(coups, siens) };
 }
 
 // ----- Toujours quelque chose à proposer -----

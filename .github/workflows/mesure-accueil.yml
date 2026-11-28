@@ -1,0 +1,52 @@
+name: Mesure de l'accueil (lot 1 de l'audit)
+
+# Compare l'ancien et le nouveau chargement de l'accueil sur les données réelles, en lecture seule.
+# Se lance à la main, ou quand le chargement change sur la branche du lot 1.
+on:
+  workflow_dispatch:
+  push:
+    branches: [lot1-vitesse]
+    paths:
+      - scripts/mesure-accueil.ts
+      - .github/workflows/mesure-accueil.yml
+      - src/lib/accueil/load.ts
+      - src/lib/probs/signals.ts
+      - src/lib/coach/today.ts
+
+concurrency:
+  group: mesure-accueil
+  cancel-in-progress: true
+
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Ancienne version du chargement, copiée à côté de la nouvelle
+        run: |
+          REF=1c631f317bd6c27604bb030d5170bfc595fa1b95
+          git show "$REF:src/lib/probs/signals.ts" | sed 's/^async function loadBookOdds/export async function loadBookOdds/' > src/lib/probs/signals.ancien.ts
+          git show "$REF:src/lib/coach/today.ts" | sed 's#"../probs/signals"#"../probs/signals.ancien"#' > src/lib/coach/today.ancien.ts
+          git show "$REF:src/lib/accueil/load.ts" \
+            | sed -e 's#import { unstable_cache } from "next/cache";#const unstable_cache = <T,>(f: T, ..._r: unknown[]): T => f;#' \
+                  -e 's#"@/lib/probs/signals"#"@/lib/probs/signals.ancien"#' \
+                  -e 's#"@/lib/coach/today"#"@/lib/coach/today.ancien"#' \
+                  -e 's#createAdminClient() as never#(globalThis as unknown as { dbMesure: never }).dbMesure#' \
+            > src/lib/accueil/load.ancien.ts
+          # Garde-fous : les remplacements ont bien eu lieu
+          grep -q '^export async function loadBookOdds' src/lib/probs/signals.ancien.ts
+          grep -q 'signals.ancien' src/lib/coach/today.ancien.ts
+          ! grep -q 'next/cache' src/lib/accueil/load.ancien.ts
+          grep -q 'dbMesure' src/lib/accueil/load.ancien.ts
+      - run: npx tsx scripts/mesure-accueil.ts
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

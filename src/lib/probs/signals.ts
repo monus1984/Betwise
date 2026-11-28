@@ -77,21 +77,29 @@ export function releveFrais(releveAt: string, kickoffAt: string | null, now = Da
   return ref - Date.parse(releveAt) <= RELEVE_MAX_HEURES * 3600000;
 }
 
-/** Cotes de bookmaker des matchs demandés. Jusqu’à 300 lignes par match et 1 000 par requête : trois matchs à la fois. */
-async function loadBookOdds(db: Db, ids: string[]): Promise<Map<string, CoteBookmaker[]>> {
+/** Nombre de matchs par requête de cotes de bookmaker : ~250 lignes par match, soit quelques centaines de Ko par réponse. */
+export const LOT_COTES = 20;
+type MatchEtCotes = { id: string; kickoff_at: string | null; cotes: { bookmaker: string; market_code: string; market_param: number | null; selection: string; cote: number; releve_at: string }[] | null };
+
+/**
+ * Cotes de bookmaker des matchs demandés. Les cotes sont lues « sous » leur match (une ligne par match, ses cotes dedans) :
+ * la limite de 1 000 lignes par réponse porte alors sur les matchs, plus sur les cotes. Vingt matchs par requête, au lieu
+ * de trois quand les cotes étaient lues à plat (28/11, lot 1 de l'audit : l'accueil lançait 40 requêtes pour ces seules cotes).
+ */
+export async function loadBookOdds(db: Db, ids: string[]): Promise<Map<string, CoteBookmaker[]>> {
   const out = new Map<string, CoteBookmaker[]>();
+  const uniques = [...new Set(ids)];
   const lots: string[][] = [];
-  for (let i = 0; i < ids.length; i += 3) lots.push(ids.slice(i, i + 3));
-  const [{ data: ms }, ...res] = await Promise.all([
-    db.from("matches").select("id, kickoff_at").in("id", ids),
-    ...lots.map((lot) => db.from("bookmaker_odds").select("match_id, bookmaker, market_code, market_param, selection, cote, releve_at").in("match_id", lot).limit(1000)),
-  ]);
-  const kickoff = new Map((ms ?? []).map((m) => [m.id, m.kickoff_at]));
-  for (const { data } of res) for (const o of data ?? []) {
-    if (!releveFrais(o.releve_at, kickoff.get(o.match_id) ?? null)) continue;
-    const l = out.get(o.match_id) ?? [];
-    l.push({ market: o.market_code, param: o.market_param === null ? null : Number(o.market_param), sel: o.selection, cote: Number(o.cote), bookmaker: o.bookmaker, releveAt: o.releve_at });
-    out.set(o.match_id, l);
+  for (let i = 0; i < uniques.length; i += LOT_COTES) lots.push(uniques.slice(i, i + LOT_COTES));
+  const res = await Promise.all(lots.map((lot) =>
+    db.from("matches").select("id, kickoff_at, cotes:bookmaker_odds(bookmaker, market_code, market_param, selection, cote, releve_at)").in("id", lot)));
+  for (const { data } of res) for (const m of (data ?? []) as unknown as MatchEtCotes[]) {
+    const l: CoteBookmaker[] = [];
+    for (const o of m.cotes ?? []) {
+      if (!releveFrais(o.releve_at, m.kickoff_at ?? null)) continue;
+      l.push({ market: o.market_code, param: o.market_param === null ? null : Number(o.market_param), sel: o.selection, cote: Number(o.cote), bookmaker: o.bookmaker, releveAt: o.releve_at });
+    }
+    if (l.length) out.set(m.id, l);
   }
   return out;
 }
@@ -99,8 +107,9 @@ async function loadBookOdds(db: Db, ids: string[]): Promise<Map<string, CoteBook
 /**
  * Signaux (buts attendus + cotes) pour une liste de matchs, en deux requêtes.
  * bookmakers : charge aussi les cotes réelles par bookmaker (fiche match, détail d'un pari) ; inutile pour les listes.
+ * Une liste d'identifiants à la place de « true » : seulement ces matchs-là (l'accueil n'affiche que quelques cartes).
  */
-export async function loadSignals(db: Db, ids: string[], opts: { bookmakers?: boolean } = {}): Promise<Map<string, Signal>> {
+export async function loadSignals(db: Db, ids: string[], opts: { bookmakers?: boolean | string[] } = {}): Promise<Map<string, Signal>> {
   const out = new Map<string, Signal>();
   if (!ids.length) return out;
   const [{ data: est }, { data: odds }, books] = await Promise.all([
@@ -110,7 +119,7 @@ export async function loadSignals(db: Db, ids: string[], opts: { bookmakers?: bo
     Promise.all(Array.from({ length: Math.ceil(ids.length / 25) }, (_, i) => ids.slice(i * 25, i * 25 + 25)).map((lot) =>
       db.from("odds_observations").select("match_id, market_code, market_param, selection, cote, observed_at").eq("bookmaker", "ref:eu-median").in("match_id", lot).order("observed_at", { ascending: false }).limit(1000),
     )).then((rs) => ({ data: rs.flatMap((r) => r.data ?? []) })),
-    opts.bookmakers ? loadBookOdds(db, [...new Set(ids)]) : Promise.resolve(new Map<string, CoteBookmaker[]>()),
+    opts.bookmakers ? loadBookOdds(db, Array.isArray(opts.bookmakers) ? opts.bookmakers : ids) : Promise.resolve(new Map<string, CoteBookmaker[]>()),
   ]);
   const parMatch = new Map<string, NonNullable<typeof odds>>();
   for (const o of odds ?? []) { if (!o.match_id) continue; const l = parMatch.get(o.match_id); if (l) l.push(o); else parMatch.set(o.match_id, [o]); }
