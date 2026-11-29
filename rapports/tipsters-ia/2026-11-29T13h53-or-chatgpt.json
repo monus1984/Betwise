@@ -1,0 +1,27 @@
+{
+  "profil": "or-chatgpt",
+  "nom": "ChatGPT",
+  "modele": "openai/gpt-6.2-sol",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "975535fa97301a2e",
+  "duree_s": 0,
+  "tours": 0,
+  "outils": [],
+  "jetons": {
+    "entree": 0,
+    "sortie": 0,
+    "cacheLu": 0,
+    "cacheEcrit": 0
+  },
+  "erreur": "API 402 : This request requires more credits, or fewer max_tokens. You requested up to 4000 tokens, but can only afford 3178. To increase, visit https://openrouter.ai/workspaces/default/keys/2da207b1613bfc5dfefd35e515e9ef57e01976b7680172d0cd965e8fb30bef11 and adjust the key's total limit",
+  "bankroll": 103185,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": null,
+  "carnetReecrit": false,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}
