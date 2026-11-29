@@ -1,0 +1,129 @@
+{
+  "profil": "or-chatgpt",
+  "nom": "ChatGPT",
+  "modele": "openai/gpt-6.2-sol",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "376542675c790c09",
+  "duree_s": 18,
+  "tours": 3,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 6
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M15"
+      },
+      "ms": 771
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M19"
+      },
+      "ms": 718
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M20"
+      },
+      "ms": 1134
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M29"
+      },
+      "ms": 712
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M42"
+      },
+      "ms": 790
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M58"
+      },
+      "ms": 761
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M66"
+      },
+      "ms": 770
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M74"
+      },
+      "ms": 772
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M83"
+      },
+      "ms": 724
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M85"
+      },
+      "ms": 1237
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M63"
+      },
+      "ms": 782
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M79"
+      },
+      "ms": 776
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M7"
+      },
+      "ms": 744
+    }
+  ],
+  "jetons": {
+    "entree": 22777,
+    "sortie": 261,
+    "cacheLu": 8235,
+    "cacheEcrit": 0
+  },
+  "erreur": "API 402 : This request requires more credits, or fewer max_tokens. You requested up to 4000 tokens, but can only afford 3431. To increase, visit https://openrouter.ai/workspaces/default/keys/2da207b1613bfc5dfefd35e515e9ef57e01976b7680172d0cd965e8fb30bef11 and adjust the key's total limit",
+  "bankroll": 103185,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": null,
+  "carnetReecrit": false,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}

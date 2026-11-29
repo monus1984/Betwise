@@ -1,0 +1,281 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "376542675c790c09",
+  "duree_s": 44,
+  "tours": 4,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 8
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M7"
+      },
+      "ms": 1169
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M19"
+      },
+      "ms": 763
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M23"
+      },
+      "ms": 941
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M29"
+      },
+      "ms": 858
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M34"
+      },
+      "ms": 896
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M55"
+      },
+      "ms": 782
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M62"
+      },
+      "ms": 1049
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M72"
+      },
+      "ms": 1092
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M83"
+      },
+      "ms": 927
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M66"
+      },
+      "ms": 701
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M32"
+      },
+      "ms": 792
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M80"
+      },
+      "ms": 751
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M70"
+      },
+      "ms": 742
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M39"
+      },
+      "ms": 784
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M8"
+      },
+      "ms": 807
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M51"
+      },
+      "ms": 742
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M19",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M66",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M83",
+        "famille": "resultat"
+      },
+      "ms": 3
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M72",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M80",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M70",
+        "famille": "resultat"
+      },
+      "ms": 3
+    }
+  ],
+  "jetons": {
+    "entree": 134339,
+    "sortie": 6553,
+    "cacheLu": 36864,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 81335,
+  "enJeu": 0,
+  "propositions": [
+    {
+      "option": "M19.1",
+      "mise": 3200,
+      "probabilite": 0.64,
+      "raison": "Granada 5e (27 pts/14) et en pleine forme : 4 victoires-0 défaite sur les 5 derniers (1,6 marqué / 1,1 encaissé), 4V-1N-1D à domicile (10 marqués, 5 encaissés). Ceuta est 22e (5 pts en 15), 0 victoire-5 défaites sur les 5 derniers, et surtout 0 victoire à l'extérieur cette saison : 0V-1N-6D, 4 buts marqués pour 20 encaissés en 7 déplacements. Défense la plus faible du championnat (35 encaissés en 15). Trois avantages concordants (classement, forme, split extérieur adverse), aucun absent signalé. Cote 1,58."
+    },
+    {
+      "option": "M83.1",
+      "mise": 3000,
+      "probabilite": 0.63,
+      "raison": "Almeria est 1er (35 pts/15), invaincu à domicile (6V-1N-0D, 17 marqués / 6 encaissés), meilleure attaque du championnat (29 buts) et 3e défense (13 encaissés), 3V-0D sur les 5 derniers avec Arribas en forme (2 buts au dernier match). Sporting Gijon est 10e et en difficulté : 1 victoire-3 défaites sur les 5 derniers (1,1 marqué / 1,3 encaissé), 0-2 à domicile contre Las Palmas. Seul bémol : Gijon prend 4 victoires en 7 déplacements — c'est pourquoi je ne monte pas la mise au-delà de 3 000."
+    },
+    {
+      "option": "M72.1",
+      "mise": 3000,
+      "probabilite": 0.62,
+      "raison": "Union St. Gilloise est leader (32 pts/12), invaincu à domicile (4V-2N-0D, 15 marqués / 3 encaissés), 4 victoires-0 défaite sur les 5 derniers (2,6 marqué / 0,6 encaissé), meilleure défense et 2e attaque du championnat. Et surtout : 5 victoires-5 nuls-0 défaite sur les 10 dernières confrontations contre Gent. Gent est solide (3V-2D, meilleure défense aussi) et a joué jeudi en Conférence (3 jours de récup), ce qui pèse sur son déplacement. Cote 1,49."
+    },
+    {
+      "option": "M80.1",
+      "mise": 2500,
+      "probabilite": 0.58,
+      "raison": "AEK est 3e (23 pts/10), 4 victoires-1 défaite sur les 5 derniers (2,4 marqué / 0,6 encaissé), et surtout 5 victoires-0 nul-0 défaite à domicile avec 19 buts marqués pour 1 encaissé. PAOK (4e derrière AEK) est bon mais bien moins dominateur à l'extérieur : 2V-1N-2D, 8 buts marqués / 8 encaissés en 5 déplacements. Derby et H2H défavorable à AEK (PAOK a gagné 3-1 en octobre) : d'où une mise modérée et une probabilité contenue."
+    },
+    {
+      "option": "M70.1",
+      "mise": 2200,
+      "probabilite": 0.55,
+      "raison": "Gil Vicente est 7e (18 pts/11), 3 victoires-1 défaite sur les 5 derniers (seulement 0,7 encaissé par match). Estoril est 18e (2 pts en 10), 0 victoire-5 défaites sur les 5 derniers (0,5 marqué / 1,9 encaissé) et catastrophique à l'extérieur : 0V-0N-5D, 2 buts marqués pour 11 encaissés ; 5 buts marqués en 10 matchs. Bémol assumé : Gil Vicente ne marque que 4 buts en 6 matchs à domicile (2V-2N-2D), le 0-0 est un vrai risque — mise réduite."
+    }
+  ],
+  "abstention": null,
+  "carnetReecrit": true,
+  "retenus": [
+    {
+      "id": "M19.1",
+      "pari": "Granada CF",
+      "cote": 1.58,
+      "mise": 3200,
+      "probabilite": 0.64,
+      "raison": "Granada 5e (27 pts/14) et en pleine forme : 4 victoires-0 défaite sur les 5 derniers (1,6 marqué / 1,1 encaissé), 4V-1N-1D à domicile (10 marqués, 5 encaissés). Ceuta est 22e (5 pts en 15), 0 victoire-5 défaites sur les 5 derniers, et surtout 0 victoire à l'extérieur cette saison : 0V-1N-6D, 4 buts marqués pour 20 encaissés en 7 déplacements. Défense la plus faible du championnat (35 encaissés en 15). Trois avantages concordants (classement, forme, split extérieur adverse), aucun absent signalé. Cote 1,58."
+    },
+    {
+      "id": "M83.1",
+      "pari": "Almeria",
+      "cote": 1.57,
+      "mise": 3000,
+      "probabilite": 0.63,
+      "raison": "Almeria est 1er (35 pts/15), invaincu à domicile (6V-1N-0D, 17 marqués / 6 encaissés), meilleure attaque du championnat (29 buts) et 3e défense (13 encaissés), 3V-0D sur les 5 derniers avec Arribas en forme (2 buts au dernier match). Sporting Gijon est 10e et en difficulté : 1 victoire-3 défaites sur les 5 derniers (1,1 marqué / 1,3 encaissé), 0-2 à domicile contre Las Palmas. Seul bémol : Gijon prend 4 victoires en 7 déplacements — c'est pourquoi je ne monte pas la mise au-delà de 3 000."
+    },
+    {
+      "id": "M72.1",
+      "pari": "Union St. Gilloise",
+      "cote": 1.49,
+      "mise": 3000,
+      "probabilite": 0.62,
+      "raison": "Union St. Gilloise est leader (32 pts/12), invaincu à domicile (4V-2N-0D, 15 marqués / 3 encaissés), 4 victoires-0 défaite sur les 5 derniers (2,6 marqué / 0,6 encaissé), meilleure défense et 2e attaque du championnat. Et surtout : 5 victoires-5 nuls-0 défaite sur les 10 dernières confrontations contre Gent. Gent est solide (3V-2D, meilleure défense aussi) et a joué jeudi en Conférence (3 jours de récup), ce qui pèse sur son déplacement. Cote 1,49."
+    },
+    {
+      "id": "M80.1",
+      "pari": "PAE AEK",
+      "cote": 1.68,
+      "mise": 2500,
+      "probabilite": 0.58,
+      "raison": "AEK est 3e (23 pts/10), 4 victoires-1 défaite sur les 5 derniers (2,4 marqué / 0,6 encaissé), et surtout 5 victoires-0 nul-0 défaite à domicile avec 19 buts marqués pour 1 encaissé. PAOK (4e derrière AEK) est bon mais bien moins dominateur à l'extérieur : 2V-1N-2D, 8 buts marqués / 8 encaissés en 5 déplacements. Derby et H2H défavorable à AEK (PAOK a gagné 3-1 en octobre) : d'où une mise modérée et une probabilité contenue."
+    },
+    {
+      "id": "M70.1",
+      "pari": "GIL Vicente",
+      "cote": 1.85,
+      "mise": 2200,
+      "probabilite": 0.55,
+      "raison": "Gil Vicente est 7e (18 pts/11), 3 victoires-1 défaite sur les 5 derniers (seulement 0,7 encaissé par match). Estoril est 18e (2 pts en 10), 0 victoire-5 défaites sur les 5 derniers (0,5 marqué / 1,9 encaissé) et catastrophique à l'extérieur : 0V-0N-5D, 2 buts marqués pour 11 encaissés ; 5 buts marqués en 10 matchs. Bémol assumé : Gil Vicente ne marque que 4 buts en 6 matchs à domicile (2V-2N-2D), le 0-0 est un vrai risque — mise réduite."
+    }
+  ],
+  "combinesRetenus": [],
+  "rejets": [
+    {
+      "option": "combiné M19.1 + M83.1",
+      "motif": "sélection déjà jouée en simple : elle compterait deux fois"
+    }
+  ],
+  "enregistres": [
+    "M19.1",
+    "M83.1",
+    "M72.1",
+    "M80.1",
+    "M70.1"
+  ]
+}

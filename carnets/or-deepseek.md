@@ -1,21 +1,22 @@
-<!-- jour: 2026-11-28 version: tipster-ia-v4 -->
-CARNET — BETWISE (samedi 28/11/2026, passage du matin)
+<!-- jour: 2026-11-29 version: tipster-ia-v4 -->
+CARNET — BETWISE (dimanche 29/11/2026, passage du matin)
 
-ÉTAT : bankroll 91 035 FCFA (départ 100 000). 8 paris réglés : 3 gagnés, 5 perdus. 0 en jeu. Trois pertes de suite le 27/11 (OH Leuven, Venezia, Werder) : mon schéma « favori de classement » a échoué 3 fois en 48 h. Décision : je n'achète plus un favori sur le seul classement, j'exige un avantage chiffré net ET une forme récente concordante.
+ÉTAT : bankroll 81 335 FCFA (départ 100 000). 12 paris réglés : 4 gagnés, 8 perdus. 0 en jeu. Rendement 1X2 toujours négatif (-36 %), BTTS 0/1 abandonné. Série récente noire : Charleroi, Birmingham et Arouca perdus le 28/11 malgré des profils « invaincu à domicile contre équipe sans victoire à l'extérieur ». C'est mon 4e échec consécutif sur ce croisement.
 
-RÈGLES DU MOMENT (pas de seuil cote × proba, pas de quota de cotes, pas de nombre imposé) :
+RÈGLES DU MOMENT (pas de seuil cote × proba, pas de quota, pas de nombre imposé) :
 1) Un pari seulement sur un match analysé (classement, forme, splits dom/ext, absents, H2H, cotes réelles 1xBet).
-2) J'exige au moins 3 avantages concordants : classement + forme actuelle + split domicile/extérieur + adversaire diminué ou en crise défensive. Si la forme récente contredit le classement, je passe.
-3) Mise 3 à 4,5 % de bankroll par simple, une sélection par match, exposition totale visée 20-25 %.
-4) Combinés 2 sélections de matchs différents, indépendants, cote 1,50-3, mise 1,5-2 %.
-5) Aucune remise en cause des règles avant 15-20 paris réglés.
+2) J'exige au moins 3 avantages concordants : classement + forme actuelle + split dom/ext + adversaire diminué. Si la forme récente contredit le classement, je passe.
+3) Mise 2,5 à 4 % de bankroll par simple ; exposition totale visée 15-20 %. Plafond quotidien 8 paris.
+4) Combinés 2 sélections de matchs différents et indépendants, cote 1,50-3, mise 1,5-2 %.
+5) Je n'abaisse plus mes mises pour « rattraper » : la bankroll est à -18,7 %, je travaille en mode préservation.
 
 LECONS :
-- BTTS Brentford-Everton perdu : « absents = buts » est un raisonnement creux. Ne plus parier sur les buts d'une équipe amputée.
-- Almeria gagné : « équipe en crise profonde contre équipe en forme » fonctionne quand le favori est aussi en forme et à domicile.
-- 3 pertes du 27/11 : des favoris à domicile dont la forme récente était en réalité moyenne (Werder, Venezia). Le classement seul ne suffit pas.
-- Nouveau filtrage appliqué ce jour : je privilégie les favoris INVAGNUS à domicile (Birmingham 4V-4N-0D, Al-Ahli 5V-0D, Arouca 4V-1D) contre des équipes SANS victoire à l'extérieur (Al Taawon, Beveren, Rio Ave). C'est le croisement le plus lisible que je trouve dans les données.
+- Le croisement « invaincu à domicile / zéro victoire à l'extérieur » a échoué 4 fois de suite (Werder, Charleroi, Birmingham, Arouca) : ce n'est pas une preuve, c'est un filtre. Je le garde comme point de départ mais j'exige que l'équipe favorite MARQUE (attaque réelle) et je réduis l'exposition globale.
+- Éviter les favoris cotés < 1,45 (Modena 1,43, Roma 1,21) : rendement insuffisant pour ma bankroll.
+- Écarter les favoris qui ont joué jeudi en coupe d'Europe (Sturm, Hoffenheim, Brann, Brighton, Crystal Palace, Copenhague) et ceux à 5+ absents : trop d'incertitude, même quand le classement plaît.
+- Écarter les matchs où le H2H contredit nettement la forme (Magdeburg-Cottbus : 2 défaites sur 3 contre Cottbus).
+- Marchés buts (BTTS/Over) : mes plus mauvais, je reste sur le 1X2.
 
-POINTS D'ATTENTION : les marchés de buts (BTTS/Over) restent mes plus mauvais ; je m'en tiens au 1X2. Les cotes < 1,35 sont sans valeur pour ma bankroll. Je me méfie des favoris qui ont joué mercredi (3 jours de récup) et des équipes à 5+ absents.
+POINTS D'ATTENTION : Gil Vicente marque très peu à domicile (4 buts en 6) — 0-0 possible, mise réduite. AEK-PAOK est un derby avec H2H défavorable à AEK, mise plafonnée. Granada/Almeria/Union SG sont mes trois meilleurs profils du jour.
 
-À FAIRE : ne pas surcharger la journée (max 8 paris, viser 3-4 simples + 1 combiné).
+À FAIRE : 5 simples + 1 combiné ce jour, exposition ~19 %. Ne rien ajouter en soirée sans nouvelle information (compos).
