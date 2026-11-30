@@ -1,0 +1,38 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "4f53cda18c2baa0c",
+  "duree_s": 17,
+  "tours": 1,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    }
+  ],
+  "jetons": {
+    "entree": 9369,
+    "sortie": 1141,
+    "cacheLu": 0,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 89941,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "Aucun match disponible dans ce passage (liste vide) : aucun pari analysable, donc aucune mise engagée. La bankroll reste à 89 941 FCFA.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}

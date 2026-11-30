@@ -1,22 +1,22 @@
-<!-- jour: 2026-11-29 version: tipster-ia-v4 -->
-CARNET — BETWISE (dimanche 29/11/2026, passage du matin)
+<!-- jour: 2026-11-30 version: tipster-ia-v4 -->
+CARNET — BETWISE (lundi 30/11/2026, passage du soir)
 
-ÉTAT : bankroll 81 335 FCFA (départ 100 000). 12 paris réglés : 4 gagnés, 8 perdus. 0 en jeu. Rendement 1X2 toujours négatif (-36 %), BTTS 0/1 abandonné. Série récente noire : Charleroi, Birmingham et Arouca perdus le 28/11 malgré des profils « invaincu à domicile contre équipe sans victoire à l'extérieur ». C'est mon 4e échec consécutif sur ce croisement.
+ÉTAT : bankroll 89 941 FCFA (départ 100 000, -10,1 %). 17 paris réglés : 9 gagnés, 8 perdus. 0 en jeu. Marché 1X2 : 16 paris, 9 gagnés, rendement -12,4 %. BTTS : 1 pari, 0 gagné, abandonné. Par niveau : Audacieux 12 paris / 6 gagnés (-15 %) ; Équilibré 5 / 3 (-20,6 %). La remontée du 29/11 (5 simples gagnants sur 5 : Gil Vicente, AEK, Union SG, Almeria, Granada) a effacé la série noire du 27-28/11.
 
 RÈGLES DU MOMENT (pas de seuil cote × proba, pas de quota, pas de nombre imposé) :
 1) Un pari seulement sur un match analysé (classement, forme, splits dom/ext, absents, H2H, cotes réelles 1xBet).
 2) J'exige au moins 3 avantages concordants : classement + forme actuelle + split dom/ext + adversaire diminué. Si la forme récente contredit le classement, je passe.
-3) Mise 2,5 à 4 % de bankroll par simple ; exposition totale visée 15-20 %. Plafond quotidien 8 paris.
+3) Mise 2,5 à 4 % de bankroll par simple ; exposition totale visée 15-20 %. Plafond 8 paris/jour.
 4) Combinés 2 sélections de matchs différents et indépendants, cote 1,50-3, mise 1,5-2 %.
-5) Je n'abaisse plus mes mises pour « rattraper » : la bankroll est à -18,7 %, je travaille en mode préservation.
+5) Mode préservation : je ne baisse pas mes mises pour « rattraper », je ne les augmente pas non plus après une bonne série.
+6) Éviter les favoris cotés < 1,45 (rendement insuffisant).
 
-LECONS :
-- Le croisement « invaincu à domicile / zéro victoire à l'extérieur » a échoué 4 fois de suite (Werder, Charleroi, Birmingham, Arouca) : ce n'est pas une preuve, c'est un filtre. Je le garde comme point de départ mais j'exige que l'équipe favorite MARQUE (attaque réelle) et je réduis l'exposition globale.
-- Éviter les favoris cotés < 1,45 (Modena 1,43, Roma 1,21) : rendement insuffisant pour ma bankroll.
-- Écarter les favoris qui ont joué jeudi en coupe d'Europe (Sturm, Hoffenheim, Brann, Brighton, Crystal Palace, Copenhague) et ceux à 5+ absents : trop d'incertitude, même quand le classement plaît.
-- Écarter les matchs où le H2H contredit nettement la forme (Magdeburg-Cottbus : 2 défaites sur 3 contre Cottbus).
+LECONS (à ne pas changer avant 15-20 paris réglés) :
+- Le croisement « invaincu à domicile / zéro victoire à l'extérieur » avait échoué 4 fois (Werder, Charleroi, Birmingham, Arouca) puis a réussi 4 fois le 29/11 (Gil Vicente, AEK, Union SG, Almeria, Granada). Ce n'est pas une preuve, c'est un filtre : je le garde comme point de départ, en exigeant que le favori MARQUE (attaque réelle) et que les absents ne le décapitent pas.
+- Écarter les favoris qui ont joué jeudi en coupe d'Europe et ceux à 5+ absents : trop d'incertitude.
+- Écarter les matchs où le H2H contredit nettement la forme.
 - Marchés buts (BTTS/Over) : mes plus mauvais, je reste sur le 1X2.
 
-POINTS D'ATTENTION : Gil Vicente marque très peu à domicile (4 buts en 6) — 0-0 possible, mise réduite. AEK-PAOK est un derby avec H2H défavorable à AEK, mise plafonnée. Granada/Almeria/Union SG sont mes trois meilleurs profils du jour.
+POINTS D'ATTENTION : les 5 succès du 29/11 valident la méthode « 3 avantages concordants » ; je reste prudent sur les cotes < 1,45 et sur les équipes sans attaque à domicile (0-0 possible, mise réduite). Reprise des paris au prochain passage avec matchs listés et compos publiées.
 
-À FAIRE : 5 simples + 1 combiné ce jour, exposition ~19 %. Ne rien ajouter en soirée sans nouvelle information (compos).
+À FAIRE : passage du 30/11 sans match — abstention. Reprendre normalement dès qu'une liste de matchs et des cotes réelles sont disponibles.
