@@ -1,0 +1,40 @@
+{
+  "quand": "2026-11-30T17:51:31.543Z",
+  "essai": false,
+  "jour": "2026-11-30",
+  "matchs": 6,
+  "avecCotes": 6,
+  "candidats": 571,
+  "selectionsSansCote1xBet": 647,
+  "relevesTropEloignes": 0,
+  "dejaAujourdhui": 0,
+  "choix": [
+    {
+      "match": "RCD Espanyol de Barcelona – Getafe CF",
+      "comp": "PD",
+      "kickoff": "2026-11-30T20:00:00+00:00",
+      "market": "OU",
+      "param": 2.5,
+      "sel": "Moins",
+      "cote": 1.64,
+      "p": 0.612,
+      "pModele": 0.739,
+      "valeur": 0.046,
+      "profil": "risque",
+      "mise": 1900,
+      "coteRelevee": "2026-11-30T16:21:17+00:00",
+      "referenceRelevee": "2026-11-30T16:21:17+00:00",
+      "raison": "Probabilité 61 % selon les cotes de référence, 74 % selon le modèle. 1xBet paie 1,64 pour une cote juste de 1,57 : écart de +4,6 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 106633,
+    "net": 6633,
+    "enJeu": 1900,
+    "regles": 20,
+    "gagnes": 14,
+    "roi": 0.1802445652173913
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 106 633 FCFA (départ 100 000), 20 paris réglés dont 14 gagnés, rendement 18,0 %, 1 900 FCFA en jeu. Mis à jour le 30/11/2026 17:51:31.",
+  "candidatsVus": 203
+}
