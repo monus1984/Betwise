@@ -1,0 +1,152 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "0e4f49a031431a70",
+  "duree_s": 63,
+  "tours": 5,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 2
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M8"
+      },
+      "ms": 1141
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M11"
+      },
+      "ms": 739
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M14"
+      },
+      "ms": 821
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M7"
+      },
+      "ms": 746
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M3"
+      },
+      "ms": 778
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M6"
+      },
+      "ms": 746
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M13"
+      },
+      "ms": 742
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M12"
+      },
+      "ms": 726
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M1"
+      },
+      "ms": 1182
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M4"
+      },
+      "ms": 769
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M5"
+      },
+      "ms": 749
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M9"
+      },
+      "ms": 746
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M10"
+      },
+      "ms": 730
+    }
+  ],
+  "jetons": {
+    "entree": 69027,
+    "sortie": 9401,
+    "cacheLu": 18432,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 89941,
+  "enJeu": 0,
+  "propositions": [
+    {
+      "option": "M4.1",
+      "mise": 3500,
+      "probabilite": 0.5,
+      "raison": "Oxford United 3e (30 pts/15), invaincu à domicile cette saison (5V-3N-0D, 15 marqués / 7 encaissés) et sur 3 victoires-0 défaite sur les 5 derniers (1,9 marqué / 1,1 encaissé). Sheffield Wednesday (5e) reste sur un 1-4 à domicile contre Reading et n'est pas dominateur en déplacement (4V-2N-2D). H2H très favorable à Oxford : 5V-2N-2V sur 9, dont les 3 dernières (4-1, 2-1, 1-0). Enjeu réel : une victoire peut le mettre sur le podium/leader. 4 avantages concordants (classement, forme, split domicile, H2H) pour une cote de 2,16."
+    }
+  ],
+  "abstention": null,
+  "carnetReecrit": true,
+  "retenus": [
+    {
+      "id": "M4.1",
+      "pari": "Oxford United",
+      "cote": 2.16,
+      "mise": 3500,
+      "probabilite": 0.5,
+      "raison": "Oxford United 3e (30 pts/15), invaincu à domicile cette saison (5V-3N-0D, 15 marqués / 7 encaissés) et sur 3 victoires-0 défaite sur les 5 derniers (1,9 marqué / 1,1 encaissé). Sheffield Wednesday (5e) reste sur un 1-4 à domicile contre Reading et n'est pas dominateur en déplacement (4V-2N-2D). H2H très favorable à Oxford : 5V-2N-2V sur 9, dont les 3 dernières (4-1, 2-1, 1-0). Enjeu réel : une victoire peut le mettre sur le podium/leader. 4 avantages concordants (classement, forme, split domicile, H2H) pour une cote de 2,16."
+    }
+  ],
+  "combinesRetenus": [],
+  "rejets": [
+    {
+      "option": "combiné M4.1 + M6.2",
+      "motif": "sélection déjà jouée en simple : elle compterait deux fois"
+    }
+  ],
+  "enregistres": [
+    "M4.1"
+  ]
+}
