@@ -57,14 +57,14 @@ function etatLigne(resultat: string, m: MatchLite | null, market: string, param:
   return issue(market, param, sel, { h: m.score_home, a: m.score_away, hth: m.ht_home ?? null, hta: m.ht_away ?? null });
 }
 
-/** Le match sous la ligne (27/11, d'après Betclic) : date, équipes de part et d'autre du score, minute, buteurs. */
+/** Le match sous la ligne (27/11, d'après Betclic) : date, équipes de part et d'autre du score, minute, buteurs (« But » quand l'API ne donne pas le nom, 02/12). */
 function BoiteMatch({ m }: { m: MatchLite }) {
   const enCours = m.statut === "en_cours", fini = m.statut === "termine";
   const sc = m.score_home != null && m.score_away != null && (enCours || fini);
   const buts = (m.details?.evts ?? []).filter((e) => e.t === "but" || e.t === "pen" || e.t === "csc");
   const parCote = (c: "1" | "2") => {
     const l = new Map<string, number[]>();
-    for (const e of buts) { const pour = e.t === "csc" ? (e.e === "1" ? "2" : "1") : e.e; if (pour !== c) continue; const n = `${nomCourt(e.n ?? "?")}${e.t === "csc" ? " (csc)" : e.t === "pen" ? " (pen.)" : ""}`; l.set(n, [...(l.get(n) ?? []), e.m]); }
+    for (const e of buts) { const pour = e.t === "csc" ? (e.e === "1" ? "2" : "1") : e.e; if (pour !== c) continue; const n = `${e.n ? nomCourt(e.n) : "But"}${e.t === "csc" ? " (csc)" : e.t === "pen" ? " (pen.)" : ""}`; l.set(n, [...(l.get(n) ?? []), e.m]); }
     return [...l.entries()].map(([n, ms]) => `${n} ${ms.map((x) => `${x}′`).join(", ")}`);
   };
   const g = (n: number | null | undefined, o: number | null | undefined) => (sc && n != null && o != null && n < o ? "text-ink-muted" : "text-ink");
