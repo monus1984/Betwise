@@ -13,6 +13,8 @@ type Props = {
   cles?: string[]; redaction?: string[]; etapes: Etape[]; verdict: Choix | null; autres: Choix[]; source: "marche" | "modele" | null;
 };
 const pct = (p: number) => Math.round(p * 100);
+/** Le paragraphe mis en gras : le choix de Betster, pas la liste « Autres options » qui le suit (02/12, audit C9). */
+export const phraseDuChoix = (r: string[]) => { const i = r.findIndex((t) => t.startsWith("Autres options")); return i > 0 ? i - 1 : r.length - 1; };
 const cote = (c: Choix) => (c.cote ? `${c.ou && c.ou !== "médiane" ? `${c.ou} ` : ""}${c.cote.toFixed(2).replace(".", ",")}` : `≈ ${(1 / c.p / 1.05).toFixed(2).replace(".", ",")}`);
 
 /** L'analyse d'un match, étape par étape, lue à voix haute si on le demande : l'étape en cours de lecture est mise en avant. */
@@ -46,7 +48,7 @@ export function MatchRecit({ match, cles = [], redaction = [], etapes, verdict, 
       {redaction.length > 0 ? (
         <div className={`rounded-xl border p-3 transition-colors ${lu === 0 ? "border-brand bg-brand/5" : "border-line bg-surface"}`}>
           <p className="text-[11px] font-semibold text-brand">Betster résume</p>
-          <div className="mt-1 space-y-1.5 text-[14px] leading-snug">{redaction.map((t, i) => <p key={i} className={i === redaction.length - 1 ? "font-semibold" : ""}>{t}</p>)}</div>
+          <div className="mt-1 space-y-1.5 text-[14px] leading-snug">{redaction.map((t, i) => <p key={i} className={i === phraseDuChoix(redaction) ? "font-semibold" : ""}>{t}</p>)}</div>
         </div>
       ) : etapes.length === 0 ? (
         <p className="rounded-xl border border-line bg-surface p-3 text-sm text-ink-muted">Pas encore assez de données sur ces deux équipes (classement, derniers matchs). Le choix ci-dessous repose sur les cotes seules.</p>
@@ -62,7 +64,7 @@ export function MatchRecit({ match, cles = [], redaction = [], etapes, verdict, 
               <p className="min-w-0 flex-1 font-display text-xl font-bold leading-tight">{verdict.label}</p>
               {match.ouvert && <AddToSlip leg={leg(verdict)} />}
             </div>
-            <p className="mt-1 text-sm tabular-nums"><b>Passe {pct(verdict.p)} fois sur 100</b> · risque de perte {100 - pct(verdict.p)} % · {verdict.cote ? "cote " : ""}{cote(verdict)} <span className={`ml-1 rounded-full border px-1.5 py-0.5 text-[10px] ${CAT_STYLE[verdict.categorie]}`}>{CAT_LABEL[verdict.categorie]}</span>{(!verdict.cote || source === "modele") && <span className="ml-1 rounded-full bg-draw-soft px-1.5 py-0.5 text-[10px] font-semibold text-draw-ink">estimation</span>}</p>
+            <p className="mt-1 text-sm tabular-nums"><b>{match.ouvert ? "Passe" : "Avant le match : passait"} {pct(verdict.p)} fois sur 100</b> · risque de perte {100 - pct(verdict.p)} % · {verdict.cote ? "cote " : ""}{cote(verdict)} <span className={`ml-1 rounded-full border px-1.5 py-0.5 text-[10px] ${CAT_STYLE[verdict.categorie]}`}>{CAT_LABEL[verdict.categorie]}</span>{(!verdict.cote || source === "modele") && <span className="ml-1 rounded-full bg-draw-soft px-1.5 py-0.5 text-[10px] font-semibold text-draw-ink">estimation</span>}</p>
             {autres.length > 0 && (
               <ul className="mt-2 divide-y divide-line border-t border-line">
                 {autres.map((c) => (

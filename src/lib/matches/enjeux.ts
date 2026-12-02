@@ -52,7 +52,7 @@ function pourEquipe(nom: string, t: StandingRow, table: StandingRow[], comp: str
       if (s) {
         const d = P - s.points;
         out.push(d === 0 ? `${nom} est en tête, à égalité de points avec ${s.team_nom}.` : `${nom} est en tête avec ${pts(d)} d’avance sur ${s.team_nom}.`);
-        if (d <= 2) out.push(`Une défaite pourrait lui coûter la première place.`);
+        if (d <= 2) out.push(`Une défaite pourrait coûter la première place à ${nom}.`);
       }
     } else {
       const l = table.find((x) => x.rang === 1);

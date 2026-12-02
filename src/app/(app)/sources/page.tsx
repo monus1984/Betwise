@@ -305,11 +305,11 @@ async function Aujourdhui({ sourceIds, proofOf }: { sourceIds: string[]; proofOf
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0 font-medium">{x.label}{x.p !== null ? <span className="ml-1.5 text-[11px] font-normal text-ink-muted">{Math.round(x.p * 100)} %</span> : null}</span>
                     <span className="flex shrink-0 gap-1 text-[11px] font-semibold">
-                      <span className={`rounded-full px-2 py-0.5 ${x.voix >= 2 ? "bg-gain-soft text-gain-ink" : "bg-surface-2 text-ink-muted"}`}>{x.voix} source{x.voix > 1 ? "s" : ""}</span>
+                      <span className={`rounded-full px-2 py-0.5 ${x.voix >= 2 ? "bg-gain-soft text-gain-ink" : "bg-surface-2 text-ink-muted"}`}>{x.voix} source{x.voix > 1 ? "s" : ""}{x.betster === "avec" ? " + Betster" : ""}</span>
                       {x.contre.length > 0 && <span className="rounded-full bg-loss-soft px-2 py-0.5 text-loss-ink">{x.contre.length} contre</span>}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">{x.qui.slice(0, 3).join(", ")}{x.qui.length > 3 ? ` et ${x.qui.length - 3} autre${x.qui.length - 3 > 1 ? "s" : ""}` : ""}{x.compatibles.length ? ` · aussi par un pari compatible : ${x.compatibles.slice(0, 3).join(", ")}` : ""}{x.betster === "avec" ? " · Betster d’accord" : x.betster === "contre" ? " · Betster pense l’inverse" : ""}</p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">{x.qui.slice(0, 3).join(", ")}{x.qui.length > 3 ? ` et ${x.qui.length - 3} autre${x.qui.length - 3 > 1 ? "s" : ""}` : ""}{x.compatibles.length ? ` · aussi par un pari compatible : ${x.compatibles.slice(0, 3).join(", ")}` : ""}{x.betster === "contre" ? " · Betster pense l’inverse" : ""}</p>
                 </li>
               ))}
             </ul>

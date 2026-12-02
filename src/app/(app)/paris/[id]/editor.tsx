@@ -142,7 +142,7 @@ function SelectionEditor({ index, s, locked, retirable, sources, markets, onDone
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3">
+          <div className={`grid gap-3 ${hasParam ? "grid-cols-[2fr_1fr]" : "grid-cols-1"}`}>
             <Field label="Marché">
               <select value={market} onChange={(e) => { setMarket(e.target.value); setSelection(""); setParam(defaultParam(e.target.value)); }} className="w-full rounded-lg border border-slate-300 bg-surface px-3 py-3 text-base">
                 <MarketOptions markets={markets} />

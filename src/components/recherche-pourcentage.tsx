@@ -55,8 +55,9 @@ export function RecherchePourcentage({ options }: { options: OptionRecherche[] }
                 <Link href={`/matchs/${o.matchId}#marches`} className="flex items-center gap-3 py-2">
                   <span className="w-11 shrink-0 text-[12px] tabular-nums text-ink-soft">{heure(o.kickoff)}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[13px] font-semibold leading-snug">{o.label}</span>
+                    {/* Le match d'abord, le pari ensuite (02/12, audit C5) : même ordre que les autres cartes de l'accueil */}
                     <span className="block text-[13.5px] font-bold leading-snug text-brand">{o.comp ? `${COMP_FLAG[o.comp] ?? ""} ` : ""}{o.home} – {o.away}</span>
+                    <span className="block text-[13px] font-semibold leading-snug">{o.label}</span>
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="block font-display text-base font-bold tabular-nums">{Math.round(o.p * 100)} %</span>

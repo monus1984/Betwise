@@ -119,7 +119,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
         {(model || market) && (
           <div className="mt-4">
             <ProbBar p={market ?? model!} light />
-            <p className="mt-1.5 text-center text-[11px] text-white/60">{market ? "D’après les cotes de référence, marge retirée" : `Estimation du modèle ${APP_NAME}, sans cote de bookmaker`}</p>
+            <p className="mt-1.5 text-center text-[11px] text-white/60">{m.statut !== "programme" ? "Avant le coup d’envoi · " : ""}{market ? "D’après les cotes de référence, marge retirée" : `Estimation du modèle ${APP_NAME}, sans cote de bookmaker`}</p>
           </div>
         )}
       </header>
@@ -152,9 +152,15 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
 
       {onglet === "analyse" && (
         <div className="space-y-3">
+          {m.statut !== "programme" && (sg || recit) && (
+            // 02/12 (audit, C3) : les chances d'avant-match ne doivent jamais se lire comme celles du moment
+            <p className="rounded-xl border border-band-draw/40 bg-band-draw/10 px-3 py-2 text-[13px] leading-snug">
+              <b>{m.statut === "termine" ? "Match terminé." : "Match en cours."}</b> Tout ce qui suit a été calculé avant le coup d’envoi : ces chances ne tiennent pas compte du score{m.statut === "termine" ? " ni du résultat" : ""}.
+            </p>
+          )}
           {recit && <MatchRecit match={{ id: m.id, home, away, kickoff: m.kickoff_at, comp: comp?.code_externe ?? "", ouvert: m.statut === "programme" }} cles={recit.cles} redaction={recit.redaction} etapes={recit.etapes} verdict={recit.verdict} autres={recit.autres} source={recit.source} />}
           {picks.length > 0 && (
-            <Card title="Les issues les plus probables" note={sg!.source === "modele" ? "estimation du modèle" : "d’après les cotes"}>
+            <Card title={m.statut === "programme" ? "Les issues les plus probables" : "Les issues les plus probables avant le match"} note={sg!.source === "modele" ? "estimation du modèle" : "d’après les cotes"}>
               <ul className="divide-y divide-line">
                 {picks.map((p) => (
                   <li key={`${p.market}${p.param}${p.sel}`} className="flex items-center gap-2">
@@ -187,7 +193,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
             ) : <Card><p className="text-sm text-ink-muted">Pas encore de cote ni d’estimation pour ce match. Les cotes sont relevées une fois par jour ; pour certains championnats, elles n’arrivent pas du tout.</p></Card>
           ) : (
             <>
-              <Card title="Qui l’emporte ?">
+              <Card title={m.statut === "programme" ? "Qui l’emporte ?" : "Qui l’emportait, avant le match ?"}>
                 <Compare label={shortName(home)} m={model.p1} k={market?.p1} />
                 <Compare label="Match nul" m={model.pN} k={market?.pN} />
                 <Compare label={shortName(away)} m={model.p2} k={market?.p2} />
@@ -307,7 +313,7 @@ export default async function MatchPage({ params, searchParams }: { params: Prom
 
       {upcoming && (
         <div data-barre-pari className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 px-4 pb-2">
-          <Link href={`/nouveau?match=${m.id}`} className="mx-auto block max-w-xl rounded-xl bg-inverse py-3 text-center text-base font-medium text-on-inverse shadow-lg active:opacity-90">Parier sur ce match</Link>
+          <Link href={`/nouveau?match=${m.id}`} className="mx-auto block max-w-xl rounded-xl bg-inverse py-3 text-center text-base font-medium text-on-inverse shadow-lg active:opacity-90">{m.statut === "en_cours" ? "Enregistrer un pari sur ce match" : "Parier sur ce match"}</Link>
         </div>
       )}
     </div>

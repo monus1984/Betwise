@@ -66,7 +66,7 @@ export function consensus(avis: Avis[], verdict: (Pari & { label: string }) | nu
   const vide = { confirmees: 0, autres: 0, ia: 0 };
   const lignes = lignesAvis(avis, verdict);
   if (!verdict) return { groupes: liste, lignes, pour: vide, contre: vide, iaTotal,
-    conclusion: avis.length ? "Betster n'a pas d'avis sur ce match (pas de cote) : les avis ci-dessous sont à titre d'information." : "Aucun avis de source sur ce match pour l'instant." };
+    conclusion: avis.length ? "Je n'ai pas d'avis sur ce match (pas de cote) : les avis ci-dessous sont à titre d'information." : "Aucun avis de source sur ce match pour l'instant." };
 
   // Va dans le même sens que Betster : même pari, ou l'un entraîne l'autre (comme « Betster d'accord » sur chaque ligne)
   const pour = camp((a) => soutient(a, verdict) || soutient(verdict, a));
@@ -80,19 +80,22 @@ export function consensus(avis: Avis[], verdict: (Pari & { label: string }) | nu
     const src = n ? `${n} source${n > 1 ? "s" : ""}${k.confirmees ? ` (dont ${k.confirmees} confirmée${k.confirmees > 1 ? "s" : ""})` : ""}` : "";
     return [src, ia ? "les tipsters IA" : ""].filter(Boolean).join(" et ");
   };
-  const vont = (k: Camp, ia: number) => (humains(k) + ia > 1 ? "vont" : "va");
+  // Accord sur le sujet écrit (02/12, audit C10 : « les tipsters IA va ») : « les tipsters IA » est un pluriel
+  const pluriel = (k: Camp, ia: number) => humains(k) > 1 || ia > 0;
+  const vont = (k: Camp, ia: number) => (pluriel(k, ia) ? "vont" : "va");
+  // Betster parle à la première personne (02/12, audit C10) : l'écran écrit déjà « Betster : » devant
   const conclusion =
     p === 0 && c === 0
-      ? `Betster retient « ${verdict.label} ». Aucune source ne s'est prononcée dans un sens ou dans l'autre : son choix repose sur les cotes seules.`
+      ? `Je retiens « ${verdict.label} ». Aucune source ne joue ce pari ni son contraire : mon choix repose sur les cotes seules.`
       : c === 0
-        ? `Betster retient « ${verdict.label} », et ${qui(pour, iaPour)} ${vont(pour, iaPour)} dans le même sens. Ça conforte son choix, sans le rendre certain.`
+        ? `Je retiens « ${verdict.label} », et ${qui(pour, iaPour)} ${vont(pour, iaPour)} dans le même sens. Ça conforte mon choix, sans le rendre certain.`
         : p === 0
-          ? `Betster retient « ${verdict.label} », mais ${qui(contre, iaContre)} ${humains(contre) + iaContre > 1 ? "pensent" : "pense"} l'inverse. Betster garde son choix, fondé sur les cotes : prends ce désaccord comme un signal de prudence.`
+          ? `Je retiens « ${verdict.label} », mais ${qui(contre, iaContre)} ${pluriel(contre, iaContre) ? "pensent" : "pense"} l'inverse. Je garde mon choix, fondé sur les cotes : prends ce désaccord comme un signal de prudence.`
           : p >= 2 * c
-            ? `Betster retient « ${verdict.label} » : ${qui(pour, iaPour)} avec lui, ${qui(contre, iaContre)} contre. La majorité le conforte.`
+            ? `Je retiens « ${verdict.label} » : ${qui(pour, iaPour)} avec moi, ${qui(contre, iaContre)} contre. La majorité me conforte.`
             : c >= 2 * p
-              ? `Betster retient « ${verdict.label} », mais la majorité pense l'inverse : ${qui(contre, iaContre)} contre, ${qui(pour, iaPour)} avec lui. Signal de prudence.`
-              : `Les avis sont partagés : ${qui(pour, iaPour)} avec Betster (« ${verdict.label} »), ${qui(contre, iaContre)} contre. Pas de signal net.`;
+              ? `Je retiens « ${verdict.label} », mais la majorité pense l'inverse : ${qui(contre, iaContre)} contre, ${qui(pour, iaPour)} avec moi. Signal de prudence.`
+              : `Les avis sont partagés : ${qui(pour, iaPour)} avec moi (« ${verdict.label} »), ${qui(contre, iaContre)} contre. Pas de signal net.`;
   return { groupes: liste, lignes, pour, contre, conclusion, iaTotal };
 }
 

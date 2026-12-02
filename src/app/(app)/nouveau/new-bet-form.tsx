@@ -126,7 +126,8 @@ export function NewBetForm({ sources, markets, defaultOrigin, legs, initialTest 
 
           <MatchPicker line={{ query: l.query, match: l.match }} onChange={(patch) => update(l.key, patch)} />
 
-          <div className="grid grid-cols-2 gap-3">
+          {/* Le marché prend toute la largeur quand il est seul (02/12, audit C7 : « Résultat du n ») */}
+          <div className={`grid gap-3 ${markets.find((m) => m.code === l.market)?.a_parametre ? "grid-cols-[2fr_1fr]" : "grid-cols-1"}`}>
             <Field label="Marché">
               <select
                 value={l.market}
@@ -221,13 +222,14 @@ function UpcomingList({ matches, chosen, onSingle, onAdd, defaultOpen }: { match
         <span className="text-ink-muted group-open:rotate-180">▾</span>
       </summary>
       <div className="border-t border-line px-3 pb-3 pt-2">
-        <div className="mb-2 flex items-center gap-1.5">
+        {/* Passe à la ligne au lieu de déborder de l'écran (02/12, audit C7 : 49 px de trop à 320 px) */}
+        <div className="mb-2 flex flex-wrap items-center gap-1.5">
           {days.map((d) => (
             <button key={d} type="button" onClick={() => setDay(d)} className={`rounded-full border px-3 py-1 text-xs ${day === d ? "border-inverse bg-inverse text-on-inverse" : "border-line text-ink-soft"}`}>
               {d === today ? "Aujourd’hui" : new Date(`${d}T12:00:00Z`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", timeZone: "UTC" })}
             </button>
           ))}
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filtrer" className="ml-auto w-24 rounded-lg border border-line px-2 py-1 text-xs" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filtrer" className="ml-auto w-24 min-w-0 rounded-lg border border-line px-2 py-1 text-xs" />
         </div>
         <p className="mb-1.5 text-[11px] text-ink-muted">Touche un match pour un pari simple, « + » pour l’ajouter au combiné.</p>
         <ul className="max-h-80 divide-y divide-line overflow-y-auto rounded-lg border border-line">

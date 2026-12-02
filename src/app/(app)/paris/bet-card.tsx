@@ -72,9 +72,9 @@ function BoiteMatch({ m }: { m: MatchLite }) {
     <div className="mt-2 rounded-xl border border-line bg-canvas px-3 py-2">
       <p className="text-center text-[11.5px] text-ink-muted">{enCours ? <span className="font-semibold text-loss-ink">● En direct{m.minute ? ` · ${m.minute}′` : ""}</span> : dateCourte(m.kickoff_at)}</p>
       <div className="mt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-        <span className={`truncate text-right text-[14px] font-semibold ${g(m.score_home, m.score_away)}`}>{one(m.home)?.nom ?? ""}</span>
+        <span className={`min-w-0 break-words text-right text-[14px] font-semibold leading-tight ${g(m.score_home, m.score_away)}`}>{one(m.home)?.nom ?? ""}</span>
         <span className={`rounded-lg px-2.5 py-1 text-[15px] font-bold tabular-nums ${enCours ? "bg-loss text-on-fill" : "bg-surface-2 text-ink"}`}>{sc ? `${m.score_home} - ${m.score_away}` : "–"}</span>
-        <span className={`truncate text-[14px] font-semibold ${g(m.score_away, m.score_home)}`}>{one(m.away)?.nom ?? ""}</span>
+        <span className={`min-w-0 break-words text-[14px] font-semibold leading-tight ${g(m.score_away, m.score_home)}`}>{one(m.away)?.nom ?? ""}</span>
       </div>
       {buts.length > 0 && (
         <div className="mt-1 grid grid-cols-[1fr_auto_1fr] gap-2 text-[11.5px] text-ink-muted">
@@ -122,7 +122,8 @@ export function BetCard({ bet, sources }: { bet: BetRow; sources: SourceOpt[] })
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
           <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${aConfirmer ? "bg-draw-soft text-draw-ink" : st.cls}`}>{aConfirmer ? "À confirmer" : st.label}</span>
-          <Link href={`/paris/${bet.id}`} className="text-[11px] font-medium text-brand">Analyser · modifier ›</Link>
+          {/* 02/12 (audit C7) : une vraie zone à toucher, 44 px de haut, au lieu d'un lien en 11 px */}
+          <Link href={`/paris/${bet.id}`} className="-mr-2 inline-flex min-h-11 items-center px-2 text-[13px] font-semibold text-brand">Détail ›</Link>
         </div>
       </div>
 
@@ -160,7 +161,7 @@ export function BetCard({ bet, sources }: { bet: BetRow; sources: SourceOpt[] })
       {recent && (
         <div className="mt-2 text-right">
           {!confirmDel ? (
-            <button onClick={() => setConfirmDel(true)} className="text-[11px] text-ink-muted underline">Supprimer</button>
+            <button onClick={() => setConfirmDel(true)} className="-mr-2 inline-flex min-h-11 items-center px-2 text-[13px] text-ink-muted underline">Supprimer</button>
           ) : (
             <span className="text-[11px] text-slate-600">
               Supprimer ce pari et ses mouvements ?{" "}

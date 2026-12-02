@@ -124,3 +124,17 @@ describe("la rédaction de Betster (25/11)", () => {
     expect(r[r.length - 1]).toBe("Pas encore de cote sur ce match : je ne tranche pas.");
   });
 });
+
+describe("options proposées sous le choix (02/12, audit C9)", () => {
+  const avec = (picks: RecitInput["picks"]) => buildRecit({ ...base, picks });
+  it("ne propose ni pair / impair ni tranche de buts d'une équipe", () => {
+    const r = avec([pick("1X2", null, "1", 0.6, 1.6), pick("OE1", null, "PAIR", 0.59, 1.61), pick("MG2", null, "1-2", 0.58, 1.6), pick("DC", null, "1N", 0.8, 1.2)]);
+    expect([r.verdict, ...r.autres].map((c) => c?.market)).not.toContain("OE1");
+    expect([r.verdict, ...r.autres].map((c) => c?.market)).not.toContain("MG2");
+  });
+  it("ne propose pas d'option sous la cote 1,10", () => {
+    const r = avec([pick("1X2", null, "1", 0.6, 1.6), pick("OU", 2.5, "Moins", 0.94, 1.04), pick("DC", null, "1N", 0.86, 1.14)]);
+    expect(r.autres.map((c) => c.cote)).not.toContain(1.04);
+    expect(r.autres.every((c) => (c.cote ?? 2) >= 1.1)).toBe(true);
+  });
+});

@@ -25,7 +25,7 @@ describe("enjeux de classement", () => {
     const l = de("Barça", "Real");
     expect(l).toContain("Barça est à 2 points du leader Real : en cas de victoire, il pourrait passer en tête si Real ne gagne pas.");
     expect(l).toContain("Real est en tête avec 2 points d’avance sur Barça.");
-    expect(l).toContain("Une défaite pourrait lui coûter la première place.");
+    expect(l).toContain("Une défaite pourrait coûter la première place à Real.");
     expect(l).toContain("En cas de victoire, Barça passerait devant Real au classement.");
   });
   it("places européennes : à portée de la dernière place qualificative", () => {

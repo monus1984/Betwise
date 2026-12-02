@@ -254,7 +254,8 @@ export function pointsCles({ home, away, rangs, passes, h2h, absents, calendrier
 
 /** Le verdict : la sélection la plus probable de la catégorie Audacieux, puis une plus sûre et une plus osée. */
 function verdictDe({ home, away, picks }: RecitInput): { verdict: Choix | null; autres: Choix[] } {
-  const utiles = picks.filter((p) => familleOf(p.market) !== "mitemps" && !["MG", "OE", "HMG", "CS"].includes(p.market));
+  // Pair / impair et tranches de buts, aussi ceux d'une équipe (02/12, audit C9 : « Elche CF : nombre de buts pair » proposé)
+  const utiles = picks.filter((p) => familleOf(p.market) !== "mitemps" && !["MG", "OE", "HMG", "CS", "OE1", "OE2", "MG1", "MG2"].includes(p.market));
   const de = (cat: Categorie): Choix | null => {
     // La cote montrée est celle du bookmaker quand elle existe (22/11 : « cote 1,36 » ici, « 1xBet 1,40 » juste dessous)
     const vue = (x: Pick) => x.book?.cote ?? x.cote;
@@ -269,10 +270,11 @@ function verdictDe({ home, away, picks }: RecitInput): { verdict: Choix | null; 
   const vue = (x: Pick) => x.book?.cote ?? x.cote;
   const pris = new Set([verdict, ...autres].filter(Boolean).map((c) => `${c!.market}|${c!.sel}`));
   const marches = new Set([verdict, ...autres].filter(Boolean).map((c) => c!.market));
-  for (const p of utiles.filter((x) => vue(x) !== null && x.p >= 0.5).sort((x, y) => y.p - x.p)) {
+  // Même plancher que les coups du jour : pas d'option sous la cote 1,10 (profilDe la refuse ; 02/12 : une option à 1,04 passait)
+  for (const p of utiles.filter((x) => vue(x) !== null && x.p >= 0.5 && profilDe(x.p, vue(x)) !== null).sort((x, y) => y.p - x.p)) {
     if (autres.length >= 3) break;
     if (pris.has(`${p.market}|${p.sel}`) || marches.has(p.market)) continue;
-    autres.push({ market: p.market, param: p.param, sel: p.sel, label: pickLabel(p.market, p.param, p.sel, home, away), p: p.p, cote: vue(p), categorie: profilDe(p.p, vue(p)) ?? "sur", ou: p.book ? p.book.bookmaker : "médiane" });
+    autres.push({ market: p.market, param: p.param, sel: p.sel, label: pickLabel(p.market, p.param, p.sel, home, away), p: p.p, cote: vue(p), categorie: profilDe(p.p, vue(p))!, ou: p.book ? p.book.bookmaker : "médiane" });
     pris.add(`${p.market}|${p.sel}`); marches.add(p.market);
   }
   return { verdict, autres: autres.slice(0, 3) };

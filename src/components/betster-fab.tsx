@@ -31,7 +31,9 @@ export function BetsterFab() {
   }, []);
   useEffect(() => { setCache(false); dernier.current = 0; }, [path]);
   const dansLaConversation = path === "/coach" && sp.get("v") === "discussion";
-  if (dansLaConversation || ["/nouveau", "/import", "/reglages"].some((p) => path.startsWith(p))) return null;
+  // Formulaires (02/12, audit C6) : détail d'un pari et nouvelle source, où il était posé sur un champ
+  const formulaire = /^\/paris\/[0-9a-f-]{36}/.test(path) || path.startsWith("/sources/nouvelle");
+  if (dansLaConversation || formulaire || ["/nouveau", "/import", "/reglages"].some((p) => path.startsWith(p))) return null;
   // Le coupon occupe une barre au-dessus des onglets : Betster remonte d'autant. La barre « Parier sur ce match »
   // (seulement avant le match) le fait remonter aussi, par une règle CSS (globals.css, data-barre-pari).
   const bas = legs.length ? 136 : 80;
