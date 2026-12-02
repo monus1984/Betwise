@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/page-header";
 import { Card, Empty, Notice, fcfa } from "@/components/ui";
 import { LineChart } from "@/components/line-chart";
 import { bankrollAlignBk, bankrollMoveBk } from "@/lib/bets/actions";
-import { comptes as calculer, SANS_NOM, type Mouvement } from "@/lib/bankroll/comptes";
+import { bankrollACreer, comptes as calculer, SANS_NOM, type Mouvement } from "@/lib/bankroll/comptes";
 import { loadDashboard } from "@/lib/stats/dashboard";
 import { GererMouvement } from "./gerer-mouvement";
 import { createClient } from "@/lib/supabase/server";
@@ -31,6 +31,7 @@ export default async function BankrollPage({ searchParams }: { searchParams: Pro
   const lignes = (journal ?? []).filter((t) => t.type && t.montant !== null) as unknown as (Mouvement & { id: string; note: string | null; at: string })[];
   const { comptes, total } = calculer(lignes, (enCours ?? []).map((b) => ({ mise: Number(b.mise), bookmaker: b.bookmaker })));
   const complet = (journal?.length ?? 0) < 3000;
+  const aCreer = bankrollACreer(total);
   const sept = d.courbe.filter((p) => Date.now() - Date.parse(p.at) <= 7 * 86400000).reduce((s, p) => s + p.net, 0);
 
   return (
@@ -50,9 +51,19 @@ export default async function BankrollPage({ searchParams }: { searchParams: Pro
       {vue === "ensemble" && (
         <div className="space-y-3">
           <Card>
+            {aCreer ? (
+              <>
+                <p className="text-xs text-ink-muted">Bankroll</p>
+                <p className="text-3xl font-bold leading-tight">À créer</p>
+                <p className="mt-1 text-[13px] leading-snug text-ink-soft">Indique ce que tu as sur ton compte bookmaker : ton solde partira de là. {total.enJeu > 0 ? `En attendant, ${fcfa(total.enJeu)} sont en jeu sur ${enCours?.length ?? 0} pari${(enCours?.length ?? 0) > 1 ? "s" : ""}.` : ""}</p>
+                <Link href="/bankroll?v=comptes#ajouter-compte" className="mt-3 flex h-11 items-center justify-center rounded-xl bg-brand text-[13.5px] font-bold text-on-fill">Indiquer ma bankroll de départ</Link>
+              </>
+            ) : <>
             <p className="text-xs text-ink-muted">Solde disponible, tous comptes</p>
             <p className="text-4xl font-bold leading-tight tabular-nums">{fcfa(total.solde)}</p>
-            <p className="mt-1 text-[12px] text-ink-muted">{total.enJeu > 0 ? `Plus ${fcfa(total.enJeu)} en jeu sur ${enCours?.length ?? 0} pari${(enCours?.length ?? 0) > 1 ? "s" : ""}, déjà sortis du solde.` : "Aucun pari en cours."}</p>
+            </>}
+            {!aCreer && <p className="mt-1 text-[12px] text-ink-muted">{total.enJeu > 0 ? `Plus ${fcfa(total.enJeu)} en jeu sur ${enCours?.length ?? 0} pari${(enCours?.length ?? 0) > 1 ? "s" : ""}, déjà sortis du solde.` : "Aucun pari en cours."}</p>}
+            {!aCreer && (
             <ul className="mt-3 divide-y divide-line border-t border-line">
               {comptes.map((c) => (
                 <li key={c.nom} className="flex items-center justify-between gap-3 py-2 text-sm">
@@ -61,6 +72,7 @@ export default async function BankrollPage({ searchParams }: { searchParams: Pro
                 </li>
               ))}
             </ul>
+            )}
           </Card>
 
           <Card>
@@ -71,7 +83,7 @@ export default async function BankrollPage({ searchParams }: { searchParams: Pro
               <Ligne mot="Gains moins pertes" note={`${d.regles} pari${d.regles > 1 ? "s" : ""} réglé${d.regles > 1 ? "s" : ""}`} v={total.resultat} couleur />
               <Ligne mot="Mises en jeu" note="rendues ou perdues à la fin des matchs" v={-total.enJeu} />
               {total.recalages !== 0 && <Ligne mot="Recalages" note="écarts constatés avec le bookmaker, non expliqués" v={total.recalages} />}
-              <div className="flex items-baseline justify-between border-t border-line pt-2 font-semibold"><dt>Solde</dt><dd className="tabular-nums">{fcfa(total.solde)}</dd></div>
+              <div className="flex items-baseline justify-between border-t border-line pt-2 font-semibold"><dt>Solde</dt><dd className="tabular-nums">{aCreer ? "à créer" : fcfa(total.solde)}</dd></div>
             </dl>
             {total.recalages !== 0 && <p className="mt-2 text-[11px] leading-relaxed text-ink-muted">Un recalage corrige le solde, pas le bilan : les paris qui manquent ne comptent ni dans tes gains et pertes, ni dans la note de tes sources.</p>}
           </Card>
@@ -111,7 +123,7 @@ export default async function BankrollPage({ searchParams }: { searchParams: Pro
             </Card>
           ))}
           <Card>
-            <h2 className="text-sm font-semibold">Ajouter un compte</h2>
+            <h2 id="ajouter-compte" className="scroll-mt-24 text-sm font-semibold">Ajouter un compte</h2>
             <form action={bankrollMoveBk} className="mt-2 flex flex-wrap gap-2">
               <input type="hidden" name="type" value="depot" />
               <input name="bookmaker" placeholder="Bookmaker" aria-label="Bookmaker" maxLength={40} required className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-base" />

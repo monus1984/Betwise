@@ -13,12 +13,14 @@ export const dynamic = "force-dynamic";
 export default async function ReglagesPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const [{ data: summary }, { data: np }, { data: admin }] = await Promise.all([
+  const [{ data: summary }, { data: depart }, { data: np }, { data: admin }] = await Promise.all([
     supabase.from("my_bankroll_summary").select("solde").maybeSingle(),
+    supabase.from("my_bankroll_journal").select("id").in("type", ["depot", "ajustement"]).is("bet_id", null).limit(1),
     supabase.from("notification_prefs").select("resultats, direct, coup_envoi, coups_du_jour, sources").maybeSingle(),
     supabase.rpc("is_admin"),
   ]);
   const solde = Number(summary?.solde ?? 0);
+  const aCreer = !(depart ?? []).length; // aucun dépôt ni recalage : pas de solde à afficher (02/12, audit C2)
 
   return (
     <>
@@ -31,7 +33,7 @@ export default async function ReglagesPage() {
         </Link>
       )}
       <Link href="/bankroll" className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 active:bg-surface-2">
-        <span><b className="block text-sm">Ma bankroll</b><span className="block text-[12px] text-ink-muted">Solde {fcfa(solde)} · dépôts, retraits, comparaison avec le bookmaker, journal</span></span>
+        <span><b className="block text-sm">Ma bankroll</b><span className="block text-[12px] text-ink-muted">{aCreer ? "Bankroll à créer" : `Solde ${fcfa(solde)}`} · dépôts, retraits, comparaison avec le bookmaker, journal</span></span>
         <span className="text-brand">›</span>
       </Link>
 

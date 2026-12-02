@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comptes, type Mouvement } from "./comptes";
+import { bankrollACreer, comptes, type Mouvement } from "./comptes";
 
 const mv = (type: Mouvement["type"], montant: number, bookmaker: string | null, bet_id: string | null = null): Mouvement => ({ type, montant, bookmaker, bet_id });
 
@@ -32,5 +32,17 @@ describe("comptes par bookmaker", () => {
   });
   it("un mouvement sans bookmaker va dans « Non précisé »", () => {
     expect(comptes([mv("depot", 500, null)], []).comptes[0].nom).toBe("Non précisé");
+  });
+});
+
+describe("bankroll à créer (02/12)", () => {
+  it("sans dépôt ni recalage, la bankroll est à créer même si des mises l'ont rendue négative", () => {
+    const { total } = comptes([{ type: "mise", montant: -1000, bet_id: "b1", bookmaker: null }], [{ mise: 1000, bookmaker: null }]);
+    expect(total.solde).toBe(-1000);
+    expect(bankrollACreer(total)).toBe(true);
+  });
+  it("dès qu'un dépôt ou un recalage existe, le solde s'affiche normalement", () => {
+    expect(bankrollACreer(comptes([{ type: "depot", montant: 5000, bet_id: null, bookmaker: "1xBet" }], []).total)).toBe(false);
+    expect(bankrollACreer(comptes([{ type: "ajustement", montant: 3000, bet_id: null, bookmaker: "1xBet" }], []).total)).toBe(false);
   });
 });

@@ -34,3 +34,10 @@ export function comptes(mouvements: Mouvement[], enJeu: EnJeu[]): { comptes: Com
     { nom: "Total", solde: 0, depots: 0, retraits: 0, resultat: 0, enJeu: 0, recalages: 0 });
   return { comptes: liste, total };
 }
+
+/**
+ * Bankroll « à créer » (02/12, audit C2) : aucun dépôt ni recalage n'a jamais été saisi. Le solde calculé n'est alors que
+ * la somme des mises et des gains : il peut être négatif sans que l'utilisateur ait rien perdu. On ne l'affiche pas comme
+ * un solde ; on montre ce qui est en jeu et on propose d'indiquer la bankroll de départ.
+ */
+export const bankrollACreer = (t: { depots: number; recalages: number }) => t.depots === 0 && t.recalages === 0;

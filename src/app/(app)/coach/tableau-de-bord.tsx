@@ -22,15 +22,18 @@ const signe = (x: number) => `${x > 0 ? "+" : ""}${fcfa(x)}`;
 const JOUR = 86400000;
 
 export async function TableauDeBord({ db, userId }: { db: Db; userId: string }) {
-  const [{ data: summary }, d, { data: enCours }, { data: recents }, { data: bud }, fortes] = await Promise.all([
+  const [{ data: summary }, d, { data: enCours }, { data: recents }, { data: bud }, fortes, { data: depart }] = await Promise.all([
     db.from("my_bankroll_summary").select("*").maybeSingle(),
     loadDashboard(db, null),
     db.from("bets").select("id, resultat_propose").eq("statut", "en_cours").eq("virtuel", false).limit(500),
     db.from("bets").select("mise, statut, gain_net, placed_at, settled_at, nb_selections").eq("virtuel", false).neq("statut", "annule").order("placed_at", { ascending: false }).limit(60),
     db.from("budgets").select("mise_semaine, perte_max_semaine").maybeSingle(),
     loadForces(db, userId),
+    // Un dépôt ou un recalage a-t-il déjà été saisi ? Sinon la bankroll est « à créer » (02/12, audit C2)
+    db.from("my_bankroll_journal").select("id").in("type", ["depot", "ajustement"]).is("bet_id", null).limit(1),
   ]);
   const solde = Number(summary?.solde ?? 0), exposition = Number(summary?.exposition ?? 0);
+  const aCreer = !(depart ?? []).length;
   const paris = (recents ?? []).map((b) => ({ mise: Number(b.mise), statut: b.statut, gain_net: b.gain_net === null ? null : Number(b.gain_net), placed_at: b.placed_at, settled_at: b.settled_at, nb_selections: b.nb_selections }));
   const budget = bud ? { miseSemaine: Number(bud.mise_semaine), perteMaxSemaine: Number(bud.perte_max_semaine) } : null;
   const etat = budget ? etatBudget(budget, paris) : null;
@@ -56,10 +59,19 @@ export async function TableauDeBord({ db, userId }: { db: Db; userId: string }) 
           {/* 1. Bankroll */}
           <section aria-label="Bankroll" className="card-hero rounded-[22px] p-4">
             <div className="flex items-start justify-between gap-3">
-              <Link href="/bankroll" className="min-w-0">
+              <Link href={aCreer ? "/bankroll?v=comptes#ajouter-compte" : "/bankroll"} className="min-w-0">
                 <span className="block text-[12px] text-ink-soft">Ta bankroll</span>
-                <Montant texte={fcfa(solde)} className="block text-[32px] font-extrabold leading-tight tabular-nums" />
-                <span className={`block text-[12px] font-semibold ${sept > 0 ? "text-gain" : sept < 0 ? "text-loss" : "text-ink-soft"}`}><Montant texte={signe(sept)} /> sur 7 jours</span>
+                {aCreer ? (
+                  <>
+                    <span className="block text-[26px] font-extrabold leading-tight">À créer</span>
+                    <span className="block text-[12px] font-semibold text-brand">Indiquer ma bankroll de départ ›</span>
+                  </>
+                ) : (
+                  <>
+                    <Montant texte={fcfa(solde)} className="block text-[32px] font-extrabold leading-tight tabular-nums" />
+                    <span className={`block text-[12px] font-semibold ${sept > 0 ? "text-gain" : sept < 0 ? "text-loss" : "text-ink-soft"}`}><Montant texte={signe(sept)} /> sur 7 jours</span>
+                  </>
+                )}
               </Link>
               <div className="flex flex-col items-end gap-1"><BoutonMasque /><Sparkline values={[0, ...d.courbe.map((x) => x.cumul)].slice(-30)} className="h-10 w-28" label="Tendance des gains moins pertes" /></div>
             </div>
