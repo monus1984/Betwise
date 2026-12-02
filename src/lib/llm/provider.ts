@@ -128,15 +128,28 @@ const OR_MODELS = {
 type OAMsg = { role: "system" | "user" | "assistant" | "tool"; content: unknown; tool_calls?: { id: string; type: "function"; function: { name: string; arguments: string } }[]; tool_call_id?: string };
 type OARes = { model?: string; error?: { message?: string }; usage?: { prompt_tokens?: number; completion_tokens?: number }; choices?: { message: OAMsg; finish_reason?: string }[] };
 
+/** « … but can only afford 5387 » → 5187 (marge de 200), ou null si le crédit est trop bas pour une réponse utile (moins de 1 500). */
+export function plafondPermis(message?: string): number | null {
+  const n = Number(/can only afford (\d+)/.exec(message ?? "")?.[1]);
+  return Number.isFinite(n) && n - 200 >= 1500 ? n - 200 : null;
+}
+
 class OpenRouterProvider implements LlmProvider {
   constructor(private key: string) {}
   private async call(body: Record<string, unknown>): Promise<OARes> {
-    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json", "X-Title": "BETWISE" },
-      body: JSON.stringify(body),
-    });
-    const j = (await res.json()) as OARes;
+    const envoyer = async (b: Record<string, unknown>) => {
+      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${this.key}`, "Content-Type": "application/json", "X-Title": "BETWISE" },
+        body: JSON.stringify(b),
+      });
+      return { res, j: (await res.json()) as OARes };
+    };
+    let { res, j } = await envoyer(body);
+    // Crédit bas (02/12) : OpenRouter refuse une demande dont le plafond de réponse dépasse ce que le crédit peut payer,
+    // même si la vraie réponse serait bien plus courte. On redemande une fois avec le plafond qu'il accepte.
+    const permis = res.status === 402 ? plafondPermis(j.error?.message) : null;
+    if (permis !== null) ({ res, j } = await envoyer({ ...body, max_tokens: permis }));
     if (!res.ok || j.error) throw new Error(`OpenRouter ${res.status} : ${j.error?.message ?? "erreur sans détail"}`);
     return j;
   }
