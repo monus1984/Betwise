@@ -1,0 +1,40 @@
+{
+  "quand": "2026-12-02T17:51:25.386Z",
+  "essai": false,
+  "jour": "2026-12-02",
+  "matchs": 16,
+  "avecCotes": 16,
+  "candidats": 1593,
+  "selectionsSansCote1xBet": 1655,
+  "relevesTropEloignes": 101,
+  "dejaAujourdhui": 0,
+  "choix": [
+    {
+      "match": "FC Barcelona – Club Atlético de Madrid",
+      "comp": "PD",
+      "kickoff": "2026-12-02T20:30:00+00:00",
+      "market": "OU",
+      "param": 3.5,
+      "sel": "Plus",
+      "cote": 1.94,
+      "p": 0.533,
+      "pModele": 0.566,
+      "valeur": 0.047,
+      "profil": "risque",
+      "mise": 1400,
+      "coteRelevee": "2026-12-02T16:26:18+00:00",
+      "referenceRelevee": "2026-12-02T16:26:18+00:00",
+      "raison": "Probabilité 53 % selon les cotes de référence, 57 % selon le modèle. 1xBet paie 1,94 pour une cote juste de 1,85 : écart de +4,7 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 108809,
+    "net": 8809,
+    "enJeu": 1400,
+    "regles": 22,
+    "gagnes": 16,
+    "roi": 0.2102386634844869
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 108 809 FCFA (départ 100 000), 22 paris réglés dont 16 gagnés, rendement 21,0 %, 1 400 FCFA en jeu. Mis à jour le 02/12/2026 17:51:25.",
+  "candidatsVus": 203
+}
