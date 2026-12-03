@@ -1,0 +1,94 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "3353b37977fc72fb",
+  "duree_s": 40,
+  "tours": 4,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 2
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M2"
+      },
+      "ms": 1072
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M3"
+      },
+      "ms": 758
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M6"
+      },
+      "ms": 659
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M1"
+      },
+      "ms": 693
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M4"
+      },
+      "ms": 11769
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M5"
+      },
+      "ms": 1067
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M2"
+      },
+      "ms": 11
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M6"
+      },
+      "ms": 14
+    }
+  ],
+  "jetons": {
+    "entree": 33059,
+    "sortie": 2170,
+    "cacheLu": 20736,
+    "cacheEcrit": 0
+  },
+  "erreur": "API 402 : This request requires more credits, or fewer max_tokens. You requested up to 4000 tokens, but can only afford 859. To increase, visit https://openrouter.ai/workspaces/default/keys/2da207b1613bfc5dfefd35e515e9ef57e01976b7680172d0cd965e8fb30bef11 and adjust the key's total limit",
+  "bankroll": 94001,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": null,
+  "carnetReecrit": false,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}
