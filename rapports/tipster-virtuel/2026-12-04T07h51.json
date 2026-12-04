@@ -1,0 +1,40 @@
+{
+  "quand": "2026-12-04T07:51:34.033Z",
+  "essai": false,
+  "jour": "2026-12-04",
+  "matchs": 6,
+  "avecCotes": 5,
+  "candidats": 488,
+  "selectionsSansCote1xBet": 527,
+  "relevesTropEloignes": 0,
+  "dejaAujourdhui": 0,
+  "choix": [
+    {
+      "match": "Al-Sailiya – Al-Duhail SC",
+      "comp": "QA1",
+      "kickoff": "2026-12-04T15:30:00+00:00",
+      "market": "TT2",
+      "param": 1.5,
+      "sel": "Plus",
+      "cote": 1.23,
+      "p": 0.822,
+      "pModele": null,
+      "valeur": 0.011,
+      "profil": "sur",
+      "mise": 1300,
+      "coteRelevee": "2026-12-04T06:02:38+00:00",
+      "referenceRelevee": "2026-12-04T07:11:44.731+00:00",
+      "raison": "Probabilité 82 % selon les cotes de référence. 1xBet paie 1,23 pour une cote juste de 1,22 : écart de +1,1 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 108201,
+    "net": 8201,
+    "enJeu": 1300,
+    "regles": 24,
+    "gagnes": 17,
+    "roi": 0.17945295404814005
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 108 201 FCFA (départ 100 000), 24 paris réglés dont 17 gagnés, rendement 17,9 %, 1 300 FCFA en jeu. Mis à jour le 04/12/2026 07:51:33.",
+  "candidatsVus": 203
+}
