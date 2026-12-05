@@ -1,5 +1,7 @@
 "use client";
 
+import { BarreChances } from "@/components/barre-chances";
+import type { ChancesPari } from "@/lib/probs/direct";
 import { issue } from "@/lib/mesure/issue";
 
 import { useState, useTransition } from "react";
@@ -43,7 +45,7 @@ export type BetRow = {
   }[];
 };
 
-type MatchLite = { kickoff_at: string; statut?: string; home: Named; away: Named; score_home?: number | null; score_away?: number | null; ht_home?: number | null; ht_away?: number | null; minute?: number | null; details?: { evts?: Evt[] } | null };
+type MatchLite = { id?: string; kickoff_at: string; statut?: string; home: Named; away: Named; score_home?: number | null; score_away?: number | null; ht_home?: number | null; ht_away?: number | null; minute?: number | null; details?: { evts?: Evt[] } | null };
 
 type Evt = { t: "but" | "pen" | "csc" | "pen_rate" | "jaune" | "rouge"; n: string | null; e: "1" | "2"; m: number };
 const JOURS = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
@@ -95,7 +97,7 @@ const STATUT: Record<BetRow["statut"], { label: string; cls: string }> = {
   annule: { label: "Annulé", cls: "bg-slate-100 text-slate-500" },
 };
 
-export function BetCard({ bet, sources }: { bet: BetRow; sources: SourceOpt[] }) {
+export function BetCard({ bet, sources, chances }: { bet: BetRow; sources: SourceOpt[]; chances?: ChancesPari }) {
   const [pending, start] = useTransition();
   const [err, setErr] = useState<string | null>(null);
   const [confirmDel, setConfirmDel] = useState(false);
@@ -127,6 +129,15 @@ export function BetCard({ bet, sources }: { bet: BetRow; sources: SourceOpt[] })
         </div>
       </div>
 
+      {/* Chances du ticket en direct (05/12) */}
+      {bet.statut === "en_cours" && chances && chances.ticket !== null && (
+        <div className="mb-3 rounded-lg bg-surface-2/60 px-3 py-2">
+          <BarreChances grande p={chances.ticket} libelle="Chances que le ticket passe" detail={`${chances.depart !== null ? `Au départ : ${Math.round(chances.depart * 100)} %. ` : ""}Estimation BETWISE d'après le score et la minute, sans les cartons rouges ni le rythme du match.`} />
+        </div>
+      )}
+      {bet.statut === "en_cours" && chances && chances.ticket === null && Object.values(chances.sel).some((c) => c.etat === "en_cours") && (
+        <p className="mb-3 text-[11.5px] text-ink-muted">Chances du ticket non estimées : une sélection (corners, cartons, MyCombi, autre sport) ne se calcule pas.</p>
+      )}
       <ul className="divide-y divide-line">
         {bet.bet_selections.map((s) => {
           const m = one(s.match);
@@ -146,6 +157,13 @@ export function BetCard({ bet, sources }: { bet: BetRow; sources: SourceOpt[] })
                 <span className="shrink-0 text-[18px] font-bold italic tabular-nums">{Number(s.cote).toFixed(2).replace(".", ",")}</span>
               </div>
               {m && <BoiteMatch m={m} />}
+              {(() => {
+                const c = chances?.sel[s.id];
+                if (!c || c.p === null || bet.statut !== "en_cours" || s.resultat !== "en_attente") return null;
+                if (c.etat === "en_cours") return <BarreChances p={c.p} libelle={c.p === 1 ? "Déjà acquis" : c.p === 0 ? "Déjà perdu" : "Chances maintenant"} />;
+                if (c.etat === "a_venir") return <BarreChances p={c.p} libelle="Chances avant le match" />;
+                return null;
+              })()}
               <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-ink-muted">
                 <OriginPicker selectionId={s.id} current={s.origin_source_id} currentName={one(s.origin)?.nom ?? "—"} sources={sources} />
                 {bet.statut === "en_cours" && s.resultat === "en_attente" && (s.market_code === "LIBRE" || !m) && <Link href={`/paris/${bet.id}`} className="font-medium text-draw-ink underline">à régler à la main</Link>}

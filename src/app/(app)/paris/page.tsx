@@ -8,6 +8,8 @@ import { BetCard, type BetRow } from "./bet-card";
 import { bilanTests, type Ligne, type TestBet } from "@/lib/paris/bilan-tests";
 import { COMP_SHORT } from "@/components/match-ui";
 import { fcfa } from "@/components/ui";
+import { loadSignals } from "@/lib/probs/signals";
+import { chancesDirect, chancesTicket, type Chances, type ChancesPari } from "@/lib/probs/direct";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +21,7 @@ export default async function ParisPage({ searchParams }: { searchParams: Promis
 
   let q = supabase
     .from("bets")
-    .select("id, type, mise, cote_totale, statut, gain_net, placed_at, settled_at, created_at, bookmaker, detail_complet, resultat_propose, gain_propose, bet_selections(id, match_libre, market_code, market_param, selection, cote, resultat, risque_calcule, origin_source_id, origin:sources!bet_selections_origin_source_id_fkey(nom), match:matches(kickoff_at, statut, score_home, score_away, ht_home, ht_away, minute, details, home:teams!matches_home_team_id_fkey(nom), away:teams!matches_away_team_id_fkey(nom), competition:competitions(code_externe, nom)))")
+    .select("id, type, mise, cote_totale, statut, gain_net, placed_at, settled_at, created_at, bookmaker, detail_complet, resultat_propose, gain_propose, bet_selections(id, match_libre, market_code, market_param, selection, cote, resultat, risque_calcule, origin_source_id, origin:sources!bet_selections_origin_source_id_fkey(nom), match:matches(id, kickoff_at, statut, score_home, score_away, ht_home, ht_away, minute, details, home:teams!matches_home_team_id_fkey(nom), away:teams!matches_away_team_id_fkey(nom), competition:competitions(code_externe, nom)))")
     .order("placed_at", { ascending: false })
     .eq("virtuel", tests)
     .limit(tests ? 500 : 50);
@@ -32,6 +34,7 @@ export default async function ParisPage({ searchParams }: { searchParams: Promis
 
   // Scores en direct (27/11) : la page se met à jour toute seule tant qu'un match d'un pari est en cours
   const direct = bets.some((b) => b.bet_selections.some((x) => { const m = Array.isArray(x.match) ? x.match[0] : x.match; return m?.statut === "en_cours"; }));
+  const chances = await chancesDesParis(supabase, bets);
   return (
     <>
       <LiveRefresh active={direct} seconds={45} />
@@ -60,7 +63,7 @@ export default async function ParisPage({ searchParams }: { searchParams: Promis
         </div>
       )}
       <ul className="space-y-3">
-        {bets.map((b) => <BetCard key={b.id} bet={b} sources={sources} />)}
+        {bets.map((b) => <BetCard key={b.id} bet={b} sources={sources} chances={chances.get(b.id)} />)}
       </ul>
     </>
   );
@@ -117,4 +120,33 @@ function TestsSummary({ bets, periode }: { bets: BetRow[]; periode: "7" | "30" |
       <p className="text-[11px] text-ink-muted">Calculé sur les tests enregistrés, avec la cote et l’heure du jour de l’enregistrement : rien ne se modifie après coup. Sur peu de tests, le hasard pèse lourd : attends une trentaine de résultats avant de conclure.</p>
     </section>
   );
+}
+
+/**
+ * Chances en direct des paris en cours (05/12) : pour chaque sélection, ses chances d'après le score et la minute ; pour le
+ * ticket, le produit, et ce qu'il donnait avant le premier coup d'envoi. Buts attendus d'avant-match tirés des cotes.
+ */
+async function chancesDesParis(db: Awaited<ReturnType<typeof createClient>>, bets: BetRow[]): Promise<Map<string, ChancesPari>> {
+  const out = new Map<string, ChancesPari>();
+  const enCours = bets.filter((b) => b.statut === "en_cours");
+  const un = <T,>(x: T | T[] | null): T | null => (Array.isArray(x) ? x[0] ?? null : x);
+  const ids = [...new Set(enCours.flatMap((b) => b.bet_selections.map((s) => un(s.match)?.id).filter((x): x is string => !!x)))];
+  if (!ids.length) return out;
+  const signaux = await loadSignals(db as never, ids);
+  for (const b of enCours) {
+    const sel: Record<string, Chances> = {}, maintenant: Chances[] = [], avant: Chances[] = [];
+    for (const s of b.bet_selections) {
+      const m = un(s.match), sg = m?.id ? signaux.get(m.id) : undefined;
+      const param = s.market_param === null ? null : Number(s.market_param);
+      const lh = sg?.lh ?? null, la = sg?.la ?? null;
+      const regle = s.resultat === "gagne" || s.resultat === "perdu" || s.resultat === "rembourse";
+      const c: Chances = regle ? { etat: s.resultat as "gagne" | "perdu" | "rembourse", p: s.resultat === "perdu" ? 0 : 1 }
+        : !m ? { etat: "inconnu", p: null }
+        : chancesDirect(s.market_code, param, s.selection, { statut: m.statut ?? "programme", minute: m.minute ?? null, h: m.score_home ?? null, a: m.score_away ?? null, hth: m.ht_home ?? null, hta: m.ht_away ?? null, lh, la });
+      sel[s.id] = c; maintenant.push(c);
+      avant.push(m && s.market_code !== "LIBRE" ? chancesDirect(s.market_code, param, s.selection, { statut: "programme", minute: null, h: null, a: null, hth: null, hta: null, lh, la }) : { etat: "inconnu", p: null });
+    }
+    out.set(b.id, { sel, ticket: chancesTicket(maintenant), depart: chancesTicket(avant) });
+  }
+  return out;
 }
