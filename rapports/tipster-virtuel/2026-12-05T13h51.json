@@ -1,0 +1,57 @@
+{
+  "quand": "2026-12-05T13:51:34.654Z",
+  "essai": false,
+  "jour": "2026-12-05",
+  "matchs": 72,
+  "avecCotes": 69,
+  "candidats": 6656,
+  "selectionsSansCote1xBet": 7351,
+  "relevesTropEloignes": 346,
+  "dejaAujourdhui": 3,
+  "choix": [
+    {
+      "match": "Frosinone Calcio – FC Internazionale Milano",
+      "comp": "SA",
+      "kickoff": "2026-12-05T17:00:00+00:00",
+      "market": "TT2",
+      "param": 1.5,
+      "sel": "Plus",
+      "cote": 1.33,
+      "p": 0.761,
+      "pModele": 0.85,
+      "valeur": 0.036,
+      "profil": "audacieux",
+      "mise": 3000,
+      "coteRelevee": "2026-12-05T12:01:07+00:00",
+      "referenceRelevee": "2026-12-05T12:01:07+00:00",
+      "raison": "Probabilité 76 % selon les cotes de référence, 85 % selon le modèle. 1xBet paie 1,33 pour une cote juste de 1,28 : écart de +3,6 %."
+    },
+    {
+      "match": "SSC Napoli – US Lecce",
+      "comp": "SA",
+      "kickoff": "2026-12-05T19:45:00+00:00",
+      "market": "TT2",
+      "param": 1.5,
+      "sel": "Moins",
+      "cote": 1.27,
+      "p": 0.782,
+      "pModele": 0.864,
+      "valeur": 0.014,
+      "profil": "sur",
+      "mise": 1400,
+      "coteRelevee": "2026-12-05T12:01:07+00:00",
+      "referenceRelevee": "2026-12-05T12:01:07+00:00",
+      "raison": "Probabilité 78 % selon les cotes de référence, 86 % selon le modèle. 1xBet paie 1,27 pour une cote juste de 1,25 : écart de +1,4 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 109843,
+    "net": 9843,
+    "enJeu": 8600,
+    "regles": 27,
+    "gagnes": 20,
+    "roi": 0.18928846153846154
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 109 843 FCFA (départ 100 000), 27 paris réglés dont 20 gagnés, rendement 18,9 %, 8 600 FCFA en jeu. Mis à jour le 05/12/2026 13:51:34.",
+  "candidatsVus": 203
+}
