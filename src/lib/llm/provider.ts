@@ -197,6 +197,46 @@ class OpenRouterProvider implements LlmProvider {
   }
 }
 
+/**
+ * Google Gemini, offre gratuite (05/12) : lecture des tickets seulement. La clé est créée par le propriétaire sur Google AI
+ * Studio et rangée dans Vercel (GEMINI_API_KEY) ; elle n'apparaît jamais dans le code. En offre gratuite, Google peut
+ * utiliser les contenus envoyés pour améliorer ses produits : rien d'autre que la capture du ticket n'est envoyé.
+ */
+const GEMINI_MODEL = process.env.GEMINI_MODEL_EXTRACT ?? "gemini-2.5-flash";
+type GRes = { candidates?: { content?: { parts?: { text?: string }[] } }[]; usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number }; modelVersion?: string; error?: { code?: number; message?: string } };
+export class GeminiProvider implements LlmProvider {
+  constructor(private key: string) {}
+  async extract(call: ExtractCall): Promise<ExtractResult> {
+    const parts: unknown[] = (call.images ?? []).map((img) => ({ inlineData: { mimeType: img.mediaType, data: img.base64 } }));
+    parts.push({ text: call.user });
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
+      method: "POST",
+      headers: { "x-goog-api-key": this.key, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: call.system }] },
+        contents: [{ role: "user", parts }],
+        generationConfig: { responseMimeType: "application/json", responseJsonSchema: call.schema, maxOutputTokens: Math.max(call.maxTokens ?? 2048, 8192), temperature: 0 },
+      }),
+    });
+    const j = (await res.json()) as GRes;
+    if (!res.ok || j.error) throw new Error(`Gemini ${res.status} : ${j.error?.message ?? "erreur sans détail"}`);
+    const texte = (j.candidates?.[0]?.content?.parts ?? []).map((x) => x.text ?? "").join("");
+    if (!texte) throw new Error("Gemini n'a pas renvoyé de sortie structurée");
+    return { json: JSON.parse(texte), tokensIn: j.usageMetadata?.promptTokenCount ?? 0, tokensOut: j.usageMetadata?.candidatesTokenCount ?? 0, model: j.modelVersion ?? GEMINI_MODEL };
+  }
+  chat(): Promise<ChatResult> { throw new Error("Gemini ne sert qu'à la lecture des tickets"); }
+}
+
+/** Lecture des tickets : Gemini (gratuit) d'abord ; en cas d'échec (quota du jour, panne, réponse illisible), le fournisseur payant prend le relais. */
+class LectureGratuiteDabord implements LlmProvider {
+  constructor(private gratuit: GeminiProvider, private payant: LlmProvider | null) {}
+  async extract(call: ExtractCall) {
+    try { return await this.gratuit.extract(call); }
+    catch (e) { if (!this.payant) throw e; console.warn(`llm : lecture gratuite impossible (${e instanceof Error ? e.message.slice(0, 120) : "?"}), relais payant`); return this.payant.extract(call); }
+  }
+  chat(call: ChatCall) { if (!this.payant) throw new Error("Aucun fournisseur d'IA configuré pour la discussion"); return this.payant.chat(call); }
+}
+
 /** Anthropic d'abord ; s'il refuse (crédit épuisé, clé absente), OpenRouter prend le relais pour cet appel. */
 const creditOuCle = (e: unknown) => /credit balance|billing|authentication|api key|401|402|403/i.test(e instanceof Error ? e.message : String(e));
 class AvecRelais implements LlmProvider {
@@ -218,9 +258,13 @@ export function getLlm(): LlmProvider {
   if (cached) return cached;
   const provider = process.env.LLM_PROVIDER ?? "claude";
   const a = process.env.ANTHROPIC_API_KEY, o = process.env.OPENROUTER_API_KEY;
-  if (provider === "openrouter") { if (!o) throw new Error("OPENROUTER_API_KEY manquant"); cached = new OpenRouterProvider(o); return cached; }
-  if (provider !== "claude") throw new Error(`LLM_PROVIDER inconnu : ${provider}`);
-  if (!a && !o) throw new Error("ANTHROPIC_API_KEY manquant");
-  cached = new AvecRelais(a ? new ClaudeProvider(a) : null, o ? new OpenRouterProvider(o) : null);
+  const g = process.env.GEMINI_API_KEY;
+  let payant: LlmProvider | null;
+  if (provider === "openrouter") payant = o ? new OpenRouterProvider(o) : null;
+  else if (provider === "claude") payant = a || o ? new AvecRelais(a ? new ClaudeProvider(a) : null, o ? new OpenRouterProvider(o) : null) : null;
+  else throw new Error(`LLM_PROVIDER inconnu : ${provider}`);
+  if (g) { cached = new LectureGratuiteDabord(new GeminiProvider(g), payant); return cached; }
+  if (!payant) throw new Error(provider === "openrouter" ? "OPENROUTER_API_KEY manquant" : "ANTHROPIC_API_KEY manquant");
+  cached = payant;
   return cached;
 }
