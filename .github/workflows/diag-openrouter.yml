@@ -1,0 +1,14 @@
+name: Diagnostic crédit OpenRouter
+on:
+  push:
+    branches: [diag-openrouter]
+jobs:
+  credit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crédit restant (la clé n'est jamais affichée)
+        env:
+          K: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $K" | jq '{limit: .data.limit, limit_remaining: .data.limit_remaining, usage: .data.usage, usage_daily: .data.usage_daily, usage_weekly: .data.usage_weekly}'
+          curl -s https://openrouter.ai/api/v1/credits -H "Authorization: Bearer $K" | jq '{total_credits: .data.total_credits, total_usage: .data.total_usage}'
