@@ -1,0 +1,22 @@
+{
+  "quand": "2026-12-06T13:51:38.482Z",
+  "essai": false,
+  "jour": "2026-12-06",
+  "matchs": 52,
+  "avecCotes": 49,
+  "candidats": 4802,
+  "selectionsSansCote1xBet": 5145,
+  "relevesTropEloignes": 174,
+  "dejaAujourdhui": 4,
+  "choix": [],
+  "bilan": {
+    "bankroll": 109066,
+    "net": 9066,
+    "enJeu": 6700,
+    "regles": 32,
+    "gagnes": 23,
+    "roi": 0.1496039603960396
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 109 066 FCFA (départ 100 000), 32 paris réglés dont 23 gagnés, rendement 15,0 %, 6 700 FCFA en jeu. Mis à jour le 06/12/2026 13:51:38.",
+  "candidatsVus": 203
+}
