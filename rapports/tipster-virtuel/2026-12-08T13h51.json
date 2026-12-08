@@ -1,0 +1,57 @@
+{
+  "quand": "2026-12-08T13:51:28.524Z",
+  "essai": false,
+  "jour": "2026-12-08",
+  "matchs": 23,
+  "avecCotes": 23,
+  "candidats": 2197,
+  "selectionsSansCote1xBet": 2472,
+  "relevesTropEloignes": 201,
+  "dejaAujourdhui": 0,
+  "choix": [
+    {
+      "match": "Barcelona W – Espanyol W",
+      "comp": "ESPF",
+      "kickoff": "2026-12-08T17:00:00+00:00",
+      "market": "AH",
+      "param": -1.5,
+      "sel": "1",
+      "cote": 1.18,
+      "p": 0.876,
+      "pModele": null,
+      "valeur": 0.034,
+      "profil": "sur",
+      "mise": 3200,
+      "coteRelevee": "2026-12-08T12:24:17+00:00",
+      "referenceRelevee": "2026-12-08T12:24:17+00:00",
+      "raison": "Probabilité 88 % selon les cotes de référence. 1xBet paie 1,18 pour une cote juste de 1,14 : écart de +3,4 %."
+    },
+    {
+      "match": "Villarreal CF – Sabah FK",
+      "comp": "CL",
+      "kickoff": "2026-12-08T17:45:00+00:00",
+      "market": "1X2",
+      "param": null,
+      "sel": "1",
+      "cote": 1.2,
+      "p": 0.847,
+      "pModele": null,
+      "valeur": 0.017,
+      "profil": "sur",
+      "mise": 2200,
+      "coteRelevee": "2026-12-08T12:13:16+00:00",
+      "referenceRelevee": "2026-12-08T12:13:16+00:00",
+      "raison": "Probabilité 85 % selon les cotes de référence. 1xBet paie 1,20 pour une cote juste de 1,18 : écart de +1,7 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 105462,
+    "net": 5462,
+    "enJeu": 5400,
+    "regles": 36,
+    "gagnes": 24,
+    "roi": 0.08115898959881129
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 105 462 FCFA (départ 100 000), 36 paris réglés dont 24 gagnés, rendement 8,1 %, 5 400 FCFA en jeu. Mis à jour le 08/12/2026 13:51:28.",
+  "candidatsVus": 203
+}
