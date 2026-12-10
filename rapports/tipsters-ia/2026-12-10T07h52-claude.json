@@ -1,0 +1,7 @@
+{
+  "profil": "claude",
+  "nom": "Claude",
+  "essai": false,
+  "dossier": "813cdbeea614019b",
+  "erreur": "400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011ChsgWdwc3oXNK6tkhB1mz\"}"
+}
