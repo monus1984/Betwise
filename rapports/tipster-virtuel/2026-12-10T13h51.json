@@ -1,0 +1,40 @@
+{
+  "quand": "2026-12-10T13:51:26.440Z",
+  "essai": false,
+  "jour": "2026-12-10",
+  "matchs": 39,
+  "avecCotes": 39,
+  "candidats": 3804,
+  "selectionsSansCote1xBet": 4113,
+  "relevesTropEloignes": 0,
+  "dejaAujourdhui": 0,
+  "choix": [
+    {
+      "match": "Hapoel Beer Sheva – Juventus FC",
+      "comp": "EL",
+      "kickoff": "2026-12-10T17:45:00+00:00",
+      "market": "AH",
+      "param": -1.5,
+      "sel": "2",
+      "cote": 1.84,
+      "p": 0.566,
+      "pModele": null,
+      "valeur": 0.041,
+      "profil": "risque",
+      "mise": 1300,
+      "coteRelevee": "2026-12-10T12:10:20+00:00",
+      "referenceRelevee": "2026-12-10T12:10:20+00:00",
+      "raison": "Probabilité 57 % selon les cotes de référence. 1xBet paie 1,84 pour une cote juste de 1,77 : écart de +4,1 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 106478,
+    "net": 6478,
+    "enJeu": 1300,
+    "regles": 38,
+    "gagnes": 26,
+    "roi": 0.08910591471801926
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 106 478 FCFA (départ 100 000), 38 paris réglés dont 26 gagnés, rendement 8,9 %, 1 300 FCFA en jeu. Mis à jour le 10/12/2026 13:51:26.",
+  "candidatsVus": 203
+}
