@@ -1,0 +1,40 @@
+{
+  "quand": "2026-12-10T17:51:09.452Z",
+  "essai": false,
+  "jour": "2026-12-10",
+  "matchs": 18,
+  "avecCotes": 18,
+  "candidats": 1755,
+  "selectionsSansCote1xBet": 1899,
+  "relevesTropEloignes": 0,
+  "dejaAujourdhui": 1,
+  "choix": [
+    {
+      "match": "Egnatia Rrogozhinë – Kauno Žalgiris",
+      "comp": "ECL",
+      "kickoff": "2026-12-10T20:00:00+00:00",
+      "market": "AH",
+      "param": -1.5,
+      "sel": "1",
+      "cote": 3.18,
+      "p": 0.341,
+      "pModele": null,
+      "valeur": 0.084,
+      "profil": "risque",
+      "mise": 1000,
+      "coteRelevee": "2026-12-10T16:06:22+00:00",
+      "referenceRelevee": "2026-12-10T16:06:22+00:00",
+      "raison": "Probabilité 34 % selon les cotes de référence. 1xBet paie 3,18 pour une cote juste de 2,93 : écart de +8,4 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 106478,
+    "net": 6478,
+    "enJeu": 2300,
+    "regles": 38,
+    "gagnes": 26,
+    "roi": 0.08910591471801926
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 106 478 FCFA (départ 100 000), 38 paris réglés dont 26 gagnés, rendement 8,9 %, 2 300 FCFA en jeu. Mis à jour le 10/12/2026 17:51:09.",
+  "candidatsVus": 203
+}
