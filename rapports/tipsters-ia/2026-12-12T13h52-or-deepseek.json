@@ -1,0 +1,38 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "1c8b91a80e13ab20",
+  "duree_s": 1,
+  "tours": 1,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 9
+    }
+  ],
+  "jetons": {
+    "entree": 3029,
+    "sortie": 51,
+    "cacheLu": 0,
+    "cacheEcrit": 0
+  },
+  "erreur": "API 402 : This request requires more credits, or fewer max_tokens. You requested up to 4000 tokens, but can only afford 2606. To increase, visit https://openrouter.ai/settings/credits and add more credits",
+  "bankroll": 94001,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": null,
+  "carnetReecrit": false,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}
