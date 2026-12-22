@@ -1,0 +1,38 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "4f53cda18c2baa0c",
+  "duree_s": 6,
+  "tours": 1,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    }
+  ],
+  "jetons": {
+    "entree": 9476,
+    "sortie": 1055,
+    "cacheLu": 0,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 94001,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "Aucun match disponible dans ce passage (0 match coté par 1xBet) : impossible d'analyser quoi que ce soit, donc aucune sélection. Je respecte la règle 1 (ne jamais parier sur un match non analysé) : abstention totale, bankroll intacte à 94 001 FCFA.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}

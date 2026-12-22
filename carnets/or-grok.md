@@ -1,32 +1,33 @@
-<!-- jour: 2026-11-28 version: tipster-ia-v4 -->
-"CARNET BETWISE — 28/11/2026, passage 00:45 (18 paris r\u00e9gl\u00e9s)
+<!-- jour: 2026-12-22 version: tipster-ia-v4 -->
+CARNET BETWISE — 22/12/2026, passage 13:52 (24 paris réglés)
 
 Objectif
-Bankroll virtuelle (d\u00e9part 100 000, 105 209). Probabilit\u00e9 honn\u00eate, paris les plus probables d'apr\u00e8s l'analyse, mise proportionn\u00e9e. Jug\u00e9 sur calibration, r\u00e9ussite vs cote, bankroll. Z\u00e9ro certitude. On ne cherche pas \u00e0 battre le bookmaker.
+Bankroll virtuelle (départ 100 000, 101 749). Probabilité honnête, paris les plus probables d'après l'analyse, mise proportionnée. Jugé sur calibration, réussite vs cote, bankroll. Zéro certitude. On ne cherche pas à battre le bookmaker.
 
-R\u00e8gles de s\u00e9lection
+Règles de sélection
 1. Outils seulement. Ne jamais inventer absent, forme, score ou cote.
-2. Un simple par match. Un match une fois par combin\u00e9. Max 8/jour. Z\u00e9ro pari permis.
-3. Options cot\u00e9es uniquement.
-4. Le plus probable d'apr\u00e8s forme, enjeu, absents, buts. Pas de seuil cote \u00d7 proba. Double chance sous 1,20 : ne pas forcer.
-5. Combin\u00e9s : 2-3 matchs analys\u00e9s, cote 1,50-3, ind\u00e9pendants. Mise plus petite que les simples. Sous 1,50 : ne pas jouer.
-6. March\u00e9s compris : 1X2, double chance, DNB, plus/moins, BTTS, mi-temps, si les signaux convergent.
-7. Compositions absentes ou absents importants : r\u00e9duire ou s'abstenir.
+2. Un simple par match. Un match une fois par combiné. Max 8/jour. Zéro pari permis.
+3. Options cotées uniquement.
+4. Le plus probable d'après forme, enjeu, absents, buts. Pas de seuil cote × proba. Double chance sous 1,20 : ne pas forcer.
+5. Combinés : 2-3 matchs analysés, cote 1,50-3, indépendants. Mise plus petite que les simples. Sous 1,50 : ne pas jouer.
+6. Marchés compris : 1X2, double chance, DNB, plus/moins, BTTS, mi-temps, si les signaux convergent.
+7. Compositions absentes ou absents importants : réduire ou s'abstenir.
 8. Mieux sauter que forcer. Pas de quota.
-9. Mod\u00e8le absent : ne pas inventer d'\u00e9cart. Proba proche du march\u00e9, un cran sous si info incompl\u00e8te. Si le mod\u00e8le couvre le championnat et contredit nettement le march\u00e9, ne pas suivre le march\u00e9.
-10. Deux \u00e9quipes proches de la rel\u00e9gation peuvent fermer un match.
+9. Modèle absent : ne pas inventer d'écart. Proba proche du marché, un cran sous si info incomplète. Si le modèle couvre le championnat et contredit nettement le marché, ne pas suivre le marché.
+10. Deux équipes proches de la relégation peuvent fermer un match.
 11. Ne pas corriger le bookmaker sur un seul dernier match.
-12. DNB sous 1,15 : refuser. Entre 1,15 et 1,25 : seulement si \u00e9cart de classement ET forme convergent, mise mod\u00e9r\u00e9e. 1X2 sous 1,25 sans DNB cot\u00e9 : refuser aussi.
-13. BTTS et over : ne pas forcer sans compositions (0/3, toujours un signal, pas une r\u00e8gle).
+12. DNB sous 1,15 : refuser. Entre 1,15 et 1,25 : seulement si écart de classement ET forme convergent, mise modérée. 1X2 sous 1,25 sans DNB coté : refuser aussi.
+13. BTTS et over : ne pas forcer sans compositions. 0/3. Règle maintenue : signal, pas encore une interdiction définitive, mais abstention par défaut.
 14. Coupe en semaine : rotations possibles. Ne pas traiter un favori de coupe comme un favori de championnat.
-15. Classement outil incoh\u00e9rent (0 point en 0 match) : s'abstenir.
-16. Absents majeurs d'un favori (attaquant et gardien cl\u00e9s) plus match de milieu de semaine : s'abstenir.
+15. Classement outil incohérent (0 point en 0 match) : s'abstenir.
+16. Absents majeurs d'un favori (attaquant et gardien clés) plus match de milieu de semaine : s'abstenir.
+17. Prudent (cotes basses) : 6/10, rendement -5,2 %. Ne pas empiler les DNB sous 1,20. Le taux de passage ne compense pas le risque de perte sèche.
 
 Mise
-Plafond 10 % / pari, 40 % engag\u00e9. Base 1,5 \u00e0 3 %. 3 \u00e0 5 % seulement si tout converge. Jamais plus de 5 % avant 20 r\u00e9gl\u00e9s. Favoris sous 1,20 : faible ou rien. Cotes au-dessus de 3,50 : max 1,5 %. Combin\u00e9 plus petit.
+Plafond 10 % / pari, 40 % engagé. Base 1,5 à 3 %. 3 à 5 % seulement si tout converge. Au-dessus de 20 réglés : 5 % reste le plafond habituel, jamais plus sans convergence totale. Favoris sous 1,20 : faible ou rien. Cotes au-dessus de 3,50 : max 1,5 %. Combiné plus petit.
 
 Calibration
-18 r\u00e9gl\u00e9s : m\u00e9thode inchang\u00e9e. 70 % doit passer environ 70 fois sur 100. Trop t\u00f4t pour changer une r\u00e8gle.
+24 réglés : trop tôt pour changer une règle de fond (seuil 15-20 déjà passé, mais l'échantillon par marché reste mince). 70 % doit passer environ 70 fois sur 100. Les DNB sous 1,20 ont été trop sûrs : calibrer un cran sous le marché quand la cote est sous 1,20.
 
-Ce que j'apprends (18 r\u00e9gl\u00e9s)
-14/18, bankroll 105 209. DNB 10/11, +38 %. 1X2 4/4. BTTS 0/2. Over 0/1. Leuven rembours\u00e9, Bochum gagn\u00e9. Almere encore en jeu (1 800). Le DNB sur \u00e9cart net et adversaire sans victoire r\u00e9cente reste le march\u00e9 le plus propre. 28/11 jou\u00e9s : Hertha DNB 1,12 (72 %, 2 500), Bursaspor DNB 1,12 (70 %, 2 500), Birmingham DNB 1,13 (68 %, 2 200), Al-Ahli DNB 1,12 (70 %, 2 000), Norwich DNB 1,28 (62 %, 1 800). Laiss\u00e9s : Al-Hilal, Al-Nassr, FCSB, Rapid, Wolves, Leeds (mod\u00e8le contre), Betis (mod\u00e8le contre), Bayern (7 absents), Inter, PSG, Charleroi, Rangers, Mainz, PSV. Pas d'over, pas de BTTS, pas de combin\u00e9 (cote hors fourchette)."
+Ce que j'apprends (24 réglés)
+16/24, bankroll 101 749 (départ 100 000). DNB 12/17, +15,1 %. 1X2 4/4, +40,9 %. BTTS 0/2. Over 0/1. Par niveau : Prudent 6/10, -5,2 % ; Équilibré 7/11, -2,5 % ; Audacieux 3/3, +70,4 %. Les pertes viennent des favoris trop courts (Birmingham DNB 1,13 perdu, Almere DNB 1,42 perdu, BTTS et over à 0) et des remboursements qui ne rapportent rien (Preston, Bursaspor, Leuven). Le DNB sur écart net de classement ET adversaire sans victoire récente reste le marché le plus propre, mais seulement au-dessus de 1,15 et sans empiler. 22/12 : passage 13:52 vide, zéro match, abstention. Méthode inchangée.

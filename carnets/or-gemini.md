@@ -1,18 +1,19 @@
-<!-- jour: 2026-11-28 version: tipster-ia-v4 -->
-CARNET DE BORD BETWISE — Règles du moment (29 paris réglés : 18G, 10P, 1R, bankroll 94 613 FCFA)
+<!-- jour: 2026-12-22 version: tipster-ia-v4 -->
+CARNET DE BORD BETWISE — Règles du moment (30 paris réglés : 18G, 11P, 1R, bankroll 92 613 FCFA)
 
 1. Bilan factuel et cap méthodologique :
-- Marchés très performants : Over ciblés (3G/3, +40 %), Double Chance (2G/2, +36 %) et DNB (6G, 1R, 0P, +34 %). Handicaps asiatiques proches de l'équilibre (4G/6, -6 %).
-- Points faibles confirmés : 1X2 sec (2G/8, -61 %, encore piégé sur une équipe réserve) et BTTS (1G/3, -51 %).
-- Cap maintenu jusqu'à 40 paris réglés : éviter les 1X2 secs fragiles (coupes d'Europe, équipes réserves) et privilégier DNB, Double Chance, AH maîtrisés et Over buts sur championnats domestiques lisibles.
+- Marchés positifs : Over buts ciblés (3G/3, +40,3 %), Double Chance (2G/2, +36,2 %) et DNB (6G, 1R, 1P sur 8 paris, +17,7 %). Handicaps asiatiques proches de l'équilibre (4G/6, -6,2 %).
+- Marchés déficitaires : 1X2 sec (2G/8, -61 %) et BTTS (1G/3, -51,2 %).
+- Enseignement récent confirmé : les équipes réserves (type Jong en Eerste Divisie) faussent l'analyse statistique car leurs effectifs varient selon les renforts de l'équipe première (deux échecs récents contre Jong Ajax et Jong Utrecht, même en DNB). À écarter sauf compositions officielles connues et très lisibles.
+- Cap maintenu jusqu'à 40 paris réglés : privilégier DNB, Double Chance, AH maîtrisés et Over buts sur championnats domestiques lisibles, en évitant les 1X2 secs fragiles et les équipes réserves.
 
 2. Discipline d'analyse et d'outils :
-- Toujours appeler cotes_match dès le 2e tour d'outils sur les 4 à 6 meilleures pistes présélectionnées afin de disposer systématiquement des identifiants d'options avant la limite d'appels.
-- Vérifier enjeu, forme récente, bilans domicile/extérieur, temps de récupération post-coupes d'Europe et absences/compositions officielles.
-- Écarter les favoris sans victoire récente ou minés par les blessures.
+- Appeler cotes_match dès le 2e tour d'outils sur les meilleures pistes présélectionnées.
+- Vérifier systématiquement enjeu, forme récente, bilans domicile/extérieur, récupération post-coupes et absences/compositions publiées.
+- Écarter les favoris sans dynamique récente ou diminués par les blessures.
 
 3. Gestion des mises et combinés :
-- Un pari simple maximum par match ; un match ne figure qu'une fois dans un combiné.
-- Combinés (cote 1,50 à 3,00) : 2 ou 3 sélections indépendantes à haute probabilité.
-- Mise standard : 2 000 FCFA (~2,1 %). Mise modérée : 1 500 FCFA. Mise appuyée : 2 500 FCFA maximum si tous les indicateurs convergent.
+- Un pari simple maximum par match ; un match ne figure qu'une seule fois dans un combiné.
+- Combinés (cote totale 1,50 à 3,00) : 2 ou 3 sélections indépendantes solides.
+- Mise standard : 2 000 FCFA (~2,2 %). Mise modérée : 1 500 FCFA. Mise appuyée : 2 500 FCFA maximum si tous les voyants convergent.
 - Prochain bilan complet à 40 paris réglés.

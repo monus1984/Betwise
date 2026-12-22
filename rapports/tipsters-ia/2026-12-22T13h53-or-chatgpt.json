@@ -1,0 +1,38 @@
+{
+  "profil": "or-chatgpt",
+  "nom": "ChatGPT",
+  "modele": "openai/gpt-6.2-sol",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "4f53cda18c2baa0c",
+  "duree_s": 9,
+  "tours": 2,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    }
+  ],
+  "jetons": {
+    "entree": 14548,
+    "sortie": 555,
+    "cacheLu": 8259,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 103185,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "La liste confirme qu’aucun match n’est disponible dans ce passage. Aucun simple ni combiné ; 0 FCFA engagé.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}
