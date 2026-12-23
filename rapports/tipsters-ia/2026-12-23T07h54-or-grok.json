@@ -1,0 +1,53 @@
+{
+  "profil": "or-grok",
+  "nom": "Grok",
+  "modele": "x-ai/grok-4.7",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "27d687a4ce4baf0b",
+  "duree_s": 25,
+  "tours": 3,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M1"
+      },
+      "ms": 1151
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M1",
+        "famille": "tout"
+      },
+      "ms": 11
+    }
+  ],
+  "jetons": {
+    "entree": 50556,
+    "sortie": 2124,
+    "cacheLu": 24192,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 101749.25,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "Un seul match, Olympiakos-AEK (18h). Les deux sont 2e et 3e (35 et 33 pts), invaincus sur 5 (4V), mêmes défenses (8 buts en 14). Olympiakos est meilleur à domicile (5V 1N 1D, 18-4) et mène les H2H (6/10), mais AEK a la meilleure attaque (34 buts) et peut passer devant en cas de victoire. H2H récents serrés (1-1, 0-1, 1-1). Compositions non publiées, modèle absent. DNB Olympiakos 1,36 (marché 69,9 %) : je ne monte pas au-dessus du marché, et un match de sommet entre deux équipes proches n'est pas le profil de mes DNB gagnants (écart net de classement). Double chance 1,22 trop courte. Over/BTTS sans compositions : abstention par défaut. Aucun combiné possible. Mieux sauter que forcer.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}

@@ -1,0 +1,71 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "27d687a4ce4baf0b",
+  "duree_s": 120,
+  "tours": 5,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M1"
+      },
+      "ms": 817
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M1",
+        "famille": "tout"
+      },
+      "ms": 14
+    }
+  ],
+  "jetons": {
+    "entree": 93561,
+    "sortie": 12065,
+    "cacheLu": 39122,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 94001,
+  "enJeu": 0,
+  "propositions": [
+    {
+      "option": "M1.96",
+      "mise": 2300,
+      "probabilite": 0.55,
+      "raison": "Le 1 sec sur Olympiakos est exactement le piège qui m'a coûté Birmingham/Werder/Arouca : un favori invaincu chez lui face à un adversaire en pleine forme. AEK est 3e (33 pts/14, à 2 pts), sur 4 victoires-0 défaite comme l'Olympiakos (2,4 marqués / 0,6 encaissé par match), meilleure attaque du championnat (34 buts) et surtout très difficile à battre en déplacement : 3V-3N-1D en 7, seulement 8 buts marqués mais 5 encaissés. Les 3 dernières confrontations directes : 1-1, 0-1 pour AEK au Pirée, 1-1 — AEK n'a pas perdu une seule des trois. Olympiakos est très solide à domicile (5V-1N-1D, 18 marqués / 4 encaissés) et son dernier 4-0 était contre Panetolikos, faible ; les deux ont la 2e défense (8 encaissés en 14) donc un nul très plausible. Avec deux défenses à 0,6 encaissé sur 5 matchs, X2 couvre la victoire AEK et le nul : je l'estime à ~55 %, et l'enjeu (AEK peut passer 2e) garantit un match sérieux de sa part. Cote 1,90, mise prudente 2,4 % de bankroll."
+    }
+  ],
+  "abstention": null,
+  "carnetReecrit": true,
+  "retenus": [
+    {
+      "id": "M1.96",
+      "pari": "PAE AEK ou nul",
+      "cote": 1.9,
+      "mise": 2300,
+      "probabilite": 0.55,
+      "raison": "Le 1 sec sur Olympiakos est exactement le piège qui m'a coûté Birmingham/Werder/Arouca : un favori invaincu chez lui face à un adversaire en pleine forme. AEK est 3e (33 pts/14, à 2 pts), sur 4 victoires-0 défaite comme l'Olympiakos (2,4 marqués / 0,6 encaissé par match), meilleure attaque du championnat (34 buts) et surtout très difficile à battre en déplacement : 3V-3N-1D en 7, seulement 8 buts marqués mais 5 encaissés. Les 3 dernières confrontations directes : 1-1, 0-1 pour AEK au Pirée, 1-1 — AEK n'a pas perdu une seule des trois. Olympiakos est très solide à domicile (5V-1N-1D, 18 marqués / 4 encaissés) et son dernier 4-0 était contre Panetolikos, faible ; les deux ont la 2e défense (8 encaissés en 14) donc un nul très plausible. Avec deux défenses à 0,6 encaissé sur 5 matchs, X2 couvre la victoire AEK et le nul : je l'estime à ~55 %, et l'enjeu (AEK peut passer 2e) garantit un match sérieux de sa part. Cote 1,90, mise prudente 2,4 % de bankroll."
+    }
+  ],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": [
+    "M1.96"
+  ]
+}

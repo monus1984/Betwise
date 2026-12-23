@@ -1,0 +1,79 @@
+{
+  "profil": "or-chatgpt",
+  "nom": "ChatGPT",
+  "modele": "openai/gpt-6.2-sol",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "27d687a4ce4baf0b",
+  "duree_s": 16,
+  "tours": 3,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M1"
+      },
+      "ms": 665
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M1",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M1",
+        "famille": "buts"
+      },
+      "ms": 2
+    }
+  ],
+  "jetons": {
+    "entree": 31126,
+    "sortie": 903,
+    "cacheLu": 14624,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 103185,
+  "enJeu": 0,
+  "propositions": [
+    {
+      "option": "M1.219",
+      "mise": 550,
+      "probabilite": 0.74,
+      "raison": "Moins de 3,5 buts à 1,28 (relevé 04 h 09). Les deux équipes n’ont encaissé que 8 buts chacune en 14 journées ; l’Olympiakos en a concédé 4 en 7 réceptions et l’AEK 5 en 7 déplacements. Les trois dernières confrontations listées ont produit au plus deux buts, un appoint plutôt qu’une base de prévision. Je relève modérément le repère sans marge de 71,2 % : l’AEK a la meilleure attaque du championnat et l’Olympiakos vient de gagner 4–0. Les compositions ne sont pas encore publiées et le modèle BETWISE ne fournit pas d’estimation."
+    }
+  ],
+  "abstention": null,
+  "carnetReecrit": true,
+  "retenus": [
+    {
+      "id": "M1.219",
+      "pari": "Moins de 3,5 buts",
+      "cote": 1.28,
+      "mise": 600,
+      "probabilite": 0.74,
+      "raison": "Moins de 3,5 buts à 1,28 (relevé 04 h 09). Les deux équipes n’ont encaissé que 8 buts chacune en 14 journées ; l’Olympiakos en a concédé 4 en 7 réceptions et l’AEK 5 en 7 déplacements. Les trois dernières confrontations listées ont produit au plus deux buts, un appoint plutôt qu’une base de prévision. Je relève modérément le repère sans marge de 71,2 % : l’AEK a la meilleure attaque du championnat et l’Olympiakos vient de gagner 4–0. Les compositions ne sont pas encore publiées et le modèle BETWISE ne fournit pas d’estimation."
+    }
+  ],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": [
+    "M1.219"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "profil": "or-gemini",
+  "nom": "Gemini",
+  "modele": "google/gemini-4-carbon",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "27d687a4ce4baf0b",
+  "duree_s": 63,
+  "tours": 2,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M1"
+      },
+      "ms": 1244
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M1"
+      },
+      "ms": 10
+    }
+  ],
+  "jetons": {
+    "entree": 37263,
+    "sortie": 970,
+    "cacheLu": 10321,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 92612.85,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "Un seul match à la carte aujourd'hui : le choc au sommet de Super League grecque entre l'Olympiakos (2e, 35 pts) et l'AEK Athènes (3e, 33 pts). Les deux clubs affichent exactement la même dynamique (4 victoires et 0 défaite sur les 5 derniers matchs, 0,6 but encaissé/match) et la co-2e meilleure défense du championnat (8 buts concédés en 14 journées). De plus, l'AEK possède la meilleure attaque (34 buts), n'a perdu qu'un seul de ses 7 déplacements (3V, 3N, 1D) et est resté invaincu lors des 3 dernières confrontations directes (1-1, 0-1, 1-1). Sans compositions publiées à 07h52, ni le résultat ni la ligne de buts (tiraillée entre deux attaques prolifiques et deux défenses imperméables dans les chocs récents) n'offrent d'avantage clair. Je préfère m'abstenir plutôt que de forcer un pari sur cette unique affiche très indécise.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}
