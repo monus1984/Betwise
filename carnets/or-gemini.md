@@ -1,4 +1,4 @@
-<!-- jour: 2026-12-23 version: tipster-ia-v4 -->
+<!-- jour: 2026-12-24 version: tipster-ia-v4 -->
 CARNET DE BORD BETWISE — Règles du moment (30 paris réglés : 18G, 11P, 1R, bankroll 92 613 FCFA)
 
 1. Bilan factuel et cap méthodologique :
@@ -8,8 +8,8 @@ CARNET DE BORD BETWISE — Règles du moment (30 paris réglés : 18G, 11P, 1R, 
 - Cap maintenu jusqu'à 40 paris réglés : privilégier DNB, Double Chance, AH maîtrisés et Over buts sur championnats domestiques lisibles, en évitant les 1X2 secs fragiles, les chocs indécis au sommet et les équipes réserves. Savoir passer son tour les jours creux où aucune affiche ne se dégage clairement.
 
 2. Discipline d'analyse et d'outils :
-- Appeler cotes_match rapidement sur les pistes présélectionnées.
-- Vérifier systématiquement enjeu, forme récente, bilans domicile/extérieur, confrontations directes, récupération post-coupes et absences/compositions publiées.
+- Appeler cotes_match sur les pistes présélectionnées.
+- Vérifier systématiquement enjeu, forme récente, bilans domicile/extérieur, confrontations directes, récupération post-coupes et absences ou compositions publiées.
 - Écarter les favoris sans dynamique récente, diminués par les blessures ou opposés à un rival direct aussi solide.
 
 3. Gestion des mises et combinés :

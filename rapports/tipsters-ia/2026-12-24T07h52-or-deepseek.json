@@ -1,0 +1,38 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "4f53cda18c2baa0c",
+  "duree_s": 15,
+  "tours": 1,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    }
+  ],
+  "jetons": {
+    "entree": 9819,
+    "sortie": 1651,
+    "cacheLu": 0,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 96071,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "Aucun match dans ce passage (liste des matchs du jour vide, donc aucune cote 1xBet disponible). Ma règle n°1 interdit de parier sur un match non analysé : je ne peux ni vérifier forme, absents, H2H ni enjeu sur quoi que ce soit. Journée gelée côté paris, je préserve la bankroll à 96 071 FCFA.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}
