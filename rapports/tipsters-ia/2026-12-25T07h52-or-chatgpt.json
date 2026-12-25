@@ -1,0 +1,38 @@
+{
+  "profil": "or-chatgpt",
+  "nom": "ChatGPT",
+  "modele": "openai/gpt-6.2-sol",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "4f53cda18c2baa0c",
+  "duree_s": 9,
+  "tours": 2,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    }
+  ],
+  "jetons": {
+    "entree": 14894,
+    "sortie": 568,
+    "cacheLu": 8438,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 103353,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "Le programme du matin ne contient aucun match. Aucun simple ni combiné : 0 FCFA engagés.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}

@@ -1,0 +1,38 @@
+{
+  "profil": "or-deepseek",
+  "nom": "DeepSeek",
+  "modele": "deepseek/deepseek-v4.1-flash-1017",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "4f53cda18c2baa0c",
+  "duree_s": 8,
+  "tours": 1,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    }
+  ],
+  "jetons": {
+    "entree": 9739,
+    "sortie": 1172,
+    "cacheLu": 0,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 96071,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "La liste des matchs du passage est vide (0 match) : aucun match coté par 1xBet, donc aucune analyse possible. Sans analyse (classement, forme, absents, H2H, cotes), je ne mets rien. Journée du 25 décembre, championnats en trêve : aucune raison de forcer un pari. Bankroll intacte à 96 071 FCFA, 0 F engagé.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}

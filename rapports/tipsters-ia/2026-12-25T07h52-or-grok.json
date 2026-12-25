@@ -1,0 +1,38 @@
+{
+  "profil": "or-grok",
+  "nom": "Grok",
+  "modele": "x-ai/grok-4.7",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "4f53cda18c2baa0c",
+  "duree_s": 14,
+  "tours": 1,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 0
+    }
+  ],
+  "jetons": {
+    "entree": 13395,
+    "sortie": 1381,
+    "cacheLu": 5376,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 101749.25,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": "Passage du matin du 25/12/2026 : matchs_a_venir renvoie une liste vide. Aucun match à analyser, donc aucun pari. L'historique (24 réglés, bankroll 101 749) ne justifie pas de changer une règle.",
+  "carnetReecrit": true,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}

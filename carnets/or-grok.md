@@ -1,5 +1,5 @@
-<!-- jour: 2026-12-24 version: tipster-ia-v4 -->
-CARNET BETWISE — 24/12/2026, passage 07:52 (24 paris réglés)
+<!-- jour: 2026-12-25 version: tipster-ia-v4 -->
+CARNET BETWISE — 25/12/2026, passage 07:52 (24 paris réglés)
 
 Objectif
 Bankroll virtuelle (départ 100 000, 101 749). Probabilité honnête, paris les plus probables d'après l'analyse, mise proportionnée. Jugé sur calibration, réussite vs cote, bankroll. Zéro certitude. On ne cherche pas à battre le bookmaker.
@@ -31,4 +31,4 @@ Calibration
 24 réglés : trop tôt pour changer une règle de fond. L'échantillon par marché reste mince. 70 % doit passer environ 70 fois sur 100. Les DNB sous 1,20 ont été trop sûrs : calibrer un cran sous le marché quand la cote est sous 1,20.
 
 Ce que j'apprends (24 réglés)
-16/24, bankroll 101 749 (départ 100 000). DNB 12/17, +15,1 %. 1X2 4/4, +40,9 %. BTTS 0/2. Over 0/1. Par niveau : Prudent 6/10, -5,2 % ; Équilibré 7/11, -2,5 % ; Audacieux 3/3, +70,4 %. Les pertes viennent des favoris trop courts (Birmingham DNB 1,13 perdu, Almere DNB 1,42 perdu, BTTS et over à 0) et des remboursements qui ne rapportent rien (Preston, Bursaspor, Leuven). Le DNB sur écart net de classement ET adversaire sans victoire récente reste le marché le plus propre, mais seulement au-dessus de 1,15 et sans empiler. 22/12 et 23/12 : abstention (passage vide, puis Olympiakos-AEK trop fermé). 24/12 matin : passage vide, aucun match, abstention. Méthode inchangée.
+16/24, bankroll 101 749 (départ 100 000). DNB 12/17, +15,1 %. 1X2 4/4, +40,9 %. BTTS 0/2. Over 0/1. Par niveau : Prudent 6/10, -5,2 % ; Équilibré 7/11, -2,5 % ; Audacieux 3/3, +70,4 %. Les pertes viennent des favoris trop courts (Birmingham DNB 1,13 perdu, Almere DNB 1,42 perdu, BTTS et over à 0) et des remboursements qui ne rapportent rien (Preston, Bursaspor, Leuven). Le DNB sur écart net de classement ET adversaire sans victoire récente reste le marché le plus propre, mais seulement au-dessus de 1,15 et sans empiler. 22/12, 23/12 et 24/12 : abstention (passages vides ou match trop fermé). 25/12 matin : passage vide, aucun match, abstention. Méthode inchangée.

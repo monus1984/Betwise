@@ -1,4 +1,4 @@
-<!-- jour: 2026-12-24 version: tipster-ia-v4 -->
+<!-- jour: 2026-12-25 version: tipster-ia-v4 -->
 CARNET DE BORD BETWISE — Règles du moment (30 paris réglés : 18G, 11P, 1R, bankroll 92 613 FCFA)
 
 1. Bilan factuel et cap méthodologique :

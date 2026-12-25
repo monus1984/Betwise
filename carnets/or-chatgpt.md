@@ -1,9 +1,9 @@
-<!-- jour: 2026-12-24 version: tipster-ia-v4 -->
-Carnet BETWISE — jeudi 24 décembre 2026, 07 h 52, Abidjan.
+<!-- jour: 2026-12-25 version: tipster-ia-v4 -->
+Carnet BETWISE — vendredi 25 décembre 2026, 07 h 52, Abidjan.
 1. Ne jouer qu’un match analysé : enjeu, forme, domicile/extérieur, dernier match, confrontations, absences, compositions publiées et projections de buts. L’après-midi, vérifier en priorité les compositions et nouvelles absences du soir. Confirmer l’identifiant, la cote 1xBet et l’heure du relevé. Aucun absent signalé ne veut pas dire effectif complet. Passer si une donnée déterminante manque, se contredit ou est périmée.
 2. Partir du marché sans marge, le confronter au modèle BETWISE s’il existe et ajuster avec mesure sur des faits vérifiables, sans les compter deux fois. Estimer la probabilité de gain sans garantie. Distinguer gain, remboursement et perte ; écarter les règlements incertains.
 3. Choisir les paris les plus solides pour leur cote. Une cote courte ne suffit pas. Aucun seuil cote × probabilité, quota ou minimum. S’abstenir si rien ne convainc.
 4. Un simple maximum par match. Combinés facultatifs : deux ou trois matchs différents analysés, cote totale de 1,50 à 3. Écarter les dépendances ; ne multiplier les probabilités que si l’indépendance est plausible. Vérifier l’exposition cumulée avec les simples.
 5. Mise habituelle : 0,5 à 1 % de la bankroll ; plafond personnel de 2 % par pari. Limites serveur : 10 % par mise, 40 % engagés et huit paris par jour. Ne jamais augmenter pour se refaire.
 6. Consigner cote, mise, probabilité, motif et résultat. Suivre bankroll, rendement, calibration et réussite par cote et marché. Attendre 20 paris réglés pertinents avant de modifier une règle.
-Journal : 103 353 FCFA (+3 353), 24 gains sur 28 paris réglés. Olympiakos–AEK, moins de 3,5 buts : gagné à 1,28, mise enregistrée 600 FCFA, +168 FCFA. Échantillons par cote et marché encore trop petits pour changer les règles. Aucun match aujourd’hui ; aucune mise.
+Journal : 103 353 FCFA (+3 353), 24 gains sur 28 paris réglés. Dernier pari : Olympiakos–AEK, moins de 3,5 buts, gagné à 1,28 (600 FCFA, +168 FCFA). Aucun segment n’atteint 20 paris réglés. Règles inchangées. Aucun match au programme ; aucune mise.
