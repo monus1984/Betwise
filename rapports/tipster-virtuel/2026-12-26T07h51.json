@@ -1,0 +1,57 @@
+{
+  "quand": "2026-12-26T07:51:15.166Z",
+  "essai": false,
+  "jour": "2026-12-26",
+  "matchs": 37,
+  "avecCotes": 36,
+  "candidats": 3585,
+  "selectionsSansCote1xBet": 3723,
+  "relevesTropEloignes": 1008,
+  "dejaAujourdhui": 0,
+  "choix": [
+    {
+      "match": "Tottenham Hotspur FC – AFC Bournemouth",
+      "comp": "PL",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "market": "DNB",
+      "param": null,
+      "sel": "2",
+      "cote": 2.37,
+      "p": 0.41,
+      "pModele": 0.594,
+      "valeur": 0.059,
+      "profil": "risque",
+      "mise": 1200,
+      "coteRelevee": "2026-12-26T06:00:37+00:00",
+      "referenceRelevee": "2026-12-26T06:00:37+00:00",
+      "raison": "Probabilité 41 % selon les cotes de référence, 59 % selon le modèle. 1xBet paie 2,37 pour une cote juste de 2,24 : écart de +5,9 %."
+    },
+    {
+      "match": "Ipswich Town FC – Brentford FC",
+      "comp": "PL",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "market": "AH",
+      "param": -1.5,
+      "sel": "2",
+      "cote": 2.82,
+      "p": 0.362,
+      "pModele": 0.425,
+      "valeur": 0.055,
+      "profil": "risque",
+      "mise": 800,
+      "coteRelevee": "2026-12-26T06:00:37+00:00",
+      "referenceRelevee": "2026-12-26T06:00:37+00:00",
+      "raison": "Probabilité 36 % selon les cotes de référence, 43 % selon le modèle. 1xBet paie 2,82 pour une cote juste de 2,67 : écart de +5,5 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 109750,
+    "net": 9750,
+    "enJeu": 2000,
+    "regles": 40,
+    "gagnes": 28,
+    "roi": 0.13
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 109 750 FCFA (départ 100 000), 40 paris réglés dont 28 gagnés, rendement 13,0 %, 2 000 FCFA en jeu. Mis à jour le 26/12/2026 07:51:15.",
+  "candidatsVus": 203
+}
