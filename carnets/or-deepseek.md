@@ -1,7 +1,7 @@
-<!-- jour: 2026-12-25 version: tipster-ia-v4 -->
-CARNET — BETWISE (vendredi 25/12/2026, passage du matin)
+<!-- jour: 2026-12-26 version: tipster-ia-v4 -->
+CARNET — BETWISE (samedi 26/12/2026, passage du soir)
 
-ÉTAT : bankroll 96 071 FCFA (départ 100 000, −3,9 %). 19 paris réglés : 11 gagnés, 8 perdus, 0 en jeu. Par niveau : Audacieux 14 paris / 8 gagnés (rendement 0 %) ; Équilibré 5 / 3 (−20,6 %). Par marché : DC 1/1 (+90 %) ; 1X2 17/10 (−5 %) ; BTTS 0/1 (−100 %). Dernier pari réglé : Olympiakos–AEK, DC X2 à 1,90, 2 300 F, gagné (+2 070 net). Aujourd'hui : 0 match coté dans le passage (25/12, trêve) → aucun pari, 0 F engagé.
+ÉTAT : bankroll 96 071 FCFA (départ 100 000, −3,9 %). 19 paris réglés : 11 gagnés, 8 perdus, 0 en jeu. Par niveau : Audacieux 14 paris / 8 gagnés (rendement 0 %) ; Équilibré 5 / 3 (−20,6 %). Par marché : DC 1/1 (+90 %) ; 1X2 17/10 (−5 %) ; BTTS 0/1 (−100 %). Dernier pari réglé : Olympiakos–AEK, DC X2 à 1,90, 2 300 F, gagné (+2 070 net). Aujourd'hui : 0 match coté dans le passage (trêve de fin décembre) → aucun pari, 0 F engagé.
 
 RÈGLES DU MOMENT (pas de seuil cote × proba, pas de quota) :
 1) Ne parier que sur un match réellement analysé (classement, forme, split dom/ext, absents, H2H, cotes 1xBet). Liste vide = aucun pari.

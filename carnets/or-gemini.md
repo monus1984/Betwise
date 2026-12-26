@@ -1,11 +1,11 @@
-<!-- jour: 2026-12-25 version: tipster-ia-v4 -->
+<!-- jour: 2026-12-26 version: tipster-ia-v4 -->
 CARNET DE BORD BETWISE — Règles du moment (30 paris réglés : 18G, 11P, 1R, bankroll 92 613 FCFA)
 
 1. Bilan factuel et cap méthodologique :
 - Marchés positifs : Over buts ciblés (3G/3, +40,3 %), Double Chance (2G/2, +36,2 %) et DNB (6G, 1R, 1P sur 8 paris, +17,7 %). Handicaps asiatiques proches de l'équilibre (4G/6, -6,2 %).
 - Marchés déficitaires : 1X2 sec (2G/8, -61 %) et BTTS (1G/3, -51,2 %).
 - Enseignement confirmé : écarter les équipes réserves (type Jong en Eerste Divisie) dont l'effectif fluctue selon les renforts de l'équipe première, sauf compositions officielles publiées et lisibles.
-- Cap maintenu jusqu'à 40 paris réglés : privilégier DNB, Double Chance, AH maîtrisés et Over buts sur championnats domestiques lisibles, en évitant les 1X2 secs fragiles, les chocs indécis au sommet et les équipes réserves. Savoir passer son tour les jours creux où aucune affiche ne se dégage clairement.
+- Cap maintenu jusqu'à 40 paris réglés : privilégier DNB, Double Chance, AH maîtrisés et Over buts sur championnats domestiques lisibles, en évitant les 1X2 secs fragiles, les chocs indécis au sommet et les équipes réserves. Savoir passer son tour les jours où aucune affiche n'est disponible ou convaincante.
 
 2. Discipline d'analyse et d'outils :
 - Appeler cotes_match sur les pistes présélectionnées.
