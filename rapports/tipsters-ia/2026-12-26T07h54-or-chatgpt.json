@@ -1,0 +1,224 @@
+{
+  "profil": "or-chatgpt",
+  "nom": "ChatGPT",
+  "modele": "openai/gpt-6.2-sol",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "211a425aeccb4b5c",
+  "duree_s": 36,
+  "tours": 4,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 4
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M3"
+      },
+      "ms": 1327
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M12"
+      },
+      "ms": 1133
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M16"
+      },
+      "ms": 784
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M19"
+      },
+      "ms": 946
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M23"
+      },
+      "ms": 752
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M24"
+      },
+      "ms": 759
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M39"
+      },
+      "ms": 1107
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M40"
+      },
+      "ms": 764
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M41"
+      },
+      "ms": 1094
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M10"
+      },
+      "ms": 1267
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M3",
+        "famille": "buts"
+      },
+      "ms": 3
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M19",
+        "famille": "buts"
+      },
+      "ms": 2
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M40",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M41",
+        "famille": "resultat"
+      },
+      "ms": 5
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M10",
+        "famille": "resultat"
+      },
+      "ms": 6
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M32"
+      },
+      "ms": 788
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M26"
+      },
+      "ms": 797
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M43"
+      },
+      "ms": 854
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M35"
+      },
+      "ms": 702
+    }
+  ],
+  "jetons": {
+    "entree": 85721,
+    "sortie": 1493,
+    "cacheLu": 37666,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 103353,
+  "enJeu": 0,
+  "propositions": [
+    {
+      "option": "M19.231",
+      "mise": 950,
+      "probabilite": 0.82,
+      "raison": "Celtic marque au moins deux buts à 1,22 (relevé 06 h 00). Le Celtic a marqué 25 buts en neuf réceptions et vient d’en inscrire trois à Aberdeen. Motherwell en a encaissé 17 en neuf déplacements. Le marché projette 3,13 buts pour le Celtic et donne 81,9 % à cette ligne. Je reste à 82 % : pas de modèle BETWISE ni de compositions publiées pour affiner."
+    },
+    {
+      "option": "M40.2",
+      "mise": 850,
+      "probabilite": 0.78,
+      "raison": "Victoire des Rangers à 1,27 (relevé 06 h 00). Le leader reste sur cinq victoires, dont un 4–1 contre Hearts, et a gagné six de ses neuf déplacements sans défaite. Kilmarnock a encaissé 22 buts et perdu cinq fois en neuf réceptions. Je relève légèrement le repère sans marge de 76,4 % : les trois nuls des Rangers à l’extérieur et les trois victoires récentes de Kilmarnock invitent à la prudence."
+    },
+    {
+      "option": "M41.2",
+      "mise": 750,
+      "probabilite": 0.67,
+      "raison": "Victoire de l’Union Saint-Gilloise à 1,53 (relevé 06 h 00). Le leader a gagné ses sept déplacements, avec 20 buts marqués et quatre encaissés. Le marché lui projette 2,12 buts contre 0,91. Je remonte modérément son repère sans marge de 64,3 % : le Standard n’a perdu que deux de ses huit réceptions et l’Union sort d’un nul contre Bruges."
+    }
+  ],
+  "abstention": "Trois simples, sans combiné ni obligation de remplir le quota. À Ipswich, les quatre nuls de Brentford en sept déplacements et les absences signalées, dont celle de Kelleher, me font attendre les compositions. À Huddersfield et à Luton, les nombreuses absences signalées et la possibilité de rotation à trois jours du prochain match m’incitent aussi à patienter.",
+  "carnetReecrit": true,
+  "retenus": [
+    {
+      "id": "M19.231",
+      "pari": "Celtic : plus de 1,5 buts",
+      "cote": 1.22,
+      "mise": 1000,
+      "probabilite": 0.82,
+      "raison": "Celtic marque au moins deux buts à 1,22 (relevé 06 h 00). Le Celtic a marqué 25 buts en neuf réceptions et vient d’en inscrire trois à Aberdeen. Motherwell en a encaissé 17 en neuf déplacements. Le marché projette 3,13 buts pour le Celtic et donne 81,9 % à cette ligne. Je reste à 82 % : pas de modèle BETWISE ni de compositions publiées pour affiner."
+    },
+    {
+      "id": "M40.2",
+      "pari": "Rangers",
+      "cote": 1.27,
+      "mise": 900,
+      "probabilite": 0.78,
+      "raison": "Victoire des Rangers à 1,27 (relevé 06 h 00). Le leader reste sur cinq victoires, dont un 4–1 contre Hearts, et a gagné six de ses neuf déplacements sans défaite. Kilmarnock a encaissé 22 buts et perdu cinq fois en neuf réceptions. Je relève légèrement le repère sans marge de 76,4 % : les trois nuls des Rangers à l’extérieur et les trois victoires récentes de Kilmarnock invitent à la prudence."
+    },
+    {
+      "id": "M41.2",
+      "pari": "Union St. Gilloise",
+      "cote": 1.53,
+      "mise": 800,
+      "probabilite": 0.67,
+      "raison": "Victoire de l’Union Saint-Gilloise à 1,53 (relevé 06 h 00). Le leader a gagné ses sept déplacements, avec 20 buts marqués et quatre encaissés. Le marché lui projette 2,12 buts contre 0,91. Je remonte modérément son repère sans marge de 64,3 % : le Standard n’a perdu que deux de ses huit réceptions et l’Union sort d’un nul contre Bruges."
+    }
+  ],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": [
+    "M19.231",
+    "M40.2",
+    "M41.2"
+  ]
+}

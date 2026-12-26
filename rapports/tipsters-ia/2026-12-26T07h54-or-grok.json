@@ -1,0 +1,387 @@
+{
+  "profil": "or-grok",
+  "nom": "Grok",
+  "modele": "x-ai/grok-4.7",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "211a425aeccb4b5c",
+  "duree_s": 101,
+  "tours": 6,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 1
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 3
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M3"
+      },
+      "ms": 844
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M16"
+      },
+      "ms": 713
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M23"
+      },
+      "ms": 752
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M24"
+      },
+      "ms": 701
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M12"
+      },
+      "ms": 534
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M40"
+      },
+      "ms": 425
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M41"
+      },
+      "ms": 402
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M39"
+      },
+      "ms": 517
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M10"
+      },
+      "ms": 678
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M19"
+      },
+      "ms": 1158
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M28"
+      },
+      "ms": 709
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M31"
+      },
+      "ms": 442
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M33"
+      },
+      "ms": 758
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M11"
+      },
+      "ms": 738
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M35"
+      },
+      "ms": 413
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M40",
+        "famille": "resultat"
+      },
+      "ms": 3
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M41",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M3",
+        "famille": "resultat"
+      },
+      "ms": 3
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M25"
+      },
+      "ms": 816
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M26"
+      },
+      "ms": 783
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M8"
+      },
+      "ms": 756
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M13"
+      },
+      "ms": 753
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M30"
+      },
+      "ms": 766
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M2"
+      },
+      "ms": 415
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M11",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M31",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M19",
+        "famille": "resultat"
+      },
+      "ms": 3
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M10",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M37"
+      },
+      "ms": 454
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M14"
+      },
+      "ms": 431
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M17"
+      },
+      "ms": 760
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M5"
+      },
+      "ms": 414
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M26",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M13",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M2",
+        "famille": "resultat"
+      },
+      "ms": 5
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M41",
+        "famille": "buts"
+      },
+      "ms": 3
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M11",
+        "famille": "buts"
+      },
+      "ms": 3
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M5",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M37",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M16",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M23",
+        "famille": "resultat"
+      },
+      "ms": 4
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "match": "M12",
+        "famille": "resultat"
+      },
+      "ms": 3
+    }
+  ],
+  "jetons": {
+    "entree": 420675,
+    "sortie": 5882,
+    "cacheLu": 273024,
+    "cacheEcrit": 0
+  },
+  "erreur": null,
+  "bankroll": 101749.25,
+  "enJeu": 0,
+  "propositions": [
+    {
+      "option": "M11.117",
+      "mise": 2500,
+      "probabilite": 0.64,
+      "raison": "West Brom est 3e, 42 points en 22, montée, à 3 points du leader, meilleure défense (20 buts encaissés). Lincoln est 19e, 21 points, seulement 2 points hors de la relégation, domicile faible (2V 4N 5D, 19 buts encaissés). Forme : West Brom 3V 1D sur 5 (1,5 but, 0,9 encaissé), 6V 2N 3D à l'extérieur ; Lincoln 1V 1D sur 5 (1,0 but, 1,7 encaissé). Un seul absent signalé, C. Townsend. Marché : victoire West Brom 49,1 %, DNB 1,40 à 67,7 %. Je reste à 64 % : compositions non publiées, les deux rejouent mardi, et le dernier match de West Brom est un nul 1-1 contre Cardiff. Rien n'est certain."
+    },
+    {
+      "option": "M31.112",
+      "mise": 2000,
+      "probabilite": 0.68,
+      "raison": "QPR est 11e, 32 points, à 2 points des barrages, domicile correct (5V 4N 2D, 20 buts, 11 encaissés). Bristol City est 22e, relégable, 19 points, 0 victoire et 5 défaites sur 5 (0,9 but, 1,9 encaissé), dernier match 1-4 à domicile contre Cardiff. H2H : 4 victoires QPR, 4 nuls, 2 Bristol sur 10. Un absent de chaque côté (L. Tolaj, A. Mbengue). Marché : victoire QPR 59,4 %, DNB 1,22 à 76,6 %. Je reste à 68 % : QPR n'a qu'1 victoire sur 5 et compositions non publiées, donc un cran sous le marché. Le nul rembourse."
+    }
+  ],
+  "abstention": "Les autres favoris nets ne passent pas le filtre. Rangers DNB 1,04, Celtic 1X2 1,19, Brugge DNB 1,10, Huddersfield DNB 1,04 et Luton DNB 1,03 sont sous 1,15 ou sous 1,25 sans DNB jouable. Union DNB 1,18 est trop court pour un match \\u00e0 l'ext\\u00e9rieur sans compositions. Oxford DNB 1,28 : Plymouth n'est pas rel\\u00e9gable et a 4 victoires \\u00e0 l'ext\\u00e9rieur. Mansfield DNB 1,48 : Mansfield lui-m\\u00eame est sans victoire sur 5. Middlesbrough DNB 1,54 : Sheffield Utd est 10e, solide \\u00e0 domicile. Wolves DNB 1,17 trop court, et H2H 0 victoire en 4. Brighton : le mod\\u00e8le (48,4 %) est sous le march\\u00e9 (53,7 %), et 6 absents de chaque c\\u00f4t\\u00e9. Brentford : Callum Wilson absent et d\\u00e9faite 1-4 au dernier match. BTTS et over : abstention par d\\u00e9faut, 0/3, compositions absentes. Corners et cartons hors analyse.",
+  "carnetReecrit": true,
+  "retenus": [
+    {
+      "id": "M11.117",
+      "pari": "West Brom (remboursé si nul)",
+      "cote": 1.4,
+      "mise": 2500,
+      "probabilite": 0.64,
+      "raison": "West Brom est 3e, 42 points en 22, montée, à 3 points du leader, meilleure défense (20 buts encaissés). Lincoln est 19e, 21 points, seulement 2 points hors de la relégation, domicile faible (2V 4N 5D, 19 buts encaissés). Forme : West Brom 3V 1D sur 5 (1,5 but, 0,9 encaissé), 6V 2N 3D à l'extérieur ; Lincoln 1V 1D sur 5 (1,0 but, 1,7 encaissé). Un seul absent signalé, C. Townsend. Marché : victoire West Brom 49,1 %, DNB 1,40 à 67,7 %. Je reste à 64 % : compositions non publiées, les deux rejouent mardi, et le dernier match de West Brom est un nul 1-1 contre Cardiff. Rien n'est certain."
+    },
+    {
+      "id": "M31.112",
+      "pari": "QPR (remboursé si nul)",
+      "cote": 1.22,
+      "mise": 2000,
+      "probabilite": 0.68,
+      "raison": "QPR est 11e, 32 points, à 2 points des barrages, domicile correct (5V 4N 2D, 20 buts, 11 encaissés). Bristol City est 22e, relégable, 19 points, 0 victoire et 5 défaites sur 5 (0,9 but, 1,9 encaissé), dernier match 1-4 à domicile contre Cardiff. H2H : 4 victoires QPR, 4 nuls, 2 Bristol sur 10. Un absent de chaque côté (L. Tolaj, A. Mbengue). Marché : victoire QPR 59,4 %, DNB 1,22 à 76,6 %. Je reste à 68 % : QPR n'a qu'1 victoire sur 5 et compositions non publiées, donc un cran sous le marché. Le nul rembourse."
+    }
+  ],
+  "combinesRetenus": [],
+  "rejets": [
+    {
+      "option": "combiné M11.117 + M31.112",
+      "motif": "sélection déjà jouée en simple : elle compterait deux fois"
+    }
+  ],
+  "enregistres": [
+    "M11.117",
+    "M31.112"
+  ]
+}

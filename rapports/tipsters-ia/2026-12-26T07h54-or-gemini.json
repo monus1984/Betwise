@@ -1,0 +1,303 @@
+{
+  "profil": "or-gemini",
+  "nom": "Gemini",
+  "modele": "google/gemini-4-carbon",
+  "promptVersion": "tipster-ia-v4",
+  "essai": false,
+  "dossier": "211a425aeccb4b5c",
+  "duree_s": 76,
+  "tours": 6,
+  "outils": [
+    {
+      "outil": "mon_historique",
+      "entree": {},
+      "ms": 0
+    },
+    {
+      "outil": "matchs_a_venir",
+      "entree": {},
+      "ms": 4
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M3"
+      },
+      "ms": 618
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M10"
+      },
+      "ms": 452
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M11"
+      },
+      "ms": 770
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M12"
+      },
+      "ms": 410
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M16"
+      },
+      "ms": 429
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M23"
+      },
+      "ms": 451
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M24"
+      },
+      "ms": 437
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M28"
+      },
+      "ms": 385
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M31"
+      },
+      "ms": 425
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M33"
+      },
+      "ms": 388
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M2"
+      },
+      "ms": 847
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M5"
+      },
+      "ms": 802
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M18"
+      },
+      "ms": 717
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M19"
+      },
+      "ms": 715
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M26"
+      },
+      "ms": 807
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M30"
+      },
+      "ms": 1024
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M35"
+      },
+      "ms": 794
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M39"
+      },
+      "ms": 767
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M40"
+      },
+      "ms": 726
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M41"
+      },
+      "ms": 700
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M37"
+      },
+      "ms": 416
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M38"
+      },
+      "ms": 747
+    },
+    {
+      "outil": "analyser_match",
+      "entree": {
+        "match": "M43"
+      },
+      "ms": 478
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M11"
+      },
+      "ms": 10
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M19"
+      },
+      "ms": 11
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M28"
+      },
+      "ms": 12
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M40"
+      },
+      "ms": 13
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M41"
+      },
+      "ms": 11
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M16"
+      },
+      "ms": 12
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M2"
+      },
+      "ms": 10
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M3"
+      },
+      "ms": 9
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M5"
+      },
+      "ms": 9
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M23"
+      },
+      "ms": 10
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M26"
+      },
+      "ms": 12
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M38"
+      },
+      "ms": 11
+    },
+    {
+      "outil": "cotes_match",
+      "entree": {
+        "famille": "tout",
+        "match": "M31"
+      },
+      "ms": 11
+    }
+  ],
+  "jetons": {
+    "entree": 476102,
+    "sortie": 1210,
+    "cacheLu": 211940,
+    "cacheEcrit": 0
+  },
+  "erreur": "API 402 : This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.",
+  "bankroll": 92612.85,
+  "enJeu": 0,
+  "propositions": [],
+  "abstention": null,
+  "carnetReecrit": false,
+  "retenus": [],
+  "combinesRetenus": [],
+  "rejets": [],
+  "enregistres": []
+}
