@@ -1,9 +1,8 @@
 name: Tipster virtuel (Claude)
 
 on:
-  schedule:
-    # après l'import des cotes 1xBet (07:10 UTC) ; chaque passage regarde les matchs des 8 heures suivantes
-    - cron: "50 7,13,17 * * *"
+  # Horloge : tâche betwise-horloge-tipster de la base (07:50, 13:50, 17:50 UTC). L'horloge de GitHub, en double et en retard,
+  # est retirée le 27/12 : elle ajoutait deux passages payants par jour.
   workflow_dispatch:
     inputs:
       essai:

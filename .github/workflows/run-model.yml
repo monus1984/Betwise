@@ -40,3 +40,10 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      # Prévient l'administrateur dans l'app si aucun coup du jour n'est sorti alors qu'il y a des matchs, même quand une étape a échoué
+      - if: ${{ always() }}
+        run: npx tsx scripts/veille-coups.ts
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BETWISE_ADMIN_ID: a20c0945-ce54-4902-a842-bb50cfea6450

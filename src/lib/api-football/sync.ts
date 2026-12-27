@@ -241,6 +241,20 @@ export async function applyFixtures(db: Db, fixtures: AfFixture[]) {
   return { updated, finished };
 }
 
+/**
+ * Rattrapage des scores (27/12) : l'import normal ne relit que les trois derniers jours. Après une panne plus longue
+ * (compte suspendu du 11 au 21/12), des matchs joués restaient « à venir ». On les redemande par identifiant, 20 par requête.
+ */
+export async function rattraperScores(db: Db, api: Pick<ApiFootball, "byIds">, maintenant = Date.now()): Promise<{ demandes: number; termines: number }> {
+  const { data, error } = await db.from("matches").select("af_fixture_id").in("statut", ["programme", "en_cours"]).not("af_fixture_id", "is", null)
+    .lt("kickoff_at", new Date(maintenant - 4 * 3600000).toISOString()).gte("kickoff_at", new Date(maintenant - 45 * 86400000).toISOString()).order("kickoff_at").limit(400);
+  if (error) throw error;
+  const ids = [...new Set((data ?? []).map((m) => m.af_fixture_id!))];
+  let termines = 0;
+  for (let i = 0; i < ids.length; i += 20) termines += (await applyFixtures(db, await api.byIds(ids.slice(i, i + 20)))).finished;
+  return { demandes: ids.length, termines };
+}
+
 export type MatchDetails = {
   corners?: [number, number]; jaunes?: [number, number]; rouges?: [number, number]; tirs?: [number, number]; cadres?: [number, number];
   /** Fautes et hors-jeu par équipe : relevés depuis le 19/11/2026 (absents des matchs détaillés avant). */

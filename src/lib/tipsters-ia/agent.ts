@@ -20,6 +20,8 @@ export type Profil = {
 
 const MAX_TOURS = 14;
 const MAX_SORTIE = 4000;
+/** Jetons d'entrée au-delà desquels l'analyse s'arrête et la décision est demandée (27/12 : un seul passage en avait relu 476 000). */
+export const PLAFOND_ENTREE = 90_000;
 
 export async function lancerAgent(p: Profil, systeme: string, consigne: string, outils: readonly Outil[], executer: (nom: string, entree: Record<string, unknown>) => Promise<unknown>): Promise<Resultat> {
   return p.fournisseur === "anthropic" ? agentAnthropic(p, systeme, consigne, outils, executer) : agentOpenAI(p, systeme, consigne, outils, executer);
@@ -32,7 +34,7 @@ async function agentAnthropic(p: Profil, systeme: string, consigne: string, outi
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: consigne }];
   const r: Resultat = { decision: null, modele: p.modele, tours: 0, traces: [], jetons: { entree: 0, sortie: 0, cacheLu: 0, cacheEcrit: 0 } };
   for (const max = p.maxTours ?? MAX_TOURS; r.tours < max; r.tours++) {
-    const derniers = r.tours === max - 1;
+    const derniers = r.tours === max - 1 || r.jetons.entree + r.jetons.cacheLu >= PLAFOND_ENTREE;
     const res = await client.messages.create({
       model: p.modele, max_tokens: MAX_SORTIE,
       system: [{ type: "text", text: systeme, cache_control: { type: "ephemeral" } }],
@@ -70,10 +72,13 @@ async function agentOpenAI(p: Profil, systeme: string, consigne: string, outils:
   const messages: MsgOA[] = [{ role: "system", content: systeme }, { role: "user", content: consigne }];
   const r: Resultat = { decision: null, modele: p.modele, tours: 0, traces: [], jetons: { entree: 0, sortie: 0, cacheLu: 0, cacheEcrit: 0 } };
   const seuleDecision = tools.filter((t) => t.function.name === "decision");
+  let fin0: number | null = null; // tour où la décision a été demandée
   for (const max = p.maxTours ?? MAX_TOURS; r.tours < max; r.tours++) {
     // Les deux derniers tours, seul l'outil decision est proposé : certains modèles (DeepSeek, 23/11) ignorent tool_choice
-    const derniers = r.tours >= max - 2;
-    if (r.tours === max - 2) messages.push({ role: "user", content: "Fin de l'analyse : rends maintenant ta décision avec l'outil decision (tu peux ne rien jouer)." });
+    if (fin0 === null && (r.tours >= max - 2 || r.jetons.entree >= PLAFOND_ENTREE)) fin0 = r.tours;
+    if (fin0 !== null && r.tours > fin0 + 1) break; // deux demandes de décision au plus : au-delà, on ne paie plus
+    const derniers = fin0 !== null;
+    if (r.tours === fin0) messages.push({ role: "user", content: "Fin de l'analyse : rends maintenant ta décision avec l'outil decision (tu peux ne rien jouer)." });
     const res = await fetch(`${p.baseUrl}/chat/completions`, {
       method: "POST", headers: { Authorization: `Bearer ${p.cle}`, "Content-Type": "application/json" },
       body: JSON.stringify({ model: p.modele, messages, tools: derniers ? seuleDecision : tools, max_tokens: MAX_SORTIE, ...(derniers ? { tool_choice: { type: "function", function: { name: "decision" } } } : {}) }),

@@ -9,7 +9,6 @@ import { loadSignals, pickLabel, probOfSignal, familleOf, type Signal } from "..
 import { loadRecit } from "../matches/recit";
 import { probOf } from "../probs/grid";
 import { getExtras } from "../api-football/extras";
-import { categorieFromOdds, CAT_LABEL } from "../coach/categories";
 import { COMPETITIONS } from "../competitions";
 import type { Option } from "./validation";
 
@@ -99,12 +98,13 @@ export async function executerOutil(db: Db, d: Dossier, nom: string, input: Reco
     case "cotes_match": {
       const m = parRef(input.match); if (!m) return { erreur: "match inconnu dans ce passage" };
       const fam = String(input.famille ?? "tout"), sg = d.signals.get(m.id);
-      return (d.parMatch.get(m.id) ?? []).filter((o) => fam === "tout" || familleOf(o.market) === fam).map((o) => {
+      // Une ligne de texte par option (27/12) : en objets, 13 matchs demandés en « tout » relisaient plus de 100 000 jetons à chaque tour
+      const lignes = (d.parMatch.get(m.id) ?? []).filter((o) => fam === "tout" || familleOf(o.market) === fam).map((o) => {
         const p = sg ? probOfSignal(sg, o.market, o.param, o.sel) : null;
         const pm = sg?.model ? pct(probOf(sg.model.grid, o.market, o.param, o.sel)) : null;
-        const niveau = categorieFromOdds(o.cote);
-        return { id: o.id, pari: o.label, cote: o.cote, niveau: niveau ? CAT_LABEL[niveau] : "sous 1,10", proba_marche_pct: p === null ? null : pct(p), proba_modele_pct: pm, releve: heure(o.releveAt) };
+        return `${o.id} | ${o.label} | ${o.cote} | ${p === null ? "-" : pct(p)} | ${pm ?? "-"}`;
       });
+      return { format: "id | pari | cote 1xBet | probabilité du marché en % | probabilité du modèle en %", releve: heure(d.parMatch.get(m.id)?.[0]?.releveAt ?? m.kickoff), options: lignes.join("\n") };
     }
     case "mon_historique":
       return historique();

@@ -127,6 +127,7 @@ Conventions : l'équipe à gauche du score est à domicile, celle à droite à l
 Combiné « Assurance » (Betclic) : insurance vaut true ; un ticket au statut « Assuré » a été remboursé (status void), sa cote barrée n'est pas la cote totale : total_odds est la cote d'origine (non barrée… c'est-à-dire la plus haute, ex. 10,03 et non 6,59).
 Marchés d'une seule équipe ou à écart : recopie le libellé du marché en entier, équipe comprise (« Total de buts (t. rég) - Sierra Leone », « Écart de buts (t. rég) »), et tout le choix (« Madagascar ne perd pas ou perd de 1 but exactement »).
 1xBet : chaque sélection tient sur une seule ligne sous le match (« Handicap 2 (-1) », « Total Plus de (1.5) », « Total Individuel 2 Plus de (0.5) », « Les deux équipes vont marquer - Oui », « V2 », « 12 ») : recopie cette ligne entière dans pick_text, sans la traduire ni la raccourcir. L'horodatage du ticket (placed_at) est la date écrite en haut après « à partir de » (« 17.11.2026 (13:12) ») ; les dates à droite de chaque match sont des coups d'envoi (kickoff).
+Betclic, « MYCOMBI » : plusieurs conditions du même match reliées par un trait, avec UNE seule cote à droite du mot MYCOMBI et un seul match dessous. C'est UNE sélection : pick_text = tous les choix en gras, dans l'ordre, séparés par « / » (« - de 2,5 / - de 1,5 ») ; market_text = les libellés écrits sous chaque choix, dans le même ordre, séparés par « / » (« Total de buts (t. rég) - Modène / 2ème mi-temps (seule) - Nombre total de buts - Modène ») ; odds = la cote du MYCOMBI. Garde le signe « - » ou « + » de chaque choix et le nom de l'équipe à la fin de chaque libellé.
 Betclic, paris sur un joueur : la ligne en gras est le choix (« Bruno Fernandes », « E. Haaland / R. Højlund »), la ligne en dessous le marché (« Joueur ou son remplaçant décisif (tps rég.) », « Double chance buteur (remplaçants inclus - t. rég) ») : pick_text reçoit le choix, market_text le marché, recopiés en entier.
 Ne saute aucune ligne d'un ticket, même si le marché t'est inconnu : recopie-la telle quelle, elle sera gardée et réglée à la main.
 Pour un combiné, une ligne par sélection, dans l'ordre affiché. Si le ticket est replié (pas de détail des lignes), selections est vide et is_collapsed vaut true.
@@ -521,6 +522,14 @@ export function normalizePick(marketText: string, pickText: string, home: string
     if (g && Number(g[1]) >= 1 && Number(g[1]) <= 90) return { market_code: "GB", market_param: Number(g[1]), selection: non || /\b(non|no|pas de|aucun)\b/.test(p) ? "Non" : "Oui", label_pick: pickText, ok: true }; }
   // Marchés d'une mi-temps : « Ghana – 1ère mi-temps », « +0,5 but en 1ère mi-temps », « Nul à la mi-temps », « 2e mi-temps : Italie »
   if (/mi[- ]?temps|\b(mt|ht)\b/.test(all)) {
+    // Betclic (27/12) : « 2ème mi-temps (seule) - Nombre total de buts - Modène » / « - de 1,5 » = buts de Modène dans cette mi-temps.
+    // Lu « nombre de buts du match » pour un « + de », et pas lu du tout pour un « - de » (le signe était effacé comme un tiret).
+    { const b = m.match(/mi[- ]?temps.*?\b(?:nombre|total)\b[^–—-]*\bbuts?\b[^–—-]*(?:\s[–—-]\s*(.+))?$/), o = b ? ouLine(p) : null;
+      if (b && o) {
+        const pr = /\b(2e|2ème|2eme|2nde|seconde|deuxième)\b/.test(m) ? "H2_" : "HT_", eq = b[1]?.trim(), ts = eq ? side(eq) : null;
+        if (eq && !ts) return { market_code: `${pr}OU`, market_param: o.line, selection: pickText, label_pick: pickText, ok: false, reason: `Buts d’une équipe à la mi-temps : « ${eq} » n’est pas reconnue.` };
+        return { market_code: ts ? `${pr}TT${ts}` : `${pr}OU`, market_param: o.line, selection: o.dir, label_pick: pickText, ok: true };
+      } }
     const h2 = /\b(2e|2ème|2eme|2nde|seconde|deuxième)\b/.test(all);
     const pre = h2 ? "H2_" : "HT_";
     const q = p.replace(/(1(ère|ere|re)|première|premiere|2(e|ème|eme|nde)|seconde|deuxième)?\s*mi[- ]?temps|\b(mt|ht)\b|\b(à la|a la|en|de la|résultat)\b/g, " ").replace(/[:–—-]/g, " ").replace(/\s+/g, " ").trim();
@@ -740,7 +749,7 @@ const ABBR: Record<string, string> = {
   "betis séville": "Real Betis", "betis seville": "Real Betis", séville: "Sevilla", seville: "Sevilla", "fc séville": "Sevilla", rome: "Roma", "as rome": "Roma",
   "aek athènes": "AEK Athens", "aek athenes": "AEK Athens", "olympiakos le pirée": "Olympiacos", "lisbonne": "Sporting CP", "sporting lisbonne": "Sporting CP", "benfica lisbonne": "Benfica",
   "atletico madrid": "Atlético Madrid", "atl madrid": "Atlético Madrid", "atl. madrid": "Atlético Madrid", "real sociedad": "Real Sociedad", "étoile rouge de belgrade": "Crvena Zvezda", "etoile rouge": "Crvena Zvezda",
-  copenhague: "FC København", "fc copenhague": "FC København", bologne: "Bologna", "fc bologne": "Bologna", gênes: "Genoa", genes: "Genoa", florence: "Fiorentina", "dynamo kiev": "Dynamo Kyiv", "chakhtar donetsk": "Shakhtar Donetsk",
+  copenhague: "FC København", "fc copenhague": "FC København", bologne: "Bologna", "fc bologne": "Bologna", gênes: "Genoa", genes: "Genoa", modène: "Modena", modene: "Modena", palerme: "Palermo", florence: "Fiorentina", "dynamo kiev": "Dynamo Kyiv", "chakhtar donetsk": "Shakhtar Donetsk",
   // Abréviations et fautes vues sur les captures du 26/11
   "uni craiova": "Universitatea Craiova", "u craiova": "Universitatea Craiova", dinzagreb: "Dinamo Zagreb", "din zagreb": "Dinamo Zagreb", "d zagreb": "Dinamo Zagreb", "hbeer sheva": "Hapoel Beer Sheva", "h beer sheva": "Hapoel Beer Sheva",
   lyon: "Olympique Lyonnais", "ol lyon": "Olympique Lyonnais", "union sg": "Union St. Gilloise", usg: "Union St. Gilloise", "union saint-gilloise": "Union St. Gilloise", "union gilloise": "Union St. Gilloise",

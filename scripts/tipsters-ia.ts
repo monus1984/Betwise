@@ -18,6 +18,8 @@ import { lancerAgent } from "../src/lib/tipsters-ia/agent";
 import { profilsActifs, PROMPT_VERSION, SYSTEME, type ProfilComplet } from "../src/lib/tipsters-ia/profils";
 import { GARDE_FOUS, cleSel, valider } from "../src/lib/tipsters-ia/validation";
 import { horizonHeures } from "../src/lib/tipsters-ia/horizon";
+import { ESSAIS_PAR_JOUR, limiter, RESERVE_OPENROUTER, soldeOpenRouter } from "../src/lib/tipsters-ia/economie";
+import { alerterAdmin } from "../src/lib/alerte";
 
 const ESSAI = process.argv.includes("--essai");
 const FORCER_CARNET = process.argv.includes("--carnet");
@@ -99,6 +101,18 @@ async function passage(p: ProfilComplet, d: Dossier, empreinte: string) {
   if (apresMidi && !ecrireCarnet && !FORCER_PASSAGE) {
     return { profil: p.id, nom: p.nom, modele: p.modele, promptVersion: PROMPT_VERSION, essai: ESSAI, dossier: empreinte, saute: `déjà passé aujourd'hui (${duJour.length} pari(s)) : pas d'appel (économie)`, tours: 0, jetons: null, retenus: [], combinesRetenus: [], rejets: [], enregistres: [] };
   }
+  // Sans match, aucune question à poser : pas d'appel, et le passage ne compte pas comme celui du jour (27/12 : jours sans match payés)
+  if (!d.matchs.length && !FORCER_CARNET) {
+    return { profil: p.id, nom: p.nom, modele: p.modele, promptVersion: PROMPT_VERSION, essai: ESSAI, dossier: empreinte, saute: "aucun match dans ce passage : pas d'appel (économie)", tours: 0, jetons: null, retenus: [], combinesRetenus: [], rejets: [], enregistres: [] };
+  }
+  // Un tipster qui échoue ne réessaie pas à chaque passage : deux analyses payées par jour au plus
+  const fEssais = `${CARNETS}/essais.json`;
+  const lus = existsSync(fEssais) ? JSON.parse(readFileSync(fEssais, "utf8")) as { jour: string; n: Record<string, number> } : null;
+  const essais = lus?.jour === jour ? lus : { jour, n: {} as Record<string, number> };
+  if ((essais.n[p.id] ?? 0) >= ESSAIS_PAR_JOUR && !FORCER_PASSAGE) {
+    return { profil: p.id, nom: p.nom, modele: p.modele, promptVersion: PROMPT_VERSION, essai: ESSAI, dossier: empreinte, saute: `${ESSAIS_PAR_JOUR} analyses déjà faites aujourd'hui : pas d'appel (économie)`, tours: 0, jetons: null, retenus: [], combinesRetenus: [], rejets: [], enregistres: [] };
+  }
+  if (!ESSAI) { essais.n[p.id] = (essais.n[p.id] ?? 0) + 1; mkdirSync(CARNETS, { recursive: true }); writeFileSync(fEssais, JSON.stringify(essais)); }
   const profil = apresMidi ? { ...p, maxTours: Math.min(p.maxTours ?? 14, 6) } : p;
   const consigne = [
     `Passage du ${new Date().toLocaleString("fr-FR", { timeZone: "Africa/Abidjan", dateStyle: "full", timeStyle: "short" })} (heure d'Abidjan).`,
@@ -114,7 +128,7 @@ async function passage(p: ProfilComplet, d: Dossier, empreinte: string) {
 
   const debut = Date.now();
   const r = d.matchs.length || ecrireCarnet
-    ? await lancerAgent(profil, SYSTEME, consigne, OUTILS, (nom, entree) => executerOutil(db as never, d, nom, entree, historique))
+    ? await lancerAgent(profil, SYSTEME, consigne, OUTILS, limiter((nom, entree) => executerOutil(db as never, d, nom, entree, historique)))
     : { decision: { paris: [], abstention: "aucun match avec cote 1xBet dans ce passage" }, modele: p.modele, tours: 0, traces: [], jetons: { entree: 0, sortie: 0, cacheLu: 0, cacheEcrit: 0 } };
   const simplesJoues = new Set([...duJour, ...paris.filter((b) => b.statut === "en_cours")].filter((b) => b.bet_selections.length === 1)
     .flatMap((b) => b.bet_selections.map((x) => cleSel({ matchId: x.match_id ?? "", market: x.market_code, param: x.market_param === null ? null : Number(x.market_param), sel: x.selection }))));
@@ -174,7 +188,17 @@ async function main() {
   const d = await construireDossier(db as never, horizonHeures());
   const empreinte = createHash("sha256").update(JSON.stringify([...d.options.values()].map((o) => [o.id, o.matchId, o.market, o.param, o.sel, o.cote, o.releveAt]))).digest("hex").slice(0, 16);
   console.log(`Dossier ${empreinte} : ${d.matchs.length} match(s), ${d.options.size} option(s) 1xBet. Tipsters actifs : ${profils.map((p) => `${p.nom} (${p.modele})`).join(", ")}.`);
-  const res = await Promise.allSettled(profils.map((p) => passage(p, d, empreinte)));
+  // Réserve de crédit : les tipsters s'arrêtent avant d'épuiser OpenRouter, pour garder la lecture des tickets et le Coach
+  const cleOR = process.env.OPENROUTER_API_KEY, solde = cleOR && d.matchs.length ? await soldeOpenRouter(cleOR) : null;
+  if (solde !== null) console.log(`Crédit OpenRouter : ${solde.toFixed(2)} $ (réserve pour les tickets : ${RESERVE_OPENROUTER} $).`);
+  const enReserve = solde !== null && solde < RESERVE_OPENROUTER;
+  if (enReserve && !ESSAI) await alerterAdmin(db, ADMIN_ID, `credit-openrouter:${jourAbidjan()}`, "⚠️ Crédit OpenRouter bas", `Il reste ${Math.max(0, solde!).toFixed(2).replace(".", ",")} $. Les tipsters IA sont en pause pour garder la lecture de tes tickets.`, "/sources");
+  // L'un après l'autre (27/12) : lancés ensemble, ils se réservaient mutuellement le crédit et OpenRouter les refusait tous
+  const res: PromiseSettledResult<Awaited<ReturnType<typeof passage>>>[] = [];
+  for (const p of profils) {
+    const auReserve = enReserve && p.baseUrl?.includes("openrouter");
+    res.push(...await Promise.allSettled([auReserve ? Promise.reject(new Error(`crédit OpenRouter sous la réserve de ${RESERVE_OPENROUTER} $ : pas d'appel`)) : passage(p, d, empreinte)]));
+  }
   const stamp = new Date().toISOString().slice(0, 16).replace(":", "h");
   mkdirSync("rapports/tipsters-ia", { recursive: true });
   let echecs = 0;

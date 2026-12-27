@@ -7,7 +7,7 @@
 import "dotenv/config";
 import { createAdminClient } from "../src/lib/supabase/admin";
 import { ApiFootball } from "../src/lib/api-football/client";
-import { AF_COMPETITIONS, AF_LINKED, AF_STANDINGS, fillDetails, syncStandings, linkAfFixtures, syncAfCompetition, syncAfOdds } from "../src/lib/api-football/sync";
+import { AF_COMPETITIONS, AF_LINKED, AF_STANDINGS, fillDetails, syncStandings, linkAfFixtures, syncAfCompetition, syncAfOdds, rattraperScores } from "../src/lib/api-football/sync";
 import { syncBookmakerOdds } from "../src/lib/api-football/bookmakers";
 
 async function main() {
@@ -41,6 +41,9 @@ async function main() {
   }
   // Classements (une requête par compétition)
   { let n = 0; for (const code of Object.keys(AF_STANDINGS)) { try { n += (await syncStandings(db, api, code)).rows; } catch (e) { console.error(`[${code}] classement :`, e instanceof Error ? e.message : e); } } console.log(`Classements : ${n} lignes`); }
+  // Scores restés en attente après une panne de plus de trois jours
+  try { const r = await rattraperScores(db, api); if (r.demandes) console.log(`Scores rattrapés : ${r.termines} match(s) terminés sur ${r.demandes} en attente`); }
+  catch (e) { console.error("Rattrapage des scores :", e instanceof Error ? e.message : e); }
   // Détail des matchs terminés (corners, cartons, tirs, buteurs, issue), par lots de 20
   try { let n = 0; for (let i = 0; i < 5; i++) { const r = await fillDetails(db, api); n += r.filled; if (r.filled < 20) break; } if (n) console.log(`Détail complété : ${n} match(s)`); }
   catch (e) { console.error("Détail des matchs :", e instanceof Error ? e.message : e); }
