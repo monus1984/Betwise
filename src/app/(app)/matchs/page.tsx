@@ -153,6 +153,8 @@ export default async function MatchsPage({ searchParams }: { searchParams: Promi
       <LiveRefresh active={rows.some((r) => r.statut === "en_cours" || (r.statut === "programme" && Math.abs(Date.parse(r.kickoff_at) - Date.now()) < 15 * 60000))} />
       <PageHeader ajout aide="matchs" title="Matchs" subtitle="Sur chaque match, l’issue la plus probable d’après les cotes de référence ; en bleu, d’après le modèle quand il n’y a pas de cote." />
 
+      <Link href="/sports" className="mb-3 flex min-h-11 items-center justify-between rounded-xl border border-line bg-surface px-3 text-[13.5px] font-semibold text-brand">Basket, hockey, volley, rugby et autres sports<span aria-hidden>›</span></Link>
+
       {/* Recherche d'équipe, de compétition ou de pays */}
       <form action="/matchs" className="mb-3 flex gap-2" role="search">
         <input name="q" defaultValue={recherche} placeholder="Équipe, championnat ou pays" aria-label="Rechercher un match" enterKeyHint="search"

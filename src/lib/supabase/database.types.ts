@@ -1742,8 +1742,87 @@ export type Database = {
           },
         ]
       }
+      sport_rencontres: {
+        Row: {
+          id: string
+          sport: string
+          api_id: number
+          ligue: string
+          pays: string | null
+          kickoff_at: string
+          home: string
+          away: string
+          statut: string
+          score_home: number | null
+          score_away: number | null
+          p_home: number | null
+          nb_bookmakers: number | null
+          ecart: number | null
+          cote_home: number | null
+          cote_away: number | null
+          cote_de: string | null
+          cotes_at: string | null
+          cotes_lues_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          sport: string
+          api_id: number
+          ligue: string
+          pays?: string | null
+          kickoff_at: string
+          home: string
+          away: string
+          statut?: string
+          score_home?: number | null
+          score_away?: number | null
+          p_home?: number | null
+          nb_bookmakers?: number | null
+          ecart?: number | null
+          cote_home?: number | null
+          cote_away?: number | null
+          cote_de?: string | null
+          cotes_at?: string | null
+          cotes_lues_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          sport?: string
+          api_id?: number
+          ligue?: string
+          pays?: string | null
+          kickoff_at?: string
+          home?: string
+          away?: string
+          statut?: string
+          score_home?: number | null
+          score_away?: number | null
+          p_home?: number | null
+          nb_bookmakers?: number | null
+          ecart?: number | null
+          cote_home?: number | null
+          cote_away?: number | null
+          cote_de?: string | null
+          cotes_at?: string | null
+          cotes_lues_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
+      sport_bilan: {
+        Row: {
+          sport: string | null
+          n: number | null
+          annonce: number | null
+          reel: number | null
+          brier: number | null
+        }
+        Relationships: []
+      }
       source_proof: {
         Row: {
           source_id: string | null

@@ -64,10 +64,12 @@ TABLES = {
     "messages": "id:uuid= conversation_id:uuid role:text contenu:text? fonctions:jsonb? tokens_in:int4? tokens_out:int4? created_at:timestamptz=",
     "feedback": "id:uuid= user_id:uuid? ecran:text? message:text created_at:timestamptz=",
     "tts_usage": "user_id:uuid jour:date= n:int4=",
+    "sport_rencontres": "id:uuid= sport:text api_id:int4 ligue:text pays:text? kickoff_at:timestamptz home:text away:text statut:text= score_home:int2? score_away:int2? p_home:numeric? nb_bookmakers:int2? ecart:numeric? cote_home:numeric? cote_away:numeric? cote_de:text? cotes_at:timestamptz? cotes_lues_at:timestamptz? updated_at:timestamptz=",
     "bet_versions": "id:uuid= bet_id:uuid selection_id:uuid? changes:jsonb changed_by:uuid? changed_at:timestamptz=",
 }
 
 VIEWS = {
+    "sport_bilan": "sport:text? n:int8? annonce:numeric? reel:numeric? brier:numeric?",
     "source_proof": "source_id:uuid? prouves:int8? prouves_regles:int8? prouves_gagnes:int8? prouves_avec_cote:int8? prouves_unites:numeric? attendu:numeric? apres_coup:int8? apres_coup_regles:int8? apres_coup_gagnes:int8? dernier_prono:timestamptz?",
     "source_proof_by_market": "source_id:uuid? market_code:text? regles:int8? gagnes:int8? avec_cote:int8? unites:numeric?",
     "source_trend": "source_id:uuid? nb_declares:int8? nb_verifies:int8? nb_regles:int8? nb_gagnes:int8? nb_perdus:int8? unites_nettes:numeric? nb_avec_cote:int8? prudent_regles:int8? prudent_gagnes:int8? moyen_regles:int8? moyen_gagnes:int8? risque_regles:int8? risque_gagnes:int8? dernier_prono:timestamptz?",

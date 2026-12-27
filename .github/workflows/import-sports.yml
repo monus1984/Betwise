@@ -1,0 +1,34 @@
+name: Autres sports (calendrier, scores, cotes)
+
+on:
+  # Horloge : tâche betwise-horloge-sports de la base (06:20 et 15:20 UTC)
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai : rien n'est écrit, 2 cotes par sport"
+        type: boolean
+        default: false
+
+concurrency:
+  group: import-sports
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/import-sports.ts ${{ inputs.essai && '--essai' || '' }}
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
