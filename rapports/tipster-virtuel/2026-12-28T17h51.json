@@ -1,0 +1,40 @@
+{
+  "quand": "2026-12-28T17:51:21.447Z",
+  "essai": false,
+  "jour": "2026-12-28",
+  "matchs": 2,
+  "avecCotes": 2,
+  "candidats": 187,
+  "selectionsSansCote1xBet": 219,
+  "relevesTropEloignes": 0,
+  "dejaAujourdhui": 0,
+  "choix": [
+    {
+      "match": "FC Porto – Nacional",
+      "comp": "PT1",
+      "kickoff": "2026-12-28T20:45:00+00:00",
+      "market": "TT1",
+      "param": 2.5,
+      "sel": "Plus",
+      "cote": 1.63,
+      "p": 0.638,
+      "pModele": null,
+      "valeur": 0.04,
+      "profil": "risque",
+      "mise": 1700,
+      "coteRelevee": "2026-12-28T16:01:16+00:00",
+      "referenceRelevee": "2026-12-28T17:41:23.276+00:00",
+      "raison": "Probabilité 64 % selon les cotes de référence. 1xBet paie 1,63 pour une cote juste de 1,57 : écart de +4 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 107750,
+    "net": 7750,
+    "enJeu": 1700,
+    "regles": 42,
+    "gagnes": 28,
+    "roi": 0.10064935064935066
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 107 750 FCFA (départ 100 000), 42 paris réglés dont 28 gagnés, rendement 10,1 %, 1 700 FCFA en jeu. Mis à jour le 28/12/2026 17:51:21.",
+  "candidatsVus": 203
+}
