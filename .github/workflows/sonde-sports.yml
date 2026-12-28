@@ -1,0 +1,28 @@
+name: Voir la page Autres sports
+on:
+  push:
+    branches: [diag-sports]
+permissions:
+  contents: write
+jobs:
+  voir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright-core install --with-deps chromium
+      - run: |
+          B=https://betwise-iota.vercel.app
+          for f in $(curl -sL $B/login $B/connexion $B/ | grep -oE '/_next/static/[^"\\ ]+\.js' | sort -u); do curl -s "$B$f"; done > /tmp/js.txt
+          K=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+' /tmp/js.txt | head -1); echo "::add-mask::$K"; [ -n "$K" ] && echo "@@ cle publique trouvee" || { echo "@@ cle publique absente"; exit 1; }
+          export NEXT_PUBLIC_SUPABASE_ANON_KEY="$K"
+          npx next build >/dev/null && (npx next start -p 3000 >/tmp/n.log 2>&1 &) && sleep 6
+          npx tsx scripts/voir-sports.ts
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git checkout --orphan diag-captures && git rm -rqf --cached . && git add -f captures && git commit -qm captures && git push -f origin diag-captures
