@@ -12,5 +12,5 @@ const L: LigneSport[] = [
 ];
 export default function ApercuSports() {
   if (process.env.NODE_ENV === "production") notFound();
-  return <div className="mx-auto max-w-xl px-4 pb-24 pt-5"><p className="mb-3 rounded-lg bg-surface-2 px-3 py-1.5 text-center text-[11px] text-ink-muted">Planche de contrôle, données fictives</p><ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface shadow-card">{L.map((m) => <CarteSport key={m.id} m={m} />)}</ul></div>;
+  return <div className="mx-auto max-w-xl px-4 pb-24 pt-5"><p className="mb-3 rounded-lg bg-surface-2 px-3 py-1.5 text-center text-[11px] text-ink-muted">Planche de contrôle, données fictives</p><ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface shadow-card">{L.map((m) => <CarteSport key={m.id} m={m} commence={m.statut !== "programme"} />)}</ul></div>;
 }

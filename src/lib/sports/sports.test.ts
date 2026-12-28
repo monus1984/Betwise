@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aLire, consensus, lireRencontre, phraseBilan, solidite, statutDe } from "./index";
+import { aLire, bilanDe, consensus, estOpportunite, favoriDe, favoriPasse, parJour, lireRencontre, phraseBilan, solidite, statutDe } from "./index";
 
 const bk = (name: string, h: string, a: string) => ({ name, bets: [{ name: "3Way Result", values: [] }, { name: "Home/Away", values: [{ value: "Home", odd: h }, { value: "Away", odd: a }] }] });
 
@@ -33,5 +33,20 @@ describe("autres sports", () => {
     expect(phraseBilan(undefined).texte).toContain("aucun match vérifié");
     expect(phraseBilan({ sport: "nfl", n: 40, annonce: 0.7, reel: 0.65 })).toMatchObject({ rodage: true });
     expect(phraseBilan({ sport: "nfl", n: 250, annonce: 0.7, reel: 0.69 })).toMatchObject({ rodage: false });
+  });
+  const aff = (x: object) => ({ statut: "programme", kickoff_at: "2026-12-28T18:00:00+00:00", p_home: "0.7", nb_bookmakers: 6, ecart: "0.03", cote_home: "1.35", cote_away: "3.1", score_home: null, score_away: null, ...x });
+  it("opportunité : solide, 65 % et plus, cote de 1,25 et plus, dans les deux sens", () => {
+    expect([aff({}), aff({ p_home: "0.28", cote_away: "1.3" }), aff({ p_home: "0.6" }), aff({ cote_home: "1.2" }), aff({ nb_bookmakers: 3 }), aff({ ecart: "0.2" }), aff({ p_home: null })].map(estOpportunite)).toEqual([true, true, false, false, false, false, false]);
+    expect(favoriDe(aff({ p_home: "0.28", cote_away: "1.3" }))).toMatchObject({ dom: false, cote: 1.3 });
+  });
+  it("bilan : un match nul ou pas fini ne compte pas", () => {
+    const fin = { statut: "termine", score_home: 3, score_away: 1 };
+    expect([aff(fin), aff({ ...fin, score_home: 0 }), aff({ ...fin, score_home: 1 }), aff({})].map(favoriPasse)).toEqual([true, false, null, null]);
+    const b = bilanDe([aff(fin), aff({ ...fin, score_home: 0 }), aff({})]);
+    expect(b.n).toBe(2); expect(b.reel).toBe(0.5); expect(b.unites).toBeCloseTo(-0.65);
+  });
+  it("jours dans l'ordre reçu, sports mélangés", () => {
+    const l = ["2026-12-28T18:00", "2026-12-28T19:00", "2026-12-29T01:00"].map((kickoff_at) => ({ kickoff_at }));
+    expect(parJour(l).map((g) => [g.jour, g.matchs.length])).toEqual([["2026-12-28", 2], ["2026-12-29", 1]]);
   });
 });

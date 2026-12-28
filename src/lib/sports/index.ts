@@ -81,3 +81,42 @@ export function phraseBilan(b: Bilan | undefined): { rodage: boolean; texte: str
   const faits = `Sur ${n} match${n > 1 ? "s" : ""} vérifié${n > 1 ? "s" : ""}, le favori était annoncé à ${pc(b!.annonce)} en moyenne et a gagné ${pc(b!.reel)} du temps.`;
   return n < SEUIL_RODAGE ? { rodage: true, texte: `En rodage (${n} sur ${SEUIL_RODAGE}). ${faits}` } : { rodage: false, texte: faits };
 }
+
+/** Une rencontre telle qu'affichée ; les décimales de la base peuvent arriver en texte. */
+export type Affiche = { statut: string; kickoff_at: string; p_home: number | string | null; nb_bookmakers: number | null; ecart: number | string | null; cote_home: number | string | null; cote_away: number | string | null; score_home: number | null; score_away: number | null };
+const nb = (x: number | string | null) => (x === null ? null : Number(x));
+
+/** Favori d'une rencontre : côté, chance et cote ; null sans pourcentage affichable. */
+export function favoriDe(m: Affiche): { dom: boolean; p: number; cote: number | null; niveau: "solide" | "prudence" } | null {
+  const niveau = solidite(m.nb_bookmakers, nb(m.ecart)), ph = nb(m.p_home);
+  if (!niveau || ph === null) return null;
+  const dom = ph >= 0.5;
+  return { dom, p: dom ? ph : 1 - ph, cote: nb(dom ? m.cote_home : m.cote_away), niveau };
+}
+
+/** Opportunité (28/12) : estimation solide, au moins 65 % de chances, et une cote d'au moins 1,25. Ce n'est pas une promesse de gain. */
+export const OPPORTUNITE = { chance: 0.65, cote: 1.25 };
+export function estOpportunite(m: Affiche): boolean {
+  const f = favoriDe(m);
+  return !!f && f.niveau === "solide" && f.p >= OPPORTUNITE.chance && f.cote !== null && f.cote >= OPPORTUNITE.cote;
+}
+
+/** Résultat du favori sur une rencontre terminée ; null si le match n'est pas fini, est nul, ou n'avait pas de pourcentage. */
+export function favoriPasse(m: Affiche): boolean | null {
+  const f = favoriDe(m);
+  return !f || m.statut !== "termine" || m.score_home === null || m.score_away === null || m.score_home === m.score_away ? null : f.dom === m.score_home > m.score_away;
+}
+
+/** Bilan d'une liste : nombre, chance moyenne annoncée, part de favoris gagnants, et gain pour 1 unité misée sur chacun. */
+export function bilanDe(l: Affiche[]): { n: number; annonce: number; reel: number; unites: number } {
+  let n = 0, annonce = 0, gagnes = 0, unites = 0;
+  for (const m of l) { const ok = favoriPasse(m), f = favoriDe(m); if (ok === null || !f) continue; n++; annonce += f.p; if (ok) gagnes++; unites += ok ? (f.cote ?? 1) - 1 : -1; }
+  return { n, annonce: n ? annonce / n : 0, reel: n ? gagnes / n : 0, unites };
+}
+
+/** Rencontres groupées par jour, dans l'ordre reçu : seul repère gardé dans la liste, les sports restent mélangés. */
+export function parJour<T extends { kickoff_at: string }>(l: T[]): { jour: string; matchs: T[] }[] {
+  const out: { jour: string; matchs: T[] }[] = [];
+  for (const m of l) { const jour = m.kickoff_at.slice(0, 10), d = out.at(-1); if (d?.jour === jour) d.matchs.push(m); else out.push({ jour, matchs: [m] }); }
+  return out;
+}
