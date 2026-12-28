@@ -13,7 +13,7 @@ export function CarteSport({ m, commence = false }: { m: LigneSport; commence?: 
   const fini = m.statut === "termine" && m.score_home !== null && m.score_away !== null;
   const opportunite = estOpportunite(m);
   return (
-    <li className={`px-3 py-3 ${opportunite ? "border-l-4 border-l-gain" : ""}`}>
+    <li className={`px-3 py-3 ${opportunite ? "border-l-4 !border-l-gain" : ""}`}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-ink-muted">
         <span className="text-[14px] font-bold tabular-nums text-ink">{heure(m.kickoff_at)}</span>
         <span className="min-w-0 break-words">{sport?.emoji} {sport?.nom} · {m.ligue}{m.pays ? `, ${m.pays}` : ""}</span>
