@@ -1,0 +1,57 @@
+{
+  "quand": "2026-12-30T13:51:27.748Z",
+  "essai": false,
+  "jour": "2026-12-30",
+  "matchs": 14,
+  "avecCotes": 14,
+  "candidats": 1381,
+  "selectionsSansCote1xBet": 1461,
+  "relevesTropEloignes": 0,
+  "dejaAujourdhui": 0,
+  "choix": [
+    {
+      "match": "Coventry City FC – Brentford FC",
+      "comp": "PL",
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "market": "AH",
+      "param": -1.5,
+      "sel": "2",
+      "cote": 2.99,
+      "p": 0.338,
+      "pModele": 0.407,
+      "valeur": 0.052,
+      "profil": "risque",
+      "mise": 700,
+      "coteRelevee": "2026-12-30T12:05:16+00:00",
+      "referenceRelevee": "2026-12-30T12:05:16+00:00",
+      "raison": "Probabilité 34 % selon les cotes de référence, 41 % selon le modèle. 1xBet paie 2,99 pour une cote juste de 2,84 : écart de +5,2 %."
+    },
+    {
+      "match": "Ipswich Town FC – Chelsea FC",
+      "comp": "PL",
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "market": "OU",
+      "param": 2.5,
+      "sel": "Plus",
+      "cote": 1.88,
+      "p": 0.528,
+      "pModele": 0.68,
+      "valeur": 0.049,
+      "profil": "risque",
+      "mise": 1500,
+      "coteRelevee": "2026-12-30T12:05:15+00:00",
+      "referenceRelevee": "2026-12-30T12:05:15+00:00",
+      "raison": "Probabilité 53 % selon les cotes de référence, 68 % selon le modèle. 1xBet paie 1,88 pour une cote juste de 1,79 : écart de +4,9 %."
+    }
+  ],
+  "bilan": {
+    "bankroll": 108821,
+    "net": 8821,
+    "enJeu": 2200,
+    "regles": 43,
+    "gagnes": 29,
+    "roi": 0.11208386277001271
+  },
+  "resume": "Tipster à règles fixes (témoin sans IA). Paris simples sur cote 1xBet, seulement quand le prix dépasse la valeur juste. Bankroll virtuelle : 108 821 FCFA (départ 100 000), 43 paris réglés dont 29 gagnés, rendement 11,2 %, 2 200 FCFA en jeu. Mis à jour le 30/12/2026 13:51:27.",
+  "candidatsVus": 203
+}
